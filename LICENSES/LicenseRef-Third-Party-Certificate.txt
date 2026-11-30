@@ -1,0 +1,7 @@
+Public certificate-authority certificates.
+
+The files annotated with this identifier are root certificates of public timestamp and
+certificate authorities, redistributed unmodified so that the RFC 3161 timestamp responses kept
+in this repository can be checked offline. They are published by their issuers for exactly that
+purpose. This repository grants no licence over them; every right in them stays with the issuer
+named in the REUSE.toml annotation of each file.

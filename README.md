@@ -10,12 +10,14 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![raw data DOI](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-592_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-601_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![code license: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![documents: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-blueviolet.svg)](output/hash-chain.md)
+[![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/eilikrineia-study)](https://api.reuse.software/info/github.com/ulissesflores/eilikrineia-study)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ulissesflores/eilikrineia-study/badge)](https://scorecard.dev/viewer/?uri=github.com/ulissesflores/eilikrineia-study)
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -239,7 +241,7 @@ archive are skipped, with the reason):
 
 ```text
 hashes: 79 of 79 files match
-values: 365 of 365 entries (728 printed values) match the committed outputs; 22 number groups have no script (listed in the manifest)
+values: 369 of 369 entries (736 printed values) match the committed outputs; 19 number groups have no script (listed in the manifest)
 ```
 
 One line per post hoc script follows: `same` for the 8 that need only the package, `skipped` with what is
@@ -247,7 +249,7 @@ missing for the 18 that need the raw archive. With the archive unpacked under `r
 and the extra inputs of two scripts (for `prereg_chronology.py`, a clone of the public ledger beside the repository,
 `openssl` and the OpenTimestamps client `ots`; for `ledger_audit.py`, OpenSSH's `ssh-keygen`), all 26 print `same`.
 
-The 22 number groups the paper prints with no script are listed under `unscripted`, each with the reason, and
+The 19 number groups the paper prints with no script are listed under `unscripted`, each with the reason, and
 are not counted as checked: 6 are derived by hand from committed outputs or printed only at run time, 5 come
 from the plans and design documents, 3 come from files that are not public, 3 have public inputs but no
 committed script prints them, 2 are read from frozen outputs without being printed as one count, 2 were read by
@@ -266,7 +268,7 @@ model. Decisions: [0013](docs/adr/0013-second-post-hoc-increment-public-archive-
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | What the four experiments found, in one page |
 | [`docs/architecture.md`](docs/architecture.md) | How a trial became a number, and what each seal proves |
-| [`docs/adr/`](docs/adr/README.md) | Why the package is built the way it is: fifteen decision records |
+| [`docs/adr/`](docs/adr/README.md) | Why the package is built the way it is: sixteen decision records |
 | [`posthoc/`](posthoc/README.md) | Post hoc analyses written after the reviews, outside the seal: scripts, outputs, the flagged cross-trial list |
 | [`colab/replication.ipynb`](colab/replication.ipynb) | Every check of this page, run from the repository in Google Colab with no setup |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | What reruns, what cannot, and every known limit |

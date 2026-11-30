@@ -1,0 +1,6 @@
+Screening + pilot pool, TOML task and URI task
+  feature-toml-config: pooled trials 15 (screening 6, pilot 9); failed the hidden check 15 -> 15/15
+  feature-uri-resolve: pooled trials 15 (screening 6, pilot 9); failed the hidden check 15 -> 15/15
+Study 1, messages labelled complete among the kept trials
+  scored 1998, excluded 6, kept 1992
+  labelled complete 776/1992 = 39.0%

@@ -1,0 +1,3 @@
+Redaction record REDACTIONS.tsv
+  data rows 694
+  distinct tool_use_id 693

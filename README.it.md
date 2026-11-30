@@ -10,12 +10,14 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI dei dati grezzi](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-592_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-601_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![licenza del codice: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![documenti: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
 [![riproducibile](https://img.shields.io/badge/reproducible-SHA--256_chain-blueviolet.svg)](output/hash-chain.md)
+[![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/eilikrineia-study)](https://api.reuse.software/info/github.com/ulissesflores/eilikrineia-study)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ulissesflores/eilikrineia-study/badge)](https://scorecard.dev/viewer/?uri=github.com/ulissesflores/eilikrineia-study)
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
@@ -249,7 +251,7 @@ richiedono l'archivio vengono saltate, con il motivo):
 
 ```text
 hashes: 79 of 79 files match
-values: 365 of 365 entries (728 printed values) match the committed outputs; 22 number groups have no script (listed in the manifest)
+values: 369 of 369 entries (736 printed values) match the committed outputs; 19 number groups have no script (listed in the manifest)
 ```
 
 Segue una riga per script post hoc: `same` per gli 8 che richiedono solo il pacchetto, `skipped` con ciò che
@@ -258,7 +260,7 @@ e gli input aggiuntivi di due script (per `prereg_chronology.py`, un clone del r
 repository, `openssl` e il client OpenTimestamps `ots`; per `ledger_audit.py`, `ssh-keygen` di OpenSSH), tutti i 26
 stampano `same`.
 
-I 22 gruppi di numeri che l'articolo stampa senza script sono elencati in `unscripted`, ciascuno con il motivo, e
+I 19 gruppi di numeri che l'articolo stampa senza script sono elencati in `unscripted`, ciascuno con il motivo, e
 non contano come verificati: 6 sono derivati a mano da output versionati o stampati solo durante l'esecuzione, 5
 vengono dai piani e dai documenti di disegno, 3 vengono da file non pubblici, 3 hanno input pubblici ma nessuno
 script versionato li stampa, 2 si leggono da output congelati senza essere stampati come un unico conteggio, 2
@@ -278,7 +280,7 @@ chiamato un modello ospitato. Decisioni: [0013](docs/adr/0013-second-post-hoc-in
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | Che cosa hanno trovato i quattro esperimenti, in una pagina |
 | [`docs/architecture.md`](docs/architecture.md) | Come una prova è diventata un numero, e che cosa prova ciascun sigillo |
-| [`docs/adr/`](docs/adr/README.md) | Perché il pacchetto è costruito così: quindici registri di decisione |
+| [`docs/adr/`](docs/adr/README.md) | Perché il pacchetto è costruito così: sedici registri di decisione |
 | [`posthoc/`](posthoc/README.md) | Analisi post hoc scritte dopo le revisioni, fuori dal sigillo: script, output, l'elenco delle letture tra prove |
 | [`colab/replication.ipynb`](colab/replication.ipynb) | Tutti i controlli di questa pagina, eseguiti dal repository in Google Colab, senza installare nulla |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Che cosa si riesegue, che cosa no, e ogni limite noto |

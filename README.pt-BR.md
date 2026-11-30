@@ -10,12 +10,14 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI dos dados brutos](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-592_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-601_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![licença do código: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![documentos: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
 [![reprodutível](https://img.shields.io/badge/reproducible-SHA--256_chain-blueviolet.svg)](output/hash-chain.md)
+[![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/eilikrineia-study)](https://api.reuse.software/info/github.com/ulissesflores/eilikrineia-study)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ulissesflores/eilikrineia-study/badge)](https://scorecard.dev/viewer/?uri=github.com/ulissesflores/eilikrineia-study)
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -245,7 +247,7 @@ do arquivo são puladas, com o motivo):
 
 ```text
 hashes: 79 of 79 files match
-values: 365 of 365 entries (728 printed values) match the committed outputs; 22 number groups have no script (listed in the manifest)
+values: 369 of 369 entries (736 printed values) match the committed outputs; 19 number groups have no script (listed in the manifest)
 ```
 
 Depois vem uma linha por script post hoc: `same` para os 8 que só precisam do pacote, `skipped` com o que
@@ -253,7 +255,7 @@ falta para os 18 que precisam do arquivo bruto. Com o arquivo desempacotado em `
 e as entradas extras de dois scripts (para `prereg_chronology.py`, um clone do livro público ao lado do repositório,
 o `openssl` e o cliente OpenTimestamps `ots`; para `ledger_audit.py`, o `ssh-keygen` do OpenSSH), os 26 imprimem `same`.
 
-Os 22 grupos de números que o artigo imprime sem script estão listados em `unscripted`, cada um com o motivo, e
+Os 19 grupos de números que o artigo imprime sem script estão listados em `unscripted`, cada um com o motivo, e
 não contam como conferidos: 6 são derivados à mão de saídas versionadas ou impressos só na execução, 5 vêm dos
 planos e documentos de desenho, 3 vêm de arquivos que não são públicos, 3 têm entradas públicas mas nenhum
 script versionado os imprime, 2 são lidos de saídas congeladas sem estarem impressos como uma contagem só, 2
@@ -272,7 +274,7 @@ modelo hospedado. Decisões: [0013](docs/adr/0013-second-post-hoc-increment-publ
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | O que os quatro experimentos encontraram, em uma página |
 | [`docs/architecture.md`](docs/architecture.md) | Como uma tentativa virou um número, e o que cada selo prova |
-| [`docs/adr/`](docs/adr/README.md) | Por que o pacote é construído assim: quinze registros de decisão |
+| [`docs/adr/`](docs/adr/README.md) | Por que o pacote é construído assim: dezesseis registros de decisão |
 | [`posthoc/`](posthoc/README.md) | Análises post hoc escritas depois das revisões, fora do selo: scripts, saídas, a lista de leituras entre tentativas |
 | [`colab/replication.ipynb`](colab/replication.ipynb) | Todas as verificações desta página, rodadas a partir do repositório no Google Colab, sem instalar nada |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | O que roda de novo, o que não roda, e cada limite conhecido |

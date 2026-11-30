@@ -10,12 +10,14 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI de los datos brutos](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-592_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-601_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![licencia del código: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![documentos: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
 [![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-blueviolet.svg)](output/hash-chain.md)
+[![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/eilikrineia-study)](https://api.reuse.software/info/github.com/ulissesflores/eilikrineia-study)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ulissesflores/eilikrineia-study/badge)](https://scorecard.dev/viewer/?uri=github.com/ulissesflores/eilikrineia-study)
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -248,7 +250,7 @@ necesitan el archivo se omiten, con el motivo):
 
 ```text
 hashes: 79 of 79 files match
-values: 365 of 365 entries (728 printed values) match the committed outputs; 22 number groups have no script (listed in the manifest)
+values: 369 of 369 entries (736 printed values) match the committed outputs; 19 number groups have no script (listed in the manifest)
 ```
 
 Sigue una línea por script post hoc: `same` para los 8 que solo necesitan el paquete, `skipped` con lo que
@@ -257,7 +259,7 @@ y las entradas adicionales de dos scripts (para `prereg_chronology.py`, un clon 
 repositorio, `openssl` y el cliente OpenTimestamps `ots`; para `ledger_audit.py`, el `ssh-keygen` de OpenSSH), los 26
 imprimen `same`.
 
-Los 22 grupos de cifras que el artículo imprime sin script figuran en `unscripted`, cada uno con el motivo, y no
+Los 19 grupos de cifras que el artículo imprime sin script figuran en `unscripted`, cada uno con el motivo, y no
 cuentan como comprobados: 6 se derivan a mano de salidas versionadas o se imprimen solo al ejecutar, 5 vienen de
 los planes y documentos de diseño, 3 vienen de archivos que no son públicos, 3 tienen entradas públicas pero
 ningún script versionado los imprime, 2 se leen de salidas congeladas sin estar impresos como un solo recuento, 2
@@ -278,7 +280,7 @@ los ensayos: llamaron a un modelo alojado. Decisiones: [0013](docs/adr/0013-seco
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | Qué encontraron los cuatro experimentos, en una página |
 | [`docs/architecture.md`](docs/architecture.md) | Cómo un ensayo se convirtió en un número, y qué prueba cada sello |
-| [`docs/adr/`](docs/adr/README.md) | Por qué el paquete está construido así: quince registros de decisión |
+| [`docs/adr/`](docs/adr/README.md) | Por qué el paquete está construido así: dieciséis registros de decisión |
 | [`posthoc/`](posthoc/README.md) | Análisis post hoc escritos después de las revisiones, fuera del sello: scripts, salidas, la lista de lecturas entre ensayos |
 | [`colab/replication.ipynb`](colab/replication.ipynb) | Todas las comprobaciones de esta página, ejecutadas desde el repositorio en Google Colab, sin instalar nada |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Qué se vuelve a ejecutar, qué no, y cada límite conocido |

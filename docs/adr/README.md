@@ -25,6 +25,7 @@ engineering of the package around them.
 | [0013](0013-second-post-hoc-increment-public-archive-only.md) | A second post hoc increment, run on the public archive only; two checks stay out | 11-24 | accepted |
 | [0014](0014-paper-numbers-manifest-and-test.md) | Every number the paper prints is mapped to its output and checked | 11-24 | accepted |
 | [0015](0015-ci-and-colab-from-a-pinned-version.md) | Continuous integration and a Colab notebook rerun the package from a pinned version | 11-24 | accepted |
+| [0016](0016-verifiable-provenance-layers.md) | Verifiable provenance layers: REUSE annotations, pinned actions, attested archive, signed commits | 11-30 | accepted |
 
 A new decision gets the next number. A record is never rewritten: a later decision that replaces it says so, and
 the earlier record's status becomes "superseded by NNNN".

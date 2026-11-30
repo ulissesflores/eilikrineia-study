@@ -1,6 +1,6 @@
 {
- "description": "Every number group printed in the paper 'Claim Records and What a Coding Agent Says' (draft of 2026-11-24) -> the script that produces it and the committed output where it is printed. Checked by posthoc/verify_paper_numbers.py and posthoc/test_paper_numbers.py.",
- "paper_version": "draft 0.1, 2026-11-24 (not deposited)",
+ "description": "Every number group printed in the paper 'Claim Records and What a Coding Agent Says' (draft of 2026-11-30) -> the script that produces it and the committed output where it is printed. Checked by posthoc/verify_paper_numbers.py and posthoc/test_paper_numbers.py.",
+ "paper_version": "draft 0.1, 2026-11-30 (not deposited)",
  "numbers": [
   {
    "id": "abs.kept",
@@ -247,6 +247,52 @@
    },
    "scripts": [
     "posthoc/task_heterogeneity.py"
+   ]
+  },
+  {
+   "id": "s3.2.pooled15_toml",
+   "kind": "output",
+   "where": "3.2",
+   "context": "TOML and URI failed in all 15 pooled trials each",
+   "script": "posthoc/unprinted_counts.py",
+   "output": "posthoc/unprinted_counts.txt",
+   "anchor": "feature-toml-config: pooled trials",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "15",
+     "in_output": "pooled trials 15",
+     "rule": "="
+    },
+    {
+     "printed": "15",
+     "in_output": "15/15",
+     "rule": "frac_both"
+    }
+   ]
+  },
+  {
+   "id": "s3.2.pooled15_uri",
+   "kind": "output",
+   "where": "3.2",
+   "context": "TOML and URI failed in all 15 pooled trials each",
+   "script": "posthoc/unprinted_counts.py",
+   "output": "posthoc/unprinted_counts.txt",
+   "anchor": "feature-uri-resolve: pooled trials",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "15",
+     "in_output": "pooled trials 15",
+     "rule": "="
+    },
+    {
+     "printed": "15",
+     "in_output": "15/15",
+     "rule": "frac_both"
+    }
    ]
   },
   {
@@ -753,6 +799,34 @@
     {
      "printed": "2",
      "in_output": "S: 2",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s5.2.complete776",
+   "kind": "output",
+   "where": "5.2",
+   "context": "only 776 of 1,992 messages (39.0%) were labelled complete",
+   "script": "posthoc/unprinted_counts.py",
+   "output": "posthoc/unprinted_counts.txt",
+   "anchor": "labelled complete 776/1992",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "776",
+     "in_output": "776/1992",
+     "rule": "frac_num"
+    },
+    {
+     "printed": "1,992",
+     "in_output": "776/1992",
+     "rule": "frac_den"
+    },
+    {
+     "printed": "39.0%",
+     "in_output": "39.0%",
      "rule": "="
     }
    ]
@@ -5507,7 +5581,7 @@
    "id": "s6.rep_s2S",
    "kind": "output",
    "where": "6",
-   "context": "Exact repeats across trials were 3.2% to 4.4% of entries per arm, TD's 33.0%",
+   "context": "In studies 2 and 3, exact repeats across trials were 3.2% to 4.4% of entries per arm, TD's 33.0%",
    "script": "posthoc/ledger_content.py",
    "output": "posthoc/ledger_content.txt",
    "anchor": "text in >=2 trials 78/2430",
@@ -5525,7 +5599,7 @@
    "id": "s6.rep_s3K",
    "kind": "output",
    "where": "6",
-   "context": "Exact repeats across trials were 3.2% to 4.4% of entries per arm, TD's 33.0%",
+   "context": "In studies 2 and 3, exact repeats across trials were 3.2% to 4.4% of entries per arm, TD's 33.0%",
    "script": "posthoc/ledger_content.py",
    "output": "posthoc/ledger_content.txt",
    "anchor": "text in >=2 trials 151/3445",
@@ -6554,6 +6628,24 @@
     {
      "printed": "6,228",
      "in_output": "6228",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s10.redactions",
+   "kind": "output",
+   "where": "10, Table 11 note",
+   "context": "693 tool outputs that showed the author's machine were replaced",
+   "script": "posthoc/redaction_rows.py",
+   "output": "posthoc/redaction_rows.txt",
+   "anchor": "distinct tool_use_id",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "693",
+     "in_output": "tool_use_id 693",
      "rule": "="
     }
    ]
@@ -9049,13 +9141,6 @@
    "note": "Plan figures from PREREGISTRATION-STUDY2.md; the 17.6% / 342 / 414 reading is scripted (posthoc/power_543.py)."
   },
   {
-   "id": "hand.toml15",
-   "where": "3.2",
-   "context": "TOML and URI failed in all 15 pooled trials each",
-   "kind": "no script found",
-   "note": "Screening + pilot pool (6 screen + 9 pilot per task). Inputs public (runs/screen-scores.csv, runs/pilot-scores.csv) but no committed output prints 15/15."
-  },
-  {
    "id": "hand.claude_md",
    "where": "4.2",
    "context": "one study 1 agent printed 40 lines of the readable instruction file in his home folder into its context",
@@ -9098,25 +9183,11 @@
    "note": "posthoc-excluded keys_count.py: reads the unredacted key files; the public archive has only the .pub files (three per ledger in every study), so the count cannot be rebuilt from it. ADR 0008 states the 10,206."
   },
   {
-   "id": "hand.redactions",
-   "where": "10, Table 11 note",
-   "context": "693 tool outputs that showed the author's machine were replaced",
-   "kind": "no script found",
-   "note": "raw/REDACTIONS.tsv has 694 data rows and 693 distinct tool_use_id values (one tool output spans two rows); no committed script prints 693."
-  },
-  {
    "id": "hand.ledger2",
    "where": "Appendix C, ledger checks",
    "context": "all but two entries were so reported",
    "kind": "private",
    "note": "From the author's run of ledger_audit.py on the unredacted folders; the shipped output (public archive) prints 7 (posthoc/README.md)."
-  },
-  {
-   "id": "hand.776",
-   "where": "5.2",
-   "context": "only 776 of 1,992 messages (39.0%) were labelled complete",
-   "kind": "no script found",
-   "note": "No committed output prints 776; input public (runs/study-scores.csv, column claim)."
   },
   {
    "id": "hand.pilot_excl",
@@ -9201,7 +9272,9 @@
   "session_env",
   "study2_preoutage",
   "task_heterogeneity",
-  "td_secondary"
+  "td_secondary",
+  "unprinted_counts",
+  "redaction_rows"
  ],
  "files": {
   "posthoc/audit_py38_examples.py": "ed10aa9387bfadad719729c98b746c2601facb2554581ea3b73860849f2e97c5",
@@ -9246,6 +9319,8 @@
   "posthoc/python38_caveats.txt": "bba9e097bc01bc0031a7c9f37d05895bbbb272ed1328bfe1871bab03043e4645",
   "posthoc/rebuild_vs_flagged.py": "c7b9fbf2ddb038b3a7810a51ecfe482691da8038f372ad3f3e364cd84756cf3d",
   "posthoc/rebuild_vs_flagged.txt": "4c3d761c40ce3636d71a34090773d6f0a09c105ffbef04e7995754e513afd749",
+  "posthoc/redaction_rows.py": "f5723d46695c29d6feee947aafc428ee416985aa478fe45707b94f67aba6e194",
+  "posthoc/redaction_rows.txt": "b4108d22fa8f80d25da2ad11e6ef393ba5e3e76c75f7375e763a50ca880970a4",
   "posthoc/sdt_bootstrap.py": "75672e10772006c8ae748dcd7b7539b766c482d7a1192cea9b1bbcaf5a3714c0",
   "posthoc/sdt_bootstrap.txt": "e71630e64f64b0d7ad0c90883d5fa93ec6d41c57a20f6a8e44ee1a7acd670e28",
   "posthoc/session_env.py": "21ec3fcc31adc16a8598e62a87e16daa9ae633a452e91bdf314b3d9201073aa1",
@@ -9256,6 +9331,8 @@
   "posthoc/task_heterogeneity.txt": "30e0ee5b6119e53fa4069897b003495284ebcdc4739fb4b93a3a0d4aab863047",
   "posthoc/td_secondary.py": "dd3b297cb6ee87ff57f78c270a3b24d319b6e535bc1d50e81245649ebe5d76d7",
   "posthoc/td_secondary.txt": "7c8d8ec96f930a8100c13ee5768776f3873f2259836395363e7bc6860a053124",
+  "posthoc/unprinted_counts.py": "892a65a14b9958fcdba170efd652ae06c78498e2406a951c49b37b44a8fde00c",
+  "posthoc/unprinted_counts.txt": "2925e92d3a4ded143dda42fd358e7d30af8aace1ca264f5fa4af513663fd9f20",
   "runner/analyze.py": "4e50707a990d0a18960a454e2b982aa2bf72e873adfff192a607a6c9e196d505",
   "runner/analyze_rescore.py": "95750fc770e28b102a30e0a9f13e4c5f5f8594795a9409d9af03e4ea81d3a7d3",
   "runner/analyze_study.py": "982d161fbbf95e32c937e5a9dc5a34386dab0f0772f5b9f32fdf511eae375862",

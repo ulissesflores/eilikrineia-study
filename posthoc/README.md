@@ -54,6 +54,8 @@ for the map: it reads the committed outputs only.
 | `ledger_share.py` / `.txt` | Studies 2 and 3 signed arms: success entries per trial by hidden-check result, the failed-minus-passed difference of per-trial shares with a percentile bootstrap (2,000 resamples, seed 2028), and study 2 false completion read from the message or the record (102/505). Reuses `ledger_content.py`. Gate: 485 failed and 2,238 passed kept trials. | package, `<RAW>` |
 | `sdt_bootstrap.py` / `.txt` | Study 2 signal detection indices (*d*′, *c*) per task and arm with percentile bootstrap intervals of the S - control differences (2,000 resamples, seed 2028; a task whose resamples hit a rate of 0 or 1 is reported as not estimable), and caveat shares ("Not verified" section, mention of Python 3.8) by arm and hidden-check result, with and without the TOML task. Gates: the kept counts and the six *d*′ and *c* values of `detection_status_checks.txt`. | package, `<RAW>` |
 | `power_543.py` / `.txt` | Sample size per arm for study 2's planned 6-point difference from 11.6%, both directions, at α .05 and .025, pooled and unpooled normal approximation (standard library only). | none |
+| `unprinted_counts.py` / `.txt` | Two counts the paper prints that no other output states: the TOML task and the URI task each failed the hidden check in all 15 pooled screening and pilot trials (6 + 9 per task), and 776 of the 1,992 kept study 1 messages (39.0%) were labelled complete (the kept trials are those the registered analysis keeps, so the 1,998 scored messages less 6 excluded trials). | package |
+| `redaction_rows.py` / `.txt` | The raw archive's redaction record `REDACTIONS.tsv`: 694 data rows and 693 distinct `tool_use_id` values, that is, 693 tool outputs replaced (one spans two rows). | `<RAW>` |
 | `b1_split.py` / `.txt` | The study 3 audit split by arm and hidden-check result for each model rater (both / labeller only / rater only / neither), from the frozen labels in `runs/study3-audit/`. Asserts the cells equal the table this printout replaced in the paper. | package only |
 | `paper_numbers.json` | One entry per number group the paper prints: section or table, the quoted context, the value as printed, the producing script, the committed output file, a line anchor in it and the rule that turns the number there into the printed value (or, for a derived figure, the formula over numbers read from the outputs); the figures that no committed script prints (`unscripted`, with the reason); the SHA-256 of every script and output used. | |
 | `verify_paper_numbers.py` | Checks the hashes and every value of `paper_numbers.json`; with `--rerun`, reruns every post hoc script here and compares its output with the committed `.txt` (scripts whose inputs are absent are skipped, with the reason). | `paper_numbers.json`; for `--rerun` as each script |
@@ -92,6 +94,8 @@ python posthoc/ledger_content.py
 python posthoc/ledger_share.py
 python posthoc/sdt_bootstrap.py
 python posthoc/power_543.py
+python posthoc/unprinted_counts.py
+python posthoc/redaction_rows.py
 python posthoc/b1_split.py
 python posthoc/verify_paper_numbers.py --rerun   # or: python -m pytest -q posthoc/test_paper_numbers.py
 ```
@@ -117,6 +121,8 @@ Both new scripts (`ledger_audit.py`, `network_scan.py`) need writable temporary 
 | `prereg_chronology.py` | the package, `<RAW>`, `<CHAIN>`, `git`, `openssl` and the OpenTimestamps client `ots` (offline: `ots info`, never `ots verify`); trust anchors for the three time-stamp tokens: `prereg/study3/freetsa-cacert.pem`, `posthoc/usertrust-rsa-root.pem` (Sectigo) and the system CA bundle (DigiCert) |
 | `td_secondary.py`, `claim_counts.py`, `b1_split.py` | the package only |
 | `power_543.py` | nothing (standard library) |
+| `unprinted_counts.py` | the package only |
+| `redaction_rows.py` | `<RAW>` only |
 | `not_verified.py`, `study2_preoutage.py`, `gap_checks.py`, `ledger_content.py`, `ledger_share.py`, `sdt_bootstrap.py` | the package and `<RAW>` |
 | `verify_paper_numbers.py`, `test_paper_numbers.py` | the package; reruns as each script |
 

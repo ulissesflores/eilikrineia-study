@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+# Dependabot keeps the SHA-pinned GitHub Actions current. The pip ecosystem is deliberately absent:
+# requirements.txt and requirements.lock describe the environment the sealed results ran in, and a
+# version bump there would change that environment and break the provenance seal (docs/adr/0016).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci

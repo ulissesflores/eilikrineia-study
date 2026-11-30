@@ -10,12 +10,14 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI של הנתונים הגולמיים](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-592_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-601_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![רישיון הקוד: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![מסמכים: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
 [![ניתן לשחזור](https://img.shields.io/badge/reproducible-SHA--256_chain-blueviolet.svg)](output/hash-chain.md)
+[![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/eilikrineia-study)](https://api.reuse.software/info/github.com/ulissesflores/eilikrineia-study)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/ulissesflores/eilikrineia-study/badge)](https://scorecard.dev/viewer/?uri=github.com/ulissesflores/eilikrineia-study)
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · **עברית**
 
@@ -267,7 +269,7 @@ python posthoc/verify_paper_numbers.py --rerun
 
 ```text
 hashes: 79 of 79 files match
-values: 365 of 365 entries (728 printed values) match the committed outputs; 22 number groups have no script (listed in the manifest)
+values: 369 of 369 entries (736 printed values) match the committed outputs; 19 number groups have no script (listed in the manifest)
 ```
 
 <div dir="rtl">
@@ -277,7 +279,7 @@ values: 365 of 365 entries (728 printed values) match the committed outputs; 22 
 ועם הקלטים הנוספים של שני סקריפטים (עבור `prereg_chronology.py`: שיבוט של היומן הציבורי לצד המאגר, `openssl`
 ולקוח OpenTimestamps `ots`; עבור `ledger_audit.py`: `ssh-keygen` של OpenSSH), כל 26 מדפיסים `same`.
 
-22 קבוצות המספרים שהמאמר מדפיס בלי סקריפט רשומות תחת `unscripted`, כל אחת עם הסיבה, ואינן נספרות כנבדקות:
+19 קבוצות המספרים שהמאמר מדפיס בלי סקריפט רשומות תחת `unscripted`, כל אחת עם הסיבה, ואינן נספרות כנבדקות:
 6 נגזרו ביד מפלטים שבמאגר או מודפסים רק בזמן ההרצה, 5 באות מהתוכניות וממסמכי התכנון, 3 באות מקבצים שאינם
 ציבוריים, 3 הן בעלות קלטים ציבוריים אך אף סקריפט שבמאגר אינו מדפיס אותן, 2 נקראות מפלטים קפואים בלי שהודפסו
 כספירה אחת, 2 נקראו ביד (בתמליל גולמי ובמחשב של המחבר), ו-1 מקבצת את הנתונים המצוטטים מעבודות אחרות; שתי הבדיקות הפוסט הוק שהמאמר מציין שאינן ניתנות לשחזור מן החבילה נקובות בשמן, עם
@@ -294,7 +296,7 @@ values: 365 of 365 entries (728 printed values) match the committed outputs; 22 
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | מה מצאו ארבעת הניסויים, בעמוד אחד |
 | [`docs/architecture.md`](docs/architecture.md) | איך הרצה הפכה למספר, ומה מוכיח כל חותם |
-| [`docs/adr/`](docs/adr/README.md) | למה החבילה בנויה כך: חמישה-עשר רישומי החלטה |
+| [`docs/adr/`](docs/adr/README.md) | למה החבילה בנויה כך: שישה-עשר רישומי החלטה |
 | [`posthoc/`](posthoc/README.md) | ניתוחים פוסט הוק שנכתבו אחרי הביקורות, מחוץ לחותם: סקריפטים, פלטים, רשימת הקריאות בין הרצות |
 | [`colab/replication.ipynb`](colab/replication.ipynb) | כל הבדיקות של הדף הזה, מורצות מן המאגר ב-Google Colab, בלי התקנה |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | מה ניתן להריץ מחדש, מה לא, וכל מגבלה ידועה |

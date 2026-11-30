@@ -100,6 +100,8 @@ NEEDS = {
     "audit_py38_examples": (),
     "rebuild_vs_flagged": (),
     "power_543": (),
+    "unprinted_counts": (),
+    "redaction_rows": ("raw",),
     "b1_split": (),
     "td_secondary": (),
     "claim_counts": (),

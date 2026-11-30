@@ -1,0 +1,7 @@
+All rights reserved.
+
+The Codex Hash Research Laboratory mark (assets/brand/lab-lockup-light.png and
+assets/brand/lab-lockup-dark.png) is the property of its owner. No licence to use, copy,
+modify or redistribute it is granted, except that it may be viewed and copied as part of this
+repository for the purpose of reading and verifying the replication package. It is outside the
+Apache-2.0 and CC-BY-4.0 licences that cover the rest of the repository (see NOTICE).

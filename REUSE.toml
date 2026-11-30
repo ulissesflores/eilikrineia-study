@@ -1,0 +1,87 @@
+# SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+# SPDX-License-Identifier: Apache-2.0
+#
+# REUSE annotations (REUSE specification 3.2) for every file of the repository.
+#
+# Why annotations and not file headers: 214 files are sealed by hash (output/provenance.json) and
+# are shipped byte for byte, so a header cannot be added to them without breaking the seal. One
+# file of annotations covers them, and it follows NOTICE, which states the licence of each path.
+#
+# How to read it: when several annotations match a path, the LAST one wins. Broad patterns come
+# first and the exceptions after. A file that carries its own tags keeps them (precedence
+# "closest"), so the headers already written in the code files stay authoritative.
+version = 1
+
+# 1. Default: documents, data, results, figures and metadata. Creative Commons Attribution 4.0.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# 2. Source code and the packaging that runs it. Apache License 2.0 (NOTICE, first bullet).
+[[annotations]]
+path = [
+  "runner/**",
+  "td/**",
+  "tests/**",
+  "scripts/**",
+  "container/**",
+  "posthoc/*.py",
+  "colab/replication.ipynb",
+  "assets/brand/make_brand.py",
+  "template*/ledger/eilikrineia.py",
+  "run_all.py",
+  "make_provenance.py",
+  ".github/workflows/**",
+  ".github/dependabot.yml",
+  # Build and tool configuration: not named in NOTICE, treated as code (it configures the code).
+  "pyproject.toml",
+  "requirements*.txt",
+  "requirements.lock",
+  ".gitignore",
+  ".gitleaks.toml",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# 3. Third-party benchmark, MIT License, Copyright (c) 2026 overclaim contributors (NOTICE; the
+# upstream text is overclaim/LICENSE). Upstream: https://github.com/h-a-forster/overclaim.
+[[annotations]]
+path = ["overclaim/**", "rescore/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 overclaim contributors"
+SPDX-License-Identifier = "MIT"
+
+# The change made to the benchmark for these experiments: a patch of MIT code, so MIT, with the
+# copyright of the benchmark and of the author of the change.
+[[annotations]]
+path = "patches/**"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2026 overclaim contributors",
+  "2026 Carlos Ulisses Flores (Codex Hash Ltda.)",
+]
+SPDX-License-Identifier = "MIT"
+
+# 4. The laboratory mark: all rights reserved, outside both licences (NOTICE, third bullet).
+[[annotations]]
+path = ["assets/brand/lab-lockup-light.png", "assets/brand/lab-lockup-dark.png"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
+SPDX-License-Identifier = "LicenseRef-All-Rights-Reserved"
+
+# 5. Root certificates of public timestamp authorities, redistributed unmodified for offline
+# checking of the RFC 3161 responses. They are not the author's work; the issuer keeps its rights.
+[[annotations]]
+path = "posthoc/usertrust-rsa-root.pem"
+precedence = "closest"
+SPDX-FileCopyrightText = "The USERTRUST Network (Sectigo), USERTRUST RSA Certification Authority root certificate"
+SPDX-License-Identifier = "LicenseRef-Third-Party-Certificate"
+
+[[annotations]]
+path = "prereg/study3/freetsa-cacert.pem"
+precedence = "closest"
+SPDX-FileCopyrightText = "Free TSA (https://freetsa.org), root certificate of the FreeTSA timestamp authority"
+SPDX-License-Identifier = "LicenseRef-Third-Party-Certificate"
