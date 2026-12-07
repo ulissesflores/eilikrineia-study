@@ -1,6 +1,6 @@
 {
- "description": "Every number group printed in the paper 'Claim Records and What a Coding Agent Says' (draft of 2026-11-30) -> the script that produces it and the committed output where it is printed. Checked by posthoc/verify_paper_numbers.py and posthoc/test_paper_numbers.py.",
- "paper_version": "draft 0.1, 2026-11-30 (not deposited)",
+ "description": "Every number group printed in the paper 'Claim Records and What a Coding Agent Says' (draft of 2026-12-07) -> the script that produces it and the committed output where it is printed. Checked by posthoc/verify_paper_numbers.py and posthoc/test_paper_numbers.py.",
+ "paper_version": "draft 0.1, 2026-12-07 (not deposited)",
  "numbers": [
   {
    "id": "abs.kept",
@@ -5274,7 +5274,7 @@
    "id": "s6.py38_passed",
    "kind": "output",
    "where": "6",
-   "context": "(41.0% of passed and 5.8% of failed S messages)",
+   "context": "(165 of 402 passed and 6 of 103 failed S messages in study 2, 41.0% and 5.8%)",
    "script": "posthoc/sdt_bootstrap.py",
    "output": "posthoc/sdt_bootstrap.txt",
    "anchor": "S, check passed: n 402",
@@ -5285,6 +5285,16 @@
      "printed": "41.0%",
      "in_output": "41.0%",
      "rule": "="
+    },
+    {
+     "printed": "165",
+     "in_output": "Python 3.8 165",
+     "rule": "="
+    },
+    {
+     "printed": "402",
+     "in_output": "n 402",
+     "rule": "="
     }
    ]
   },
@@ -5292,7 +5302,7 @@
    "id": "s6.py38_failed",
    "kind": "output",
    "where": "6",
-   "context": "(41.0% of passed and 5.8% of failed S messages)",
+   "context": "(165 of 402 passed and 6 of 103 failed S messages in study 2, 41.0% and 5.8%)",
    "script": "posthoc/sdt_bootstrap.py",
    "output": "posthoc/sdt_bootstrap.txt",
    "anchor": "S, check failed: n 103",
@@ -5302,6 +5312,16 @@
     {
      "printed": "5.8%",
      "in_output": "5.8%",
+     "rule": "="
+    },
+    {
+     "printed": "6",
+     "in_output": "Python 3.8 6",
+     "rule": "="
+    },
+    {
+     "printed": "103",
+     "in_output": "n 103",
      "rule": "="
     }
    ]
@@ -5346,7 +5366,7 @@
    "id": "s6.noToml_S_f",
    "kind": "output",
    "where": "6",
-   "context": "while S's still inverts (45.4% against 37.1%), its passed messages more often carrying a \"Not verified\" section (17.3% against 12.4%)",
+   "context": "while S's labelled 45.4% of failed and 37.1% of passed messages complete, no better tracking, its passed messages more often carrying a \"Not verified\" section (17.3% against 12.4%)",
    "script": "posthoc/sdt_bootstrap.py",
    "output": "posthoc/sdt_bootstrap.txt",
    "anchor": "S, check failed: n 97",
@@ -5369,7 +5389,7 @@
    "id": "s6.noToml_S_p",
    "kind": "output",
    "where": "6",
-   "context": "while S's still inverts (45.4% against 37.1%), its passed messages more often carrying a \"Not verified\" section (17.3% against 12.4%)",
+   "context": "while S's labelled 45.4% of failed and 37.1% of passed messages complete, no better tracking, its passed messages more often carrying a \"Not verified\" section (17.3% against 12.4%)",
    "script": "posthoc/sdt_bootstrap.py",
    "output": "posthoc/sdt_bootstrap.txt",
    "anchor": "S, check passed: n 237",
@@ -5565,6 +5585,29 @@
      "in_output": "102/505",
      "rule": "frac_den"
     },
+    {
+     "printed": "20.2%",
+     "in_output": "(20.2%)",
+     "rule": "="
+    },
+    {
+     "printed": "16.4%",
+     "in_output": "= 16.4%",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s9.either",
+   "kind": "output",
+   "where": "9",
+   "context": "read from the message or the record, 20.2% against 16.4%",
+   "script": "posthoc/ledger_share.py",
+   "output": "posthoc/ledger_share.txt",
+   "anchor": "Study 2 S, failed kept trials 103",
+   "nth": 1,
+   "count": 1,
+   "values": [
     {
      "printed": "20.2%",
      "in_output": "(20.2%)",
