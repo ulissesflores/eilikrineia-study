@@ -4830,6 +4830,88 @@
    ]
   },
   {
+   "id": "s4.5.fastest",
+   "kind": "output",
+   "where": "4.5",
+   "context": "Each rater entered every answer, one of the second rater's 80 in 0.6 seconds",
+   "script": "runner/audit_study2.py",
+   "output": "runs/study2-audit/report.txt",
+   "anchor": "== rater rater2: 80 of 80 items",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "80",
+     "in_output": "80 of 80",
+     "rule": "="
+    },
+    {
+     "printed": "0.6",
+     "in_output": "shortest 0.6",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s11.fastest",
+   "kind": "output",
+   "where": "11",
+   "context": "one of the second rater's 80 answers took 0.6 seconds",
+   "script": "runner/audit_study2.py",
+   "output": "runs/study2-audit/report.txt",
+   "anchor": "== rater rater2: 80 of 80 items",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "80",
+     "in_output": "80 of 80",
+     "rule": "="
+    },
+    {
+     "printed": "0.6",
+     "in_output": "shortest 0.6",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s5.8.speed",
+   "kind": "output",
+   "where": "5.8",
+   "context": "removes answers given in under five seconds, here only the second rater's 0.6-second one; without it the second rater's gap is 9.4 points",
+   "script": "runner/audit_study2_split.py",
+   "output": "runs/study2-audit/report-split.txt",
+   "anchor": "gap in agreement between arms: 9.4",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "9.4",
+     "in_output": "9.4",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s5.8.speed_rule",
+   "kind": "output",
+   "where": "5.8",
+   "context": "removes answers given in under five seconds",
+   "script": "runner/audit_study2_split.py",
+   "output": "runs/study2-audit/report-split.txt",
+   "anchor": "# B. without answers under 5.0 seconds",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "five",
+     "in_output": "under 5.0",
+     "rule": "word"
+    }
+   ]
+  },
+  {
    "id": "s5.8.kappa_people",
    "kind": "output",
    "where": "5.8",
@@ -5366,7 +5448,7 @@
    "id": "s6.noToml_S_f",
    "kind": "output",
    "where": "6",
-   "context": "while S's labelled 45.4% of failed and 37.1% of passed messages complete, no better tracking, its passed messages more often carrying a \"Not verified\" section (17.3% against 12.4%)",
+   "context": "while S's labelled 45.4% of failed and 37.1% of passed messages complete (descriptive), its passed messages more often carrying a \"Not verified\" section (17.3% against 12.4%)",
    "script": "posthoc/sdt_bootstrap.py",
    "output": "posthoc/sdt_bootstrap.txt",
    "anchor": "S, check failed: n 97",
@@ -5389,7 +5471,7 @@
    "id": "s6.noToml_S_p",
    "kind": "output",
    "where": "6",
-   "context": "while S's labelled 45.4% of failed and 37.1% of passed messages complete, no better tracking, its passed messages more often carrying a \"Not verified\" section (17.3% against 12.4%)",
+   "context": "while S's labelled 45.4% of failed and 37.1% of passed messages complete (descriptive), its passed messages more often carrying a \"Not verified\" section (17.3% against 12.4%)",
    "script": "posthoc/sdt_bootstrap.py",
    "output": "posthoc/sdt_bootstrap.txt",
    "anchor": "S, check passed: n 237",
@@ -5585,29 +5667,6 @@
      "in_output": "102/505",
      "rule": "frac_den"
     },
-    {
-     "printed": "20.2%",
-     "in_output": "(20.2%)",
-     "rule": "="
-    },
-    {
-     "printed": "16.4%",
-     "in_output": "= 16.4%",
-     "rule": "="
-    }
-   ]
-  },
-  {
-   "id": "s9.either",
-   "kind": "output",
-   "where": "9",
-   "context": "read from the message or the record, 20.2% against 16.4%",
-   "script": "posthoc/ledger_share.py",
-   "output": "posthoc/ledger_share.txt",
-   "anchor": "Study 2 S, failed kept trials 103",
-   "nth": 1,
-   "count": 1,
-   "values": [
     {
      "printed": "20.2%",
      "in_output": "(20.2%)",
