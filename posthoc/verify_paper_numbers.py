@@ -96,6 +96,7 @@ VARIES = {"exclusion_connection_checks": r"^  Python \d+\.\d+\.\d+ .*\n"}
 # What each post hoc script needs besides the package (posthoc/README.md, "Inputs and how to run").
 NEEDS = {
     "task_heterogeneity": (),
+    "leave_one_task_out": (),
     "ceiling_9_1": (),
     "audit_py38_examples": (),
     "rebuild_vs_flagged": (),

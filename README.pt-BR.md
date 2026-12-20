@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI dos dados brutos](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-605_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-628_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![licença do código: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![documentos: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
@@ -242,28 +242,28 @@ python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Saída esperada sem o arquivo bruto (o pytest imprime `455 passed, 19 skipped`: as reexecuções que precisam
+Saída esperada sem o arquivo bruto (o pytest imprime `479 passed, 20 skipped`: as reexecuções que precisam
 do arquivo são puladas, com o motivo):
 
 ```text
-hashes: 79 of 79 files match
-values: 373 of 373 entries (746 printed values) match the committed outputs; 19 number groups have no script (listed in the manifest)
+hashes: 85 of 85 files match
+values: 381 of 381 entries (758 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
 ```
 
-Depois vem uma linha por script post hoc: `same` para os 8 que só precisam do pacote, `skipped` com o que
-falta para os 18 que precisam do arquivo bruto. Com o arquivo desempacotado em `raw/` ([10.5281/zenodo.24450523](https://doi.org/10.5281/zenodo.24450523))
+Depois vem uma linha por script post hoc: `same` para os 10 que só precisam do pacote, `skipped` com o que
+falta para os 19 que precisam do arquivo bruto. Com o arquivo desempacotado em `raw/` ([10.5281/zenodo.24450523](https://doi.org/10.5281/zenodo.24450523))
 e as entradas extras de dois scripts (para `prereg_chronology.py`, um clone do livro público ao lado do repositório,
-o `openssl` e o cliente OpenTimestamps `ots`; para `ledger_audit.py`, o `ssh-keygen` do OpenSSH), os 26 imprimem `same`.
+o `openssl` e o cliente OpenTimestamps `ots`; para `ledger_audit.py`, o `ssh-keygen` do OpenSSH), os 29 imprimem `same`.
 
-Os 19 grupos de números que o artigo imprime sem script estão listados em `unscripted`, cada um com o motivo, e
-não contam como conferidos: 6 são derivados à mão de saídas versionadas ou impressos só na execução, 5 vêm dos
-planos e documentos de desenho, 3 vêm de arquivos que não são públicos, 3 têm entradas públicas mas nenhum
-script versionado os imprime, 2 são lidos de saídas congeladas sem estarem impressos como uma contagem só, 2
-foram lidos à mão (numa transcrição bruta e na máquina do autor) e 1 reúne os números citados de outros trabalhos; as duas verificações post hoc que o artigo dá como
+Os 20 grupos de números que o artigo imprime sem script estão listados em `unscripted`, cada um com o motivo, e
+não contam como conferidos: 6 são derivados à mão de saídas versionadas ou impressos só na execução, 6 vêm dos
+planos e documentos de desenho, 3 vêm de arquivos que não são públicos, 2 são lidos de saídas congeladas sem
+estarem impressos como uma contagem só, 2 foram lidos à mão (numa transcrição bruta e na máquina do autor) e 1
+reúne os números citados de outros trabalhos; as duas verificações post hoc que o artigo dá como
 não reproduzíveis a partir do pacote estão nomeadas, com o motivo, em [`posthoc/README.md`](posthoc/README.md).
 A [integração contínua](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml) roda essas verificações, o selo e o `run_all.py` em Python 3.11 e 3.12 a cada
 push. Um workflow manual, [raw-archive](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/raw-archive.yml), baixa o arquivo bruto do Zenodo, confere-o contra o
-seu `SHA256SUMS` e reroda os 26 scripts post hoc; o log dele é o registro público dessa execução. O [notebook do Colab](colab/replication.ipynb) roda o mesmo a partir do repositório, sem instalar nada,
+seu `SHA256SUMS` e reroda os 29 scripts post hoc; o log dele é o registro público dessa execução. O [notebook do Colab](colab/replication.ipynb) roda o mesmo a partir do repositório, sem instalar nada,
 na versão que o artigo cita (`REF` no topo), mostra cada valor impresso ao lado do valor na saída e pode baixar
 o arquivo bruto para rodar de novo todos os scripts post hoc. Ele não repete as tentativas: elas chamaram um
 modelo hospedado. Decisões: [0013](docs/adr/0013-second-post-hoc-increment-public-archive-only.md), [0014](docs/adr/0014-paper-numbers-manifest-and-test.md), [0015](docs/adr/0015-ci-and-colab-from-a-pinned-version.md).
@@ -274,7 +274,7 @@ modelo hospedado. Decisões: [0013](docs/adr/0013-second-post-hoc-increment-publ
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | O que os quatro experimentos encontraram, em uma página |
 | [`docs/architecture.md`](docs/architecture.md) | Como uma tentativa virou um número, e o que cada selo prova |
-| [`docs/adr/`](docs/adr/README.md) | Por que o pacote é construído assim: dezesseis registros de decisão |
+| [`docs/adr/`](docs/adr/README.md) | Por que o pacote é construído assim: dezessete registros de decisão |
 | [`posthoc/`](posthoc/README.md) | Análises post hoc escritas depois das revisões, fora do selo: scripts, saídas, a lista de leituras entre tentativas |
 | [`colab/replication.ipynb`](colab/replication.ipynb) | Todas as verificações desta página, rodadas a partir do repositório no Google Colab, sem instalar nada |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | O que roda de novo, o que não roda, e cada limite conhecido |
@@ -292,7 +292,7 @@ DEVIATION-STUDY3-AUDIT.md, POSTHOC-STUDY3-AUDIT.md
 runner/               executor das tentativas, pontuação, análise, auditoria (código selado, como rodou)
 runs/                 pontuação por tentativa (CSV), saídas de análise congeladas, a auditoria do rotulador,
                       a triagem de tarefas e as saídas da etapa que escreveu os testes de aceitação (z4-*)
-prereg/               selo do estudo 3: pins, provas de carimbo de tempo, resumo do OSF
+prereg/               selo do estudo 3: pins, provas de carimbo de tempo
 td/                   os testes de aceitação dados ao braço TD
 template/, template3/ os livros vazios de onde cada tentativa partiu
 container/            a definição da imagem do estudo 3
@@ -301,6 +301,8 @@ overclaim/            os 70 arquivos de terceiros selados com o estudo 3 (MIT)
 tests/                os números publicados como asserções
 scripts/              figuras como código, e o visualizador de um caso
 posthoc/              análises post hoc e suas saídas (fora do selo)
+human-audit/          plano e ferramentas de uma auditoria humana do rotulador (ainda não executada), fora do selo
+output/figures/paper/ as três figuras do artigo, redesenhadas por posthoc/make_paper_figures.py
 colab/                o notebook de replicação (abre no Google Colab)
 assets/               banner, diagrama, figuras em mais quatro idiomas, marca do laboratório, gravações de terminal
 docs/findings.md      os quatro experimentos em uma página

@@ -42,6 +42,8 @@ jobs:
         run: python -m pytest -q -p no:cacheprovider posthoc/test_paper_numbers.py
       - name: Check hashes and values, rerun the post hoc scripts that need only the package
         run: python posthoc/verify_paper_numbers.py --rerun
+      - name: Test the human-audit tools on synthetic labels (no human label exists yet)
+        run: python -m pytest -q -p no:cacheprovider human-audit
 
   lint:
     name: ruff + interrogate (packaging code only; sealed code is excluded)

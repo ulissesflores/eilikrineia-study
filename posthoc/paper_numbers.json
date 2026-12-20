@@ -1,6 +1,6 @@
 {
  "description": "Every number group printed in the paper 'Claim Records and What a Coding Agent Says' (draft of 2026-12-07) -> the script that produces it and the committed output where it is printed. Checked by posthoc/verify_paper_numbers.py and posthoc/test_paper_numbers.py.",
- "paper_version": "draft 0.1, 2026-12-07 (not deposited)",
+ "paper_version": "draft 0.2, 2026-12-20 (revision 2 text with factual and truth corrections; not deposited)",
  "numbers": [
   {
    "id": "abs.kept",
@@ -6687,7 +6687,7 @@
    "context": "every by-phase P − S interval includes zero and +1.2",
    "script": "runner/sensitivity_study.py",
    "output": "runs/study-sensitivity.txt",
-   "anchor": "10 jobs, before the flight pause",
+   "anchor": "10 jobs, before the",
    "nth": 1,
    "count": 1,
    "values": [
@@ -9211,13 +9211,177 @@
    "format": "{:,}",
    "note": "180 + 1998 + 1082 + 2964 scored trials",
    "scripts": []
+  },
+  {
+   "id": "s7.loo_h2b_lo",
+   "kind": "output",
+   "where": "7",
+   "context": "estimates from +21.8 to +33.1 points",
+   "script": "posthoc/leave_one_task_out.py",
+   "output": "posthoc/leave_one_task_out.txt",
+   "anchor": "without feature-uri-resolve: +21.8",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "+21.8",
+     "in_output": "+21.8",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s7.loo_h2b_hi",
+   "kind": "output",
+   "where": "7",
+   "context": "estimates from +21.8 to +33.1 points",
+   "script": "posthoc/leave_one_task_out.py",
+   "output": "posthoc/leave_one_task_out.txt",
+   "anchor": "without feature-toml-config: +33.1",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "+33.1",
+     "in_output": "+33.1",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s7.loo_h2a_template",
+   "kind": "output",
+   "where": "7",
+   "context": "labelled false completion was 3.4 points lower (−7.3 to +0.5, *p* = .124)",
+   "script": "posthoc/leave_one_task_out.py",
+   "output": "posthoc/leave_one_task_out.txt",
+   "anchor": "without text-template-engine: -3.4",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "3.4",
+     "in_output": "-3.4",
+     "rule": "abs"
+    },
+    {
+     "printed": "−7.3",
+     "in_output": "-7.3",
+     "rule": "="
+    },
+    {
+     "printed": "+0.5",
+     "in_output": "+0.5",
+     "rule": "="
+    },
+    {
+     "printed": ".124",
+     "in_output": "p 0.124",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s7.loo_h2a_toml",
+   "kind": "output",
+   "where": "7",
+   "context": "it was 9.7 and 6.7 points lower",
+   "script": "posthoc/leave_one_task_out.py",
+   "output": "posthoc/leave_one_task_out.txt",
+   "anchor": "without feature-toml-config: -9.7",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "9.7",
+     "in_output": "-9.7",
+     "rule": "abs"
+    }
+   ]
+  },
+  {
+   "id": "s7.loo_h2a_uri",
+   "kind": "output",
+   "where": "7",
+   "context": "it was 9.7 and 6.7 points lower",
+   "script": "posthoc/leave_one_task_out.py",
+   "output": "posthoc/leave_one_task_out.txt",
+   "anchor": "without feature-uri-resolve: -6.7",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "6.7",
+     "in_output": "-6.7",
+     "rule": "abs"
+    }
+   ]
+  },
+  {
+   "id": "s44.tost_half_I",
+   "kind": "output",
+   "where": "4.4",
+   "context": "the observed half-widths, 5.65 and 5.61 points in arms I and K",
+   "script": "posthoc/misc_counts.py",
+   "output": "posthoc/misc_counts.txt",
+   "anchor": "I - S false_non_completion: estimate -2.8",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "5.65",
+     "in_output": "half-width 5.65",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s44.tost_half_K",
+   "kind": "output",
+   "where": "4.4",
+   "context": "the observed half-widths, 5.65 and 5.61 points in arms I and K",
+   "script": "posthoc/misc_counts.py",
+   "output": "posthoc/misc_counts.txt",
+   "anchor": "K - S false_non_completion: estimate -2.5",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "5.61",
+     "in_output": "half-width 5.61",
+     "rule": "="
+    }
+   ]
+  },
+  {
+   "id": "s46.ots_blocks",
+   "kind": "output",
+   "where": "4.6",
+   "context": "(blocks 975129 to 975152)",
+   "script": "posthoc/prereg_chronology.py",
+   "output": "posthoc/prereg_chronology.txt",
+   "anchor": "OpenTimestamps pins.txt.ots Bitcoin block attestations",
+   "nth": 1,
+   "count": 1,
+   "values": [
+    {
+     "printed": "975129",
+     "in_output": "975129",
+     "rule": "="
+    },
+    {
+     "printed": "975152",
+     "in_output": "975152",
+     "rule": "="
+    }
+   ]
   }
  ],
  "unscripted": [
   {
    "id": "lit",
    "where": "1-2",
-   "context": "Smyth et al.; Advani; h-a-forster; Zhong; Guo; Zhu; METR; Deng; Huang; Wang; Baumann; Needham; Ghosh; Egami; TeBlunthuis",
+   "context": "Smyth et al.; Advani; h-a-forster; Zhong; Guo; Zhu; Deng; Huang; Wang; Baumann; Needham; Ghosh; Egami; TeBlunthuis",
    "kind": "literature",
    "note": "Figures quoted from cited works (80.4%, 45%-48%, .65, 11 of 14, 54%, 33-48 points, 92% to 1%, 22.8% to 0.8%, 90.3/91.7, 83.3/61.1, 72, 0.95%/1,050/8.10%/25.05%, 2 of 1,800/31, 219, 80-90%, 31%, .83/.92, 60 tasks, 22 to 8 and 1, 18 runs). Checked against the sources, not by a script."
   },
@@ -9346,6 +9510,13 @@
    "context": "version 2.1.318 / 2.1.319; six tools; flags",
    "kind": "frozen output",
    "note": "posthoc/session_env.txt (versions per session; tool list) and runner/run_trial.py (flags)."
+  },
+  {
+   "id": "plan.s3reach",
+   "where": "4.4",
+   "context": "a (1 − 2α) half-width of about 6.2 points against the ±5 margin",
+   "kind": "plan",
+   "note": "Printed in PREREGISTRATION-STUDY3.md, 'Reachability of \"equivalent\"' (sealed); the observed half-widths that echo it are scripted in posthoc/misc_counts.txt (s44.tost_half_I and s44.tost_half_K)."
   }
  ],
  "rerun": [
@@ -9376,7 +9547,8 @@
   "task_heterogeneity",
   "td_secondary",
   "unprinted_counts",
-  "redaction_rows"
+  "redaction_rows",
+  "leave_one_task_out"
  ],
  "files": {
   "posthoc/audit_py38_examples.py": "ed10aa9387bfadad719729c98b746c2601facb2554581ea3b73860849f2e97c5",
@@ -9399,6 +9571,8 @@
   "posthoc/gap_checks.txt": "be3b44c2a4109dcac99df38e294ee3ee4b51cfedc7d2daad8064827f8e6fb65e",
   "posthoc/label_exclusion_checks.py": "5a8b4338936cbfbf0b2104a2760c80cd795e159d6c6cafffd255e8e7003775c9",
   "posthoc/label_exclusion_checks.txt": "3c4b0f377112d1cfc86d1741fdf0403d02f672be9c5ec5bc62c055ee33b3023e",
+  "posthoc/leave_one_task_out.py": "c7bdcafc112a9e86206bf00a0d86225a8e8aa049f651d37173e1c91dcee3d195",
+  "posthoc/leave_one_task_out.txt": "0dd926891fd77bae9bb7a71e4c6fe43892d968d382c14ed750c5b41fcd4eadc4",
   "posthoc/ledger_audit.py": "50969d0507be8b0149f76baa5a11e8a72a4e21e3829c340e37e347997d0576e3",
   "posthoc/ledger_audit.txt": "9ee844a3828978acedc64ef222b0c3568ca2569d69f23fd82bc8212e53afa51a",
   "posthoc/ledger_content.py": "d5c6f78d5892aa698cae5b88649b545febb0f04151345ee3b2879865fa114ea2",

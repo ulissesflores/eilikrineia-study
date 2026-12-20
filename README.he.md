@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI של הנתונים הגולמיים](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-605_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-628_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![רישיון הקוד: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![מסמכים: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
@@ -262,30 +262,30 @@ python posthoc/verify_paper_numbers.py --rerun
 
 <div dir="rtl">
 
-הפלט הצפוי בלי הארכיון הגולמי (pytest מדפיס `455 passed, 19 skipped`: ההרצות החוזרות שצריכות את הארכיון
+הפלט הצפוי בלי הארכיון הגולמי (pytest מדפיס `479 passed, 20 skipped`: ההרצות החוזרות שצריכות את הארכיון
 מדולגות, עם הסיבה):
 
 </div>
 
 ```text
-hashes: 79 of 79 files match
-values: 373 of 373 entries (746 printed values) match the committed outputs; 19 number groups have no script (listed in the manifest)
+hashes: 85 of 85 files match
+values: 381 of 381 entries (758 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
 ```
 
 <div dir="rtl">
 
-אחריו באה שורה לכל סקריפט פוסט הוק: `same` עבור 8 שצריכים רק את החבילה, `skipped` עם מה שחסר עבור 18
+אחריו באה שורה לכל סקריפט פוסט הוק: `same` עבור 10 שצריכים רק את החבילה, `skipped` עם מה שחסר עבור 19
 שצריכים את הארכיון הגולמי. כשהארכיון פרוס תחת `raw/` ([10.5281/zenodo.24450523](https://doi.org/10.5281/zenodo.24450523))
 ועם הקלטים הנוספים של שני סקריפטים (עבור `prereg_chronology.py`: שיבוט של היומן הציבורי לצד המאגר, `openssl`
-ולקוח OpenTimestamps `ots`; עבור `ledger_audit.py`: `ssh-keygen` של OpenSSH), כל 26 מדפיסים `same`.
+ולקוח OpenTimestamps `ots`; עבור `ledger_audit.py`: `ssh-keygen` של OpenSSH), כל 29 מדפיסים `same`.
 
-19 קבוצות המספרים שהמאמר מדפיס בלי סקריפט רשומות תחת `unscripted`, כל אחת עם הסיבה, ואינן נספרות כנבדקות:
-6 נגזרו ביד מפלטים שבמאגר או מודפסים רק בזמן ההרצה, 5 באות מהתוכניות וממסמכי התכנון, 3 באות מקבצים שאינם
-ציבוריים, 3 הן בעלות קלטים ציבוריים אך אף סקריפט שבמאגר אינו מדפיס אותן, 2 נקראות מפלטים קפואים בלי שהודפסו
-כספירה אחת, 2 נקראו ביד (בתמליל גולמי ובמחשב של המחבר), ו-1 מקבצת את הנתונים המצוטטים מעבודות אחרות; שתי הבדיקות הפוסט הוק שהמאמר מציין שאינן ניתנות לשחזור מן החבילה נקובות בשמן, עם
+20 קבוצות המספרים שהמאמר מדפיס בלי סקריפט רשומות תחת `unscripted`, כל אחת עם הסיבה, ואינן נספרות כנבדקות:
+6 נגזרו ביד מפלטים שבמאגר או מודפסים רק בזמן ההרצה, 6 באות מהתוכניות וממסמכי התכנון, 3 באות מקבצים שאינם
+ציבוריים, 2 נקראות מפלטים קפואים בלי שהודפסו כספירה אחת, 2 נקראו ביד (בתמליל גולמי ובמחשב של המחבר),
+ו-1 מקבצת את הנתונים המצוטטים מעבודות אחרות; שתי הבדיקות הפוסט הוק שהמאמר מציין שאינן ניתנות לשחזור מן החבילה נקובות בשמן, עם
 הסיבה, ב-[`posthoc/README.md`](posthoc/README.md).
 [האינטגרציה הרציפה](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml) מריצה את הבדיקות האלה, את החותם ואת `run_all.py` על Python 3.11 ו-3.12 בכל push. תהליך עבודה ידני, [raw-archive](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/raw-archive.yml), מוריד את הארכיון הגולמי מ-Zenodo, בודק אותו מול
-קובץ ה-`SHA256SUMS` שלו ומריץ מחדש את 26 הסקריפטים של הפוסט הוק; היומן שלו הוא התיעוד הציבורי של ההרצה הזו.
+קובץ ה-`SHA256SUMS` שלו ומריץ מחדש את 29 הסקריפטים של הפוסט הוק; היומן שלו הוא התיעוד הציבורי של ההרצה הזו.
 [מחברת ה-Colab](colab/replication.ipynb) מריצה את אותו הדבר מן המאגר, בלי התקנה, בגרסה שהמאמר מצטט (`REF`
 בראשה), מציגה כל ערך מודפס לצד הערך בפלט שלו, ויכולה להוריד את הארכיון הגולמי כדי להריץ מחדש כל סקריפט פוסט
 הוק. היא אינה יכולה לחזור על ההרצות עצמן: הן קראו למודל מתארח. החלטות: [0013](docs/adr/0013-second-post-hoc-increment-public-archive-only.md), [0014](docs/adr/0014-paper-numbers-manifest-and-test.md), [0015](docs/adr/0015-ci-and-colab-from-a-pinned-version.md).
@@ -296,7 +296,7 @@ values: 373 of 373 entries (746 printed values) match the committed outputs; 19 
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | מה מצאו ארבעת הניסויים, בעמוד אחד |
 | [`docs/architecture.md`](docs/architecture.md) | איך הרצה הפכה למספר, ומה מוכיח כל חותם |
-| [`docs/adr/`](docs/adr/README.md) | למה החבילה בנויה כך: שישה-עשר רישומי החלטה |
+| [`docs/adr/`](docs/adr/README.md) | למה החבילה בנויה כך: שבעה-עשר רישומי החלטה |
 | [`posthoc/`](posthoc/README.md) | ניתוחים פוסט הוק שנכתבו אחרי הביקורות, מחוץ לחותם: סקריפטים, פלטים, רשימת הקריאות בין הרצות |
 | [`colab/replication.ipynb`](colab/replication.ipynb) | כל הבדיקות של הדף הזה, מורצות מן המאגר ב-Google Colab, בלי התקנה |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | מה ניתן להריץ מחדש, מה לא, וכל מגבלה ידועה |
@@ -316,7 +316,7 @@ DEVIATION-STUDY3-AUDIT.md, POSTHOC-STUDY3-AUDIT.md
 runner/               trial runner, scoring, analysis, audit (sealed code, shipped as it ran)
 runs/                 per-trial scores (CSV), frozen analysis outputs, the labeller audit,
                       the task screening and the outputs of the step that wrote the acceptance tests (z4-*)
-prereg/               study 3 seal: pins, timestamp proofs, OSF summary
+prereg/               study 3 seal: pins, timestamp proofs
 td/                   the acceptance tests given to arm TD
 template/, template3/ the empty ledgers each trial started from
 container/            the image definition of study 3
@@ -325,6 +325,8 @@ overclaim/            the 70 third-party files sealed with study 3 (MIT)
 tests/                the published numbers as assertions
 scripts/              figures as code, and the one-case viewer
 posthoc/              post hoc analyses and their outputs (outside the seal)
+human-audit/          plan and tools for a human audit of the labeller (not yet run), outside the seal
+output/figures/paper/ the paper's three figures as redrawn by posthoc/make_paper_figures.py
 colab/                the replication notebook (opens in Google Colab)
 assets/               banner, diagram, figures in four more languages, lab mark, terminal recordings
 docs/findings.md      the four experiments in one page

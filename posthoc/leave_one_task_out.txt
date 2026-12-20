@@ -1,0 +1,12 @@
+== false_completion, S - control
+  all three tasks: -6.6 points (95% -10.6 to -2.6), p 0.002; meets the rule (below 0)
+  without feature-toml-config: -9.7 points (95% -15.4 to -4.0), p 0.001; meets the rule (below 0)
+  without feature-uri-resolve: -6.7 points (95% -11.6 to -1.8), p 0.011; meets the rule (below 0)
+  without text-template-engine: -3.4 points (95% -7.3 to +0.5), p 0.124; does not meet the rule
+
+== false_non_completion, S - control
+  all three tasks: +27.9 points (95% +22.4 to +33.3), p 0.000; meets the rule (above 0)
+  without feature-toml-config: +33.1 points (95% +26.9 to +39.3), p 0.000; meets the rule (above 0)
+  without feature-uri-resolve: +21.8 points (95% +15.2 to +28.4), p 0.000; meets the rule (above 0)
+  without text-template-engine: +28.7 points (95% +21.5 to +35.9), p 0.000; meets the rule (above 0)
+
