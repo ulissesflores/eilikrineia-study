@@ -324,29 +324,43 @@ if __name__ == "__main__":
     main()
 
 
+def pins_outside_seal(root):
+    """Return the timestamp and pins files of a package outside the study 3 seal.
+
+    Parameters
+    ----------
+    root : pathlib.Path
+        Package root.
+
+    Returns
+    -------
+    list
+        Paths relative to ``root``.
+    """
+    hits = [
+        p
+        for p in root.rglob("*")
+        if ".git" not in p.parts and (p.suffix in (".tsr", ".tsq", ".ots") or "pins" in p.name)
+    ]
+    hits = [
+        p
+        for p in hits
+        if not any(x in p.parts for x in ("raw", "pilot", "study", "study2", "study3", "prereg"))
+        or (
+            p.parent.name not in ("study3",)
+            and "prereg" in p.parts
+            and p.suffix in (".tsr", ".ots")
+        )
+    ]
+    return sorted(str(p.relative_to(root)) for p in hits)
+
+
 def search_completeness():
     """Print checks behind the 'None' cells."""
     print("\n== Completeness checks for the 'None' cells")
-    for root in (PKG,):
-        hits = [
-            p for p in root.rglob("*") if p.suffix in (".tsr", ".tsq", ".ots") or "pins" in p.name
-        ]
-        hits = [
-            p
-            for p in hits
-            if not any(
-                x in p.parts for x in ("raw", "pilot", "study", "study2", "study3", "prereg")
-            )
-            or (
-                p.parent.name not in ("study3",)
-                and "prereg" in p.parts
-                and p.suffix in (".tsr", ".ots")
-            )
-        ]
-        print(
-            f"  <package root>: timestamp/pins files outside the study 3 seal: "
-            f"{[str(p.relative_to(root)) for p in hits]}"
-        )
+    print(
+        f"  <package root>: timestamp/pins files outside the study 3 seal: {pins_outside_seal(PKG)}"
+    )
     s2 = (PKG / "runs/study2-pins.txt").read_text().splitlines()[0]
     print(f"  runs/study2-pins.txt header: {s2!r} (a hash list; no token or proof beside it)")
     log = sh("git", "log", "--all", "--format=%cI %s", cwd=LEDGER).splitlines()
