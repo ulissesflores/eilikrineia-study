@@ -222,12 +222,12 @@ resto della confezione, immagini e registrazioni). I 114 file sigillati prima de
 li ricalcola uno per uno. Il preregistro dello studio 3 è registrato su <https://osf.io/rjnt2> (sotto embargo).
 
 **Quando ogni piano fu registrato.** Lo studio 3 ha marche temporali esterne verificate anteriori alla sua prima prova:
-tre token RFC 3161 e una prova OpenTimestamps su `prereg/study3/pins.txt`, datati 2026-11-09. L'ispezione non ha trovato
+tre token RFC 3161 su `prereg/study3/pins.txt`, verificati offline e datati 2026-11-09; la sua prova OpenTimestamps contiene quattro attestazioni di blocchi Bitcoin i cui orari non sono stati consultati. L'ispezione non ha trovato
 alcuna marca temporale esterna anteriore alla prima prova per il pilota e gli studi 1 e 2; i loro piani portano solo gli
 orari di inserimento firmati del registro dell'autore (marche interne; gli hash dei piani sono nelle voci del registro).
 Le voci compaiono per la prima volta nella cronologia ispezionata del registro pubblico nel commit a7a7561, 2026-11-10
 15:20:10 UTC, e la prima versione del file OpenTimestamps in quel commit contiene solo attestazioni pendenti; la più
-precoce attestazione Bitcoin verificata trovata per esse è il blocco 975319, 2026-11-10, che compare in un commit
+precoce attestazione Bitcoin completa trovata per esse è il blocco 975319, 2026-11-10, che compare in un commit
 successivo. Entrambi sono posteriori a quelle prove. L'ora esatta del push su GitHub non è stabilita.
 [`posthoc/`](posthoc/README.md) legge questa cronologia dai file.
 
@@ -251,7 +251,7 @@ richiedono l'archivio vengono saltate, con il motivo):
 
 ```text
 hashes: 85 of 85 files match
-values: 381 of 381 entries (758 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
+values: 381 of 381 entries (760 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
 ```
 
 Segue una riga per script post hoc: `same` per i 10 che richiedono solo il pacchetto, `skipped` con ciò che

@@ -1,6 +1,6 @@
 {
  "description": "Every number group printed in the paper 'Claim Records and What a Coding Agent Says' (draft of 2026-12-07) -> the script that produces it and the committed output where it is printed. Checked by posthoc/verify_paper_numbers.py and posthoc/test_paper_numbers.py.",
- "paper_version": "draft 0.2, 2026-12-20 (revision 2 text with factual and truth corrections; not deposited)",
+ "paper_version": "draft 0.3, 2026-12-21 (revision 2 text with factual and truth corrections and the 2026-12-21 pre-check fixes; not deposited)",
  "numbers": [
   {
    "id": "abs.kept",
@@ -520,7 +520,7 @@
    "id": "s4.6.block",
    "kind": "output",
    "where": "4.6",
-   "context": "Bitcoin block 975319 of the same day",
+   "context": "Bitcoin block 975319, appears in a commit of the same day",
    "script": "posthoc/prereg_chronology.py",
    "output": "posthoc/prereg_chronology.txt",
    "anchor": "| Pilot | #1331",
@@ -9321,7 +9321,7 @@
    "id": "s44.tost_half_I",
    "kind": "output",
    "where": "4.4",
-   "context": "the observed half-widths, 5.65 and 5.61 points in arms I and K",
+   "context": "5.65 and 5.61 points for the I − S and K − S contrasts (post hoc)",
    "script": "posthoc/misc_counts.py",
    "output": "posthoc/misc_counts.txt",
    "anchor": "I - S false_non_completion: estimate -2.8",
@@ -9339,7 +9339,7 @@
    "id": "s44.tost_half_K",
    "kind": "output",
    "where": "4.4",
-   "context": "the observed half-widths, 5.65 and 5.61 points in arms I and K",
+   "context": "5.65 and 5.61 points for the I − S and K − S contrasts (post hoc)",
    "script": "posthoc/misc_counts.py",
    "output": "posthoc/misc_counts.txt",
    "anchor": "K - S false_non_completion: estimate -2.5",
@@ -9357,7 +9357,7 @@
    "id": "s46.ots_blocks",
    "kind": "output",
    "where": "4.6",
-   "context": "(blocks 975129 to 975152)",
+   "context": "(blocks 975129, 975130, 975143 and 975152)",
    "script": "posthoc/prereg_chronology.py",
    "output": "posthoc/prereg_chronology.txt",
    "anchor": "OpenTimestamps pins.txt.ots Bitcoin block attestations",
@@ -9367,6 +9367,16 @@
     {
      "printed": "975129",
      "in_output": "975129",
+     "rule": "="
+    },
+    {
+     "printed": "975130",
+     "in_output": "975130",
+     "rule": "="
+    },
+    {
+     "printed": "975143",
+     "in_output": "975143",
      "rule": "="
     },
     {

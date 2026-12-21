@@ -96,7 +96,7 @@ The word "preregistered" is used here only in its exact sense, and the dates dif
 
 | Experiment | Plan recorded in the author's signed ledger | External timestamp before the first trial | First appearance in the inspected public ledger history |
 | --- | --- | --- | --- |
-| Study 3 | entry #1543, 2026-11-09 | verified: three RFC 3161 tokens and an OpenTimestamps proof over `prereg/study3/pins.txt` | commit a7a7561, 2026-11-10 15:20:10 UTC (the tokens and the proof were already external) |
+| Study 3 | entry #1543, 2026-11-09 | verified: three RFC 3161 tokens over `prereg/study3/pins.txt` (its OpenTimestamps proof holds four Bitcoin block attestations whose times were not looked up) | commit a7a7561, 2026-11-10 15:20:10 UTC (the tokens and the proof were already external) |
 | Pilot, study 1, study 2 | entries #1331, #1411, #1536, before each first trial | none found by the inspection; the plans carry only the signed entry times of the author's ledger (internal timestamps) | commit a7a7561, 2026-11-10 15:20:10 UTC, after those trials |
 
 Study 3 therefore has verified external timestamps from before its first trial. For the pilot and studies 1 and 2 the
@@ -104,7 +104,7 @@ inspection found none; their plans are hash-chained, signed records made before 
 the inspection found no external timestamp before their first trial (their plans carry the signed entry times of the author's ledger). The plan hashes are in the ledger entries; the entries first appear in
 the inspected public ledger history in commit a7a7561 (2026-11-10 15:20:10 UTC). The first version of the
 OpenTimestamps file (`.ots`) in that commit holds only pending attestations; the attestation in Bitcoin block 975319
-(2026-11-10), the earliest verified one found for them, appears in a later commit (abfd019). These are three different
+(2026-11-10), the earliest complete one found for them, appears in a later commit (abfd019). These are three different
 things (plan hashes, commit time, Bitcoin anchor); the exact GitHub push time is not established.
 `posthoc/prereg_chronology.py` reads from the files the entry times and hashes, whether each plan's SHA-256 is among
 the entry's attachments, whether each saved trial schedule is reproduced from the entry hash, the Bitcoin block

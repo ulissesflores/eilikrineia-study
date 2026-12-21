@@ -221,12 +221,12 @@ del empaquetado, imágenes y grabaciones). Los 114 archivos sellados antes de qu
 recalcula cada uno. El prerregistro del estudio 3 está registrado en <https://osf.io/rjnt2> (bajo embargo).
 
 **Cuándo se registró cada plan.** El estudio 3 tiene sellos de tiempo externos verificados anteriores a su primer ensayo:
-tres tokens RFC 3161 y una prueba OpenTimestamps sobre `prereg/study3/pins.txt`, fechados el 2026-11-09. La inspección no
+tres tokens RFC 3161 sobre `prereg/study3/pins.txt`, verificados sin conexión y fechados el 2026-11-09; su prueba OpenTimestamps tiene cuatro atestaciones de bloques de Bitcoin cuyas horas no se consultaron. La inspección no
 encontró ningún sello de tiempo externo anterior al primer ensayo para el piloto y los estudios 1 y 2; sus planes solo
 llevan las horas de entrada firmadas del libro del autor (sellos internos; los hashes de los planes están en las
 entradas del libro). Las entradas aparecen por primera vez en el historial inspeccionado del libro público en el commit
 a7a7561, 2026-11-10 15:20:10 UTC, y la primera versión del archivo OpenTimestamps en ese commit solo tiene atestaciones
-pendientes; la atestación de Bitcoin verificada más temprana que se encontró para ellos es el bloque 975319, 2026-11-10,
+pendientes; la atestación de Bitcoin completa más temprana que se encontró para ellos es el bloque 975319, 2026-11-10,
 que aparece en un commit posterior. Ambos son posteriores a esos ensayos. No se ha establecido la hora exacta del push a
 GitHub. [`posthoc/`](posthoc/README.md) lee esta cronología a partir de los archivos.
 
@@ -250,7 +250,7 @@ necesitan el archivo se omiten, con el motivo):
 
 ```text
 hashes: 85 of 85 files match
-values: 381 of 381 entries (758 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
+values: 381 of 381 entries (760 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
 ```
 
 Sigue una línea por script post hoc: `same` para los 10 que solo necesitan el paquete, `skipped` con lo que

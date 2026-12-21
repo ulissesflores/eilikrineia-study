@@ -217,13 +217,11 @@ da embalagem, imagens e gravações). Os 114 arquivos selados antes de o estudo 
 com provas RFC 3161 e OpenTimestamps) são entregues byte a byte idênticos, e um teste recalcula cada um. O
 pré-registro do estudo 3 está registrado em <https://osf.io/rjnt2> (sob embargo).
 
-**Quando cada plano foi registrado.** O estudo 3 tem carimbos externos verificados anteriores à sua primeira tentativa: três
-tokens RFC 3161 e uma prova OpenTimestamps sobre `prereg/study3/pins.txt`, datados de 2026-11-09. A inspeção não
+**Quando cada plano foi registrado.** O estudo 3 tem carimbos externos verificados anteriores à sua primeira tentativa: três tokens RFC 3161 sobre `prereg/study3/pins.txt`, verificados offline e datados de 2026-11-09; a prova OpenTimestamps dele tem quatro atestações de blocos Bitcoin cujos horários não foram consultados. A inspeção não
 encontrou carimbo externo anterior à primeira tentativa para o piloto e os estudos 1 e 2; os planos deles só têm os
 horários de entrada assinados do livro do autor (carimbos internos; os hashes dos planos estão nas entradas do livro).
 As entradas aparecem pela primeira vez no histórico inspecionado do livro público no commit a7a7561, 2026-11-10 15:20:10
-UTC, e a primeira versão do arquivo OpenTimestamps nesse commit só tem atestações pendentes; a atestação Bitcoin
-verificada mais antiga que encontrei para eles é o bloco 975319, 2026-11-10, que aparece num commit posterior. Ambos são
+UTC, e a primeira versão do arquivo OpenTimestamps nesse commit só tem atestações pendentes; a atestação Bitcoin completa mais antiga que encontrei para eles é o bloco 975319, 2026-11-10, que aparece num commit posterior. Ambos são
 posteriores a essas tentativas. A hora exata do push no GitHub não está estabelecida.
 [`posthoc/`](posthoc/README.md) lê essa cronologia a partir dos arquivos.
 
@@ -247,7 +245,7 @@ do arquivo são puladas, com o motivo):
 
 ```text
 hashes: 85 of 85 files match
-values: 381 of 381 entries (758 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
+values: 381 of 381 entries (760 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
 ```
 
 Depois vem uma linha por script post hoc: `same` para os 10 que só precisam do pacote, `skipped` com o que
