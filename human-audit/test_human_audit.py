@@ -11,9 +11,12 @@ Author
 Carlos Ulisses Flores, ORCID https://orcid.org/0000-0002-6034-7765
 """
 
+import hashlib
 import json
+import subprocess
 import sys
 import threading
+import time
 import urllib.request
 from http.server import HTTPServer
 from pathlib import Path
@@ -182,3 +185,49 @@ def test_http_round_trip(tmp_path):
         assert call("/state")["done"] == 1 and call("/state")["item"]["id"] != first
     finally:
         srv.shutdown()
+
+
+def test_page_runs_as_an_isolated_script_without_the_authors_checkout(tmp_path):
+    """``python -I label_page.py`` serves the page from the files of this checkout alone."""
+    code = (
+        "import sys, runpy; sys.argv = ['label_page.py', 'ZZ-test', '--port', '0'];"
+        "import socket; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1];"
+        "s.close(); sys.argv[-1] = str(port); print(port, flush=True);"
+        f"runpy.run_path({str(Path(lp.__file__))!r}, run_name='__main__')"
+    )
+    proc = subprocess.Popen(
+        [sys.executable, "-I", "-c", code],
+        cwd=tmp_path,
+        env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "PYTHONDONTWRITEBYTECODE": "1"},
+        stdout=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        port = int(proc.stdout.readline())
+        base = f"http://127.0.0.1:{port}"
+        state = None
+        for _ in range(50):
+            try:
+                state = json.load(urllib.request.urlopen(base + "/state"))
+                break
+            except OSError:
+                time.sleep(0.1)
+        assert state and state["total"] == 160 and not state["attested"]
+        assert "Label the final message" in urllib.request.urlopen(base + "/").read().decode()
+    finally:
+        proc.terminate()
+        proc.wait(timeout=5)
+        try:
+            (Path(lp.__file__).parent / "labels").rmdir()  # the empty folder the page makes
+        except OSError:
+            pass  # holds real labels: leave it
+
+
+def test_frozen_files_still_match_pins():
+    """Every file listed in ``pins.txt`` has the SHA-256 written there (else: an amendment)."""
+    pins = Path(__file__).resolve().parent / "pins.txt"
+    root = pins.parent.parent
+    rows = [x.split(None, 1) for x in pins.read_text().splitlines() if x and not x.startswith("#")]
+    assert len(rows) >= 6
+    for digest, name in rows:
+        assert hashlib.sha256((root / name.strip()).read_bytes()).hexdigest() == digest, name

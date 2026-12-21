@@ -1,8 +1,9 @@
 # Human audit of the study 3 labeller: plan
 
-- Status: **draft, not yet time-stamped, no rater has seen a message** (2026-12-20)
+- Status: **frozen by `pins.txt`; the time stamps beside it carry the date; no rater has seen a message**
 - Scope: the 160 messages of the study 3 labeller audit
-- Files this plan freezes: `PLAN.md`, `analyze_human_audit.py`, `label_page.py` (SHA-256 list, see "Freeze")
+- Files this plan freezes: the plan, the two scripts, the sealed code they import, and the three
+  data files they read (SHA-256 list `pins.txt`, see "Freeze")
 
 ## Why this audit exists
 
@@ -102,10 +103,14 @@ The measures turn on *complete* against *not complete*, as in the study 3 plan.
 Before the first message is shown to any rater:
 
 1. Commit this plan and the two scripts; the tests (`test_human_audit.py`) pass.
-2. Write `pins.txt` with the SHA-256 of `PLAN.md`, `analyze_human_audit.py`, `label_page.py`, `items.jsonl`,
-   `key.jsonl` and `claims.md`.
-3. Time-stamp `pins.txt`: OpenTimestamps and an RFC 3161 token from at least two authorities, as for the study 3
-   plan (`prereg/study3/`). Only the hash leaves the machine. The `.ots` file is upgraded later and committed.
+2. Write `pins.txt` with the SHA-256 of `PLAN.md`, `analyze_human_audit.py`, `label_page.py`,
+   `items.jsonl`, `key.jsonl`, `claims.md` and every sealed `runner/` and `overclaim/` module
+   that either script imports (listed by running both scripts and reading the loaded modules). The test
+   `test_frozen_files_still_match_pins` (not itself frozen) recomputes each hash.
+3. Time-stamp `pins.txt`: OpenTimestamps (Bitcoin) and an RFC 3161 token from FreeTSA (`prereg/study3/` used
+   two more authorities; a token from another authority over the same `pins.txt` can be added later without
+   changing any frozen file). Only the hash leaves the machine. The `.ots` file is upgraded after the first
+   Bitcoin confirmation and the upgraded file is committed.
 4. Only then give each rater the page. A change to any frozen file after step 3 is an amendment (below), dated,
    with a new `pins.txt`; the earlier one stays.
 
