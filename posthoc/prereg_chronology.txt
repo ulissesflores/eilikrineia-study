@@ -15,7 +15,7 @@ Study 3 seal: prereg/study3/pins.txt
 Note: block heights are printed as read from the proofs; their times need a Bitcoin node and were not looked up.
 
 == Completeness checks for the 'None' cells
-  <package root>: timestamp/pins files outside the study 3 seal: ['runs/study2-pins.txt']
+  <package root>: timestamp/pins files outside the study 3 seal: ['human-audit/pins.txt', 'human-audit/pins.txt.freetsa.tsr', 'human-audit/pins.txt.ots', 'human-audit/pins.txt.tsq', 'runs/study2-pins.txt']
   runs/study2-pins.txt header: '# study 2 pins (sha256), 2026-11-07T19:02:19Z' (a hash list; no token or proof beside it)
   ledger commit for #106: ['2026-10-31T16:59:12-03:00 chain: through #106, head c5e379ad0af5']; first commit for #1543: 2026-11-10T12:20:10-03:00 chain: through #1543, head 100e632f8184; commits strictly between (all refs): []
   local main == origin/main: True

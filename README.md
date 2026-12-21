@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![raw data DOI](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-630_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-631_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![code license: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![documents: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
@@ -211,12 +211,11 @@ other packaging, pictures and recordings). The 114 files sealed before study 3 r
 RFC 3161 and OpenTimestamps proofs) are shipped byte-identical, and a test recomputes every one. The study 3
 preregistration is registered at <https://osf.io/rjnt2> (embargoed).
 
-**When each plan was recorded.** Study 3 has verified external timestamps from before its first trial: three RFC 3161
-tokens and an OpenTimestamps proof over `prereg/study3/pins.txt`, dated 2026-11-09. The inspection found no external
+**When each plan was recorded.** Study 3 has verified external timestamps from before its first trial: three RFC 3161 tokens over `prereg/study3/pins.txt`, verified offline and dated 2026-11-09; its OpenTimestamps proof holds four Bitcoin block attestations whose times were not looked up. The inspection found no external
 timestamp from before the first trial for the pilot and studies 1 and 2; their plans carry only the signed entry times
 of the author's ledger (internal timestamps; the plan hashes are in the ledger entries). The entries first appear in
 the inspected public ledger history in commit a7a7561, 2026-11-10 15:20:10 UTC, and the first version of the
-OpenTimestamps file in that commit holds only pending attestations; the earliest verified Bitcoin attestation found
+OpenTimestamps file in that commit holds only pending attestations; the earliest complete Bitcoin attestation found
 for them is block 975319, 2026-11-10, which appears in a later commit. Both come after those trials. The exact GitHub
 push time is not established.
 [`posthoc/`](posthoc/README.md) reads this chronology from the files.
@@ -236,12 +235,12 @@ python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Expected output without the raw archive (pytest prints `479 passed, 20 skipped`: the reruns that need the
+Expected output without the raw archive (pytest prints `480 passed, 20 skipped`: the reruns that need the
 archive are skipped, with the reason):
 
 ```text
 hashes: 85 of 85 files match
-values: 381 of 381 entries (758 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
+values: 381 of 381 entries (760 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
 ```
 
 One line per post hoc script follows: `same` for the 10 that need only the package, `skipped` with what is

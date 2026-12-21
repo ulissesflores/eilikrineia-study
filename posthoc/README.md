@@ -199,14 +199,13 @@ Every other figure the paper prints without a committed script is listed, with t
 
 Read from `prereg_chronology.txt`:
 
-- Study 3 has verified external timestamps from before its first trial: `prereg/study3/pins.txt` was stamped by three RFC 3161 authorities and by OpenTimestamps on
-  2026-11-09, before the first trial of study 3 (2026-11-09T05:00:44Z).
+- Study 3 has verified external timestamps from before its first trial: `prereg/study3/pins.txt` was stamped by three RFC 3161 authorities on 2026-11-09, before the first trial of study 3 (2026-11-09T05:00:44Z). Its OpenTimestamps proof holds four Bitcoin block attestations (blocks 975129, 975130, 975143 and 975152) whose times were not looked up, so it is not relied on for the timing.
 - Pilot, study 1 and study 2: the inspection found no external timestamp from before the first trial. Each plan was
   recorded in the author's signed, hash-chained ledger (entries #1331, #1411, #1536) before its first trial, which
   gives only the signed entry time of that ledger (an internal timestamp), and the saved trial schedule is reproduced
   from the entry hash. Those entries (their plan hashes) first appear in the inspected public ledger history in
   commit a7a7561, 2026-11-10 15:20:10 UTC. The first version of the `.ots` file in that commit holds pending
-  attestations only; the earliest verified Bitcoin attestation found that covers them is block 975319, 2026-11-10,
+  attestations only; the earliest complete Bitcoin attestation found that covers them is block 975319, 2026-11-10,
   which appears in a later commit (abfd019). Both are after the trials of those three batches. These are three
   different things (plan hashes, commit time, Bitcoin anchor). The exact time GitHub first served the entries is not
   established by git history.

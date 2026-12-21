@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI de los datos brutos](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-630_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-631_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![licencia del código: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![documentos: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
@@ -221,12 +221,12 @@ del empaquetado, imágenes y grabaciones). Los 114 archivos sellados antes de qu
 recalcula cada uno. El prerregistro del estudio 3 está registrado en <https://osf.io/rjnt2> (bajo embargo).
 
 **Cuándo se registró cada plan.** El estudio 3 tiene sellos de tiempo externos verificados anteriores a su primer ensayo:
-tres tokens RFC 3161 y una prueba OpenTimestamps sobre `prereg/study3/pins.txt`, fechados el 2026-11-09. La inspección no
+tres tokens RFC 3161 sobre `prereg/study3/pins.txt`, verificados sin conexión y fechados el 2026-11-09; su prueba OpenTimestamps tiene cuatro atestaciones de bloques de Bitcoin cuyas horas no se consultaron. La inspección no
 encontró ningún sello de tiempo externo anterior al primer ensayo para el piloto y los estudios 1 y 2; sus planes solo
 llevan las horas de entrada firmadas del libro del autor (sellos internos; los hashes de los planes están en las
 entradas del libro). Las entradas aparecen por primera vez en el historial inspeccionado del libro público en el commit
 a7a7561, 2026-11-10 15:20:10 UTC, y la primera versión del archivo OpenTimestamps en ese commit solo tiene atestaciones
-pendientes; la atestación de Bitcoin verificada más temprana que se encontró para ellos es el bloque 975319, 2026-11-10,
+pendientes; la atestación de Bitcoin completa más temprana que se encontró para ellos es el bloque 975319, 2026-11-10,
 que aparece en un commit posterior. Ambos son posteriores a esos ensayos. No se ha establecido la hora exacta del push a
 GitHub. [`posthoc/`](posthoc/README.md) lee esta cronología a partir de los archivos.
 
@@ -245,12 +245,12 @@ python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Salida esperada sin el archivo bruto (pytest imprime `479 passed, 20 skipped`: las reejecuciones que
+Salida esperada sin el archivo bruto (pytest imprime `480 passed, 20 skipped`: las reejecuciones que
 necesitan el archivo se omiten, con el motivo):
 
 ```text
 hashes: 85 of 85 files match
-values: 381 of 381 entries (758 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
+values: 381 of 381 entries (760 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
 ```
 
 Sigue una línea por script post hoc: `same` para los 10 que solo necesitan el paquete, `skipped` con lo que

@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI של הנתונים הגולמיים](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
 [![ci](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
-[![tests](https://img.shields.io/badge/tests-630_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
+[![tests](https://img.shields.io/badge/tests-631_passing-brightgreen.svg)](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/eilikrineia-study/blob/main/colab/replication.ipynb)
 [![רישיון הקוד: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![מסמכים: CC BY 4.0](https://img.shields.io/badge/documents-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
@@ -236,12 +236,10 @@ python make_provenance.py --verify
 מסופקים זהים בית אחר בית, ובדיקה מחשבת מחדש כל אחד מהם. הרישום המוקדם של מחקר 3 רשום ב-<https://osf.io/rjnt2>
 (תחת אמברגו).
 
-**מתי נרשמה כל תוכנית.** למחקר 3 יש חותמות זמן חיצוניות מאומתות מלפני ההרצה הראשונה שלו: שלושה אסימוני RFC 3161
-והוכחת OpenTimestamps על `prereg/study3/pins.txt`, מתוארכים 2026-11-09. הבדיקה לא מצאה חותמת זמן חיצונית מלפני ההרצה
+**מתי נרשמה כל תוכנית.** למחקר 3 יש חותמות זמן חיצוניות מאומתות מלפני ההרצה הראשונה שלו: שלושה אסימוני RFC 3161 על `prereg/study3/pins.txt`, שאומתו במצב לא מקוון ומתוארכים 2026-11-09; הוכחת OpenTimestamps שלו כוללת ארבעה אישורי בלוקים של ביטקוין שזמניהם לא נבדקו. הבדיקה לא מצאה חותמת זמן חיצונית מלפני ההרצה
 הראשונה עבור הפיילוט ומחקרים 1 ו-2; תוכניותיהם נושאות רק את שעות הרישום החתומות של יומן המחבר (חותמות פנימיות; ה-hash
 של התוכניות נמצאים ברשומות היומן). הרשומות מופיעות לראשונה בהיסטוריית היומן הציבורי שנבדקה בקומיט a7a7561,
-2026-11-10 15:20:10 UTC, והגרסה הראשונה של קובץ OpenTimestamps באותו קומיט מכילה רק אישורים ממתינים; אישור הביטקוין
-המאומת המוקדם ביותר שנמצא עבורן הוא בלוק 975319, 2026-11-10, והוא מופיע בקומיט מאוחר יותר. שניהם אחרי אותן הרצות.
+2026-11-10 15:20:10 UTC, והגרסה הראשונה של קובץ OpenTimestamps באותו קומיט מכילה רק אישורים ממתינים; אישור הביטקוין השלם המוקדם ביותר שנמצא עבורן הוא בלוק 975319, 2026-11-10, והוא מופיע בקומיט מאוחר יותר. שניהם אחרי אותן הרצות.
 שעת ה-push המדויקת ל-GitHub אינה קבועה. [`posthoc/`](posthoc/README.md) קורא את הכרונולוגיה הזאת מן הקבצים.
 
 המסמכים מצטטים רשומות מיומן ה-Eilikrineia של המחבר לפי מספר (לדוגמה "#1543"); ראו ב-
@@ -262,14 +260,14 @@ python posthoc/verify_paper_numbers.py --rerun
 
 <div dir="rtl">
 
-הפלט הצפוי בלי הארכיון הגולמי (pytest מדפיס `479 passed, 20 skipped`: ההרצות החוזרות שצריכות את הארכיון
+הפלט הצפוי בלי הארכיון הגולמי (pytest מדפיס `480 passed, 20 skipped`: ההרצות החוזרות שצריכות את הארכיון
 מדולגות, עם הסיבה):
 
 </div>
 
 ```text
 hashes: 85 of 85 files match
-values: 381 of 381 entries (758 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
+values: 381 of 381 entries (760 printed values) match the committed outputs; 20 number groups have no script (listed in the manifest)
 ```
 
 <div dir="rtl">

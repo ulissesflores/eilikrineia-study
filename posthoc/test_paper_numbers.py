@@ -54,6 +54,7 @@ import pytest
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import prereg_chronology as PC  # noqa: E402
 import verify_paper_numbers as V  # noqa: E402
 
 MAN = V.load()
@@ -115,6 +116,24 @@ def test_checker_rejects_wrong_values():
     der["printed"] = "6,125"
     with pytest.raises(AssertionError):
         V.check_entry(der, READ)
+
+
+def test_pins_outside_seal_is_sorted_and_skips_git(tmp_path):
+    """Check that the completeness scan of prereg_chronology.py is the same on every machine.
+
+    Its output is a committed file, so the list must not depend on the order the file system
+    returns or on branch names kept inside ``.git``.
+
+    Parameters
+    ----------
+    tmp_path : pathlib.Path
+        Scratch package root.
+    """
+    for rel in ("zz/pins.txt", "aa/pins.txt.ots", ".git/refs/heads/x-pins", ".git/logs/x-pins"):
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("x")
+    assert PC.pins_outside_seal(tmp_path) == ["aa/pins.txt.ots", "zz/pins.txt"]
 
 
 @pytest.mark.parametrize("name", MAN["rerun"])
