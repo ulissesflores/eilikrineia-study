@@ -28,6 +28,7 @@ is welcome.
 ## Pull requests
 
 - Run `python run_all.py` before opening one; it must end with `provenance verified`.
+- New functionality comes with a test, added or updated in the same pull request. `tests/` is inside the seal, so a new test goes next to the code it covers, as `posthoc/test_paper_numbers.py` does.
 - Lint covers the code written for the package, `posthoc/` included: `ruff format --check . && ruff check . && interrogate -c pyproject.toml .`
 - Code under `runner/`, `td/`, `template*/`, `overclaim/`, `rescore/` and `patches/` is kept as it was fixed
   and is not reformatted (see [ADR 0003](../docs/adr/0003-sealed-files-shipped-byte-for-byte.md)).
