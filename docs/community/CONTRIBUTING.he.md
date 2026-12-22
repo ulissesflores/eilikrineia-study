@@ -25,6 +25,7 @@ SPDX-FileCopyrightText: 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 ## בקשות משיכה (Pull requests)
 
 - הריצו `python run_all.py` לפני פתיחת אחד; הוא חייב להסתיים ב-`provenance verified`.
+- פונקציונליות חדשה מגיעה עם בדיקה, שנוספה או עודכנה באותו pull request. התיקייה `tests/` נמצאת בתוך החותם, ולכן בדיקה חדשה ממוקמת לצד הקוד שהיא מכסה, כפי ש-`posthoc/test_paper_numbers.py` עושה.
 - ה-lint מכסה את הקוד שנכתב עבור החבילה, כולל `posthoc/`: ‏`ruff format --check . && ruff check . && interrogate -c pyproject.toml .`
 - הקוד שב-`runner/`, ‏`td/`, ‏`template*/`, ‏`overclaim/`, ‏`rescore/` ו-`patches/` נשמר כפי שנקבע במקור ואינו מעוצב מחדש (ראו [ADR 0003](../adr/0003-sealed-files-shipped-byte-for-byte.md)).
 - תרומות מתקבלות תחת הרישיון של החלק שהן נוגעות בו (ראו [`NOTICE`](../../NOTICE)).

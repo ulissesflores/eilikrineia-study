@@ -25,6 +25,7 @@ Una replica che esegue nuove prove è un nuovo studio, non una correzione di que
 ## Pull request
 
 - Esegui `python run_all.py` prima di aprirne una; deve terminare con `provenance verified`.
+- Una funzionalità nuova arriva con un test, aggiunto o aggiornato nella stessa pull request. `tests/` è dentro il sigillo; per questo il test nuovo va accanto al codice che copre, come fa `posthoc/test_paper_numbers.py`.
 - Il lint copre il codice scritto per il pacchetto, `posthoc/` incluso: `ruff format --check . && ruff check . && interrogate -c pyproject.toml .`
 - Il codice in `runner/`, `td/`, `template*/`, `overclaim/`, `rescore/` e `patches/` viene mantenuto così come è stato fissato e non viene riformattato (vedi [ADR 0003](../adr/0003-sealed-files-shipped-byte-for-byte.md)).
 - I contributi sono accettati sotto la licenza della parte che toccano (vedi [`NOTICE`](../../NOTICE)).
