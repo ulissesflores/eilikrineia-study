@@ -1,5 +1,7 @@
 # Contributing
 
+**English** · [Português (Brasil)](../docs/community/CONTRIBUTING.pt-BR.md) · [Español](../docs/community/CONTRIBUTING.es.md) · [Italiano](../docs/community/CONTRIBUTING.it.md) · [עברית](../docs/community/CONTRIBUTING.he.md)
+
 This package is the record of four experiments that have already run. It is not developed further in the usual
 sense, but it can be corrected, checked and extended.
 
@@ -32,3 +34,5 @@ is welcome.
 - Contributions are accepted under the licence of the part they touch (see [`NOTICE`](../NOTICE)).
 
 Privacy or credential problems go through [`SECURITY.md`](SECURITY.md), not a public issue.
+
+Participation is governed by the [Code of Conduct](../CODE_OF_CONDUCT.md).
