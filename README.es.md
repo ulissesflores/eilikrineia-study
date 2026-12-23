@@ -253,7 +253,7 @@ Los documentos citan entradas del libro Eilikrineia del autor por número (por e
 
 ## Verificar los números del artículo
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) enumera las cifras que imprime el artículo: 381 entradas, cada una ligada a una o más líneas de las salidas versionadas , y 20 grupos sin script, listados aparte. Los comandos
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) enumera las cifras que imprime el artículo: 381 entradas, cada una ligada a una o más líneas de las salidas versionadas, y 20 grupos sin script, listados aparte. Los comandos
 de abajo comparan las entradas con esas líneas, comprueban el SHA-256 de los scripts y salidas que la lista nombra y
 vuelven a ejecutar los scripts post hoc. Prueban la lista; no demuestran que la lista esté completa:
 

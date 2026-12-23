@@ -255,7 +255,7 @@ I documenti citano le voci del registro Eilikrineia dell'autore per numero (per 
 
 ## Verificare i numeri dell'articolo
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) elenca i numeri che l'articolo stampa: 381 voci, ciascuna legata a una o più righe degli output versionati , e 20 gruppi senza script, elencati a parte. I comandi
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) elenca i numeri che l'articolo stampa: 381 voci, ciascuna legata a una o più righe degli output versionati, e 20 gruppi senza script, elencati a parte. I comandi
 qui sotto confrontano le voci con quelle righe, controllano lo SHA-256 degli script e degli output che l'elenco nomina
 e rieseguono gli script post hoc. Verificano l'elenco; non dimostrano che l'elenco sia completo:
 

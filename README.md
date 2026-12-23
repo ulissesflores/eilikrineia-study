@@ -246,7 +246,7 @@ The documents cite entries of the author's Eilikrineia ledger by number (for exa
 
 ## Verify the paper's numbers
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lists the numbers the paper prints: 381 entries, each tied to one or more lines of the committed outputs , and 20 groups with no script, listed apart. The commands below
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lists the numbers the paper prints: 381 entries, each tied to one or more lines of the committed outputs, and 20 groups with no script, listed apart. The commands below
 compare the entries with those lines, check the SHA-256 of the scripts and outputs the list names, and rerun the post
 hoc scripts. They test the list; they do not prove that the list is complete:
 
