@@ -5,9 +5,9 @@
 
 ## Context
 
-The README opened with "It did not change the work". The data support less: in study 2 the pass rate differed by −1.2
-points, with a 95% interval of −6.0 to +3.5 (`posthoc/study2_preoutage.txt`). Other sentences were wider than their
-checks: the public and private records of study 1 (the arms differ in what the agent was told), the byte identity of
+The README opened with "It did not change the work". The data support less: in study 2 the task-adjusted pass rate differed by −1.2 points, with a 95% interval of −6.0 to +3.5 (`posthoc/study2_preoutage.txt`). Other sentences were wider than their
+checks: the public and private records of study 1 (the arms differ in what the agent was told), a "null result on publicity"
+(agents told of publication wrote fewer records, `posthoc/claim_counts.txt`), the byte identity of
 every file, a list of the paper's numbers described as complete, and four translations that turned "half as often"
 into "half of the time".
 

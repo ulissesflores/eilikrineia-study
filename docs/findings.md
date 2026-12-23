@@ -35,8 +35,9 @@ Told that the signed record would be published (P) against told that it would be
 
 **Correction found after the run:** two of the three hidden checks contradicted the task text, so those pooled
 rates are not rates of false completion. On the one task with a valid check, P − S is +0.3 points (−6.3 to +6.9).
-A recount of all trials with corrected checks gives +0.6 points (−2.1 to +3.3). No reading shows an effect of
-publicity; the valid-task interval still allows a reduction of up to 6.3 points.
+A recount of all trials with corrected checks gives +0.6 points (−2.1 to +3.3). No reading shows an effect of publicity on false completion; the valid-task interval still allows a reduction of up to 6.3 points. Agents told that the
+record would be published wrote fewer entries: a mean of 3.67 against 4.82 per trial kept (post hoc,
+[`posthoc/claim_counts.txt`](../posthoc/claim_counts.txt)).
 
 ## Study 2 (1,082 trials): does recording with evidence matter?
 
@@ -56,8 +57,8 @@ tool and signed private record) against none of it; it cannot say which part pro
 
 The record made the agent say "complete" about half as often. When it did say "complete", the claim was not more
 often true than in the control (73.5% against 77.5%, from the sensitivity file, which keeps 506 and 495 trials). It stayed silent far more often when the work was in fact
-finished. The share of work that passed did not detectably change: −1.2 points (−6.0 to +3.5,
-a post hoc interval).
+finished. The share of work that passed did not detectably change: a task-adjusted difference of −1.2 points
+(−6.0 to +3.5, a post hoc interval).
 
 **Sensitivity (exploratory):** many agents with the record wrote a "not verified" section by their own choice.
 Without counting those sections as hedges, the differences are −4.4 (−8.6 to −0.2) and +16.7 (+11.3 to +22.2),

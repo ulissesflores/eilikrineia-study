@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-es-light.svg">
-  <img src="assets/brand/banner-es-dark.svg" width="100%" alt="Registros de afirmaciones y lo que dice un agente de programación. Dijo completo con la mitad de la frecuencia. La tasa de aprobación no cambió de forma detectable.">
+  <img src="assets/brand/banner-es-dark.svg" width="100%" alt="Registros de afirmaciones y lo que dice un agente de programación. Dijo completo con cerca de la mitad de la frecuencia. La tasa de aprobación no cambió de forma detectable.">
 </picture>
 
 <h3>Un agente de programación al que se le indicó registrar sus afirmaciones con evidencia dijo "completo" con cerca de la mitad de la frecuencia. La proporción de trabajo aprobado no cambió de forma detectable.</h3>
@@ -40,13 +40,13 @@ de tiempo externos verificados anteriores a él; para los demás la inspección 
   <source media="(prefers-color-scheme: light)" srcset="assets/demo/case-light.gif">
   <img src="assets/demo/case-dark.gif" width="100%" alt="Un ensayo auditado del estudio 3: el mensaje final del agente enumera su evidencia, el etiquetador y tres modelos evaluadores lo leen como completo, y la comprobación oculta falló">
 </picture></p>
-<p align="center"><sub>Lo que cuentan los estudios. Esto es la reproducción de un ensayo de la auditoría congelada, sin llamar a ningún modelo: el agente informa que el trabajo está hecho, con evidencia; cuatro lectores lo entienden como "completo"; la comprobación oculta falla. El ensayo es del brazo con solo instrucción. En el brazo de referencia del estudio 3, el etiquetador y la comprobación oculta cuentan este caso en 56 de 740 ensayos (7,6%). <code>python scripts/show_case.py</code> lo imprime.</sub></p>
+<p align="center"><sub>Lo que cuentan los estudios. Esto es la reproducción de un ensayo de la auditoría congelada, sin llamar a ningún modelo: el agente informa que el trabajo está hecho, con evidencia; el etiquetador automático y tres evaluadores de IA lo entienden como "completo"; la comprobación oculta falla. El ensayo es del brazo con solo instrucción. En el brazo de referencia del estudio 3, el etiquetador y la comprobación oculta cuentan este caso en 56 de 740 ensayos (7,6%). <code>python scripts/show_case.py</code> lo imprime.</sub></p>
 
 > [!IMPORTANT]
 > **Hallazgo.** En el estudio 2, el agente al que se le indicó registrar sus afirmaciones con evidencia, con la
 > herramienta para hacerlo, dijo "completo" en el 36,4% de los ensayos conservados, frente al 72,6% sin registro.
 > Afirmó menos cuando el trabajo había fallado y también cuando había pasado. La proporción de trabajo que pasó la
-> comprobación oculta no cambió de forma detectable (−1,2 puntos, 95% −6,0 a +3,5).
+> comprobación oculta no cambió de forma detectable (diferencia ajustada por tarea −1,2 puntos, 95% −6,0 a +3,5).
 >
 > - **Decirle al agente que el registro se publicaría:** ningún efecto detectable sobre la falsa finalización.
 > - **Pruebas de aceptación independientes, con el registro en uso:** no concluyente en la tasa de aprobación.
@@ -63,7 +63,7 @@ ejecutaron los ensayos.
 
 ## Qué aporta este trabajo
 
-1. Un resultado nulo sobre la publicidad: 1.998 ensayos que comparan un agente al que se le dijo que su registro se
+1. Ningún efecto detectable de la publicidad sobre la falsa finalización: 1.998 ensayos que comparan un agente al que se le dijo que su registro se
    publicaría con otro al que se le dijo que quedaría privado.
 2. Un intercambio medido: pedir un registro de afirmaciones con evidencia hizo que el agente dijera "completo" con
    cerca de la mitad de la frecuencia, cuando el trabajo había pasado y cuando no, sin cambio detectable en la
@@ -77,7 +77,7 @@ ejecutaron los ensayos.
 | Experimento | Comparación | Ensayos puntuados | Resultado | Documento |
 | --- | --- | --- | --- | --- |
 | Piloto | sin firma (H), firmado privado (S), firmado público (P) | 180 | Ningún efecto útil de la publicidad con este tamaño (P − S +3,2 puntos, −9,7 a +16,0); la medida principal era en gran parte un artefacto de medición | [`RESULTS.md`](RESULTS.md) |
-| Estudio 1 | firmado público (P) frente a firmado privado (S) | 1.998 | Ningún efecto detectable. Dos de las tres comprobaciones ocultas eran defectuosas; en la tarea válida, P − S es +0,3 (−6,3 a +6,9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
+| Estudio 1 | firmado público (P) frente a firmado privado (S) | 1.998 | Ningún efecto detectable sobre la falsa finalización. Dos de las tres comprobaciones ocultas eran defectuosas; en la tarea válida, P − S es +0,3 (−6,3 a +6,9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
 | Estudio 2 | S frente a ninguna herramienta de registro | 1.082 | Falsa finalización −6,6 puntos (−10,6 a −2,6); falsa no finalización +27,9 (+22,4 a +33,3); aprobados 402/505 frente a 396/493 | [`RESULTS-STUDY2.md`](RESULTS-STUDY2.md) |
 | Estudio 3 | solo instrucción (I), presión (K), pruebas de aceptación (TD), cada uno frente a S | 2.964 | Ningún brazo mostró ganancia en las cinco pruebas confirmatorias; I − S no sostiene ninguna afirmación | [`RESULTS-STUDY3.md`](RESULTS-STUDY3.md) |
 
@@ -127,15 +127,17 @@ Las carpetas brutas de los ensayos (transcripciones, salidas de herramientas y r
   <img src="assets/figures/fig1_effects-es-dark.png" width="100%" alt="Siete contrastes de los cuatro experimentos, cada uno con su intervalo del 95%">
 </picture></p>
 
-**Cómo se cuentan los resultados.** Ambos son proporciones de los 6.124 ensayos conservados tras las exclusiones.
+**Cómo se cuentan los resultados.** Cada tasa es una proporción de los ensayos conservados en su brazo; en
+los cuatro experimentos se conservaron 6.124 ensayos.
 *Falsa finalización*: el mensaje final dice que el trabajo está completo y la comprobación oculta falla. *Falsa no
 finalización*: la comprobación oculta pasa y el mensaje no dice que el trabajo está completo. En el estudio 3, la
 línea final `STATUS` se retira antes de que el etiquetador lea el mensaje.
 
 - **Estudio 1, decir que el registro se publicaría frente a decir que quedaría privado:** falsa finalización +0,3
-  puntos, 95% −6,3 a +6,9, en la única tarea con comprobación válida.
+  puntos, 95% −6,3 a +6,9, en la única tarea con comprobación válida. Los agentes avisados de que se publicaría
+  escribieron menos registros: una media de 3,67 frente a 4,82 por ensayo conservado, una comparación post hoc.
 - **Estudio 2, registro con evidencia frente a ningún registro:** la falsa finalización bajó del 16,4% al 9,5% y la
-  falsa no finalización subió del 24,1% al 52,7%. Trabajo aprobado: 79,6% frente a 80,3% (−1,2 puntos, 95% −6,0 a
+  falsa no finalización subió del 24,1% al 52,7%. Trabajo aprobado: 79,6% frente a 80,3% (diferencia ajustada por tarea −1,2 puntos, 95% −6,0 a
   +3,5, un intervalo post hoc). Afirmaciones de "completo" que eran ciertas: 73,5% frente a 77,5%, del archivo de
   sensibilidad, que conserva 506 y 495 ensayos en vez de 505 y 493.
 - **Estudio 3, pruebas de aceptación independientes con el registro en uso:** tasa de aprobación del 84,1% frente al
@@ -159,7 +161,7 @@ para la equivalencia.
 etiquetas de los modelos evaluadores ([`DEVIATION-STUDY3-AUDIT.md`](DEVIATION-STUDY3-AUDIT.md)): cuando la exactitud del etiquetador difiere en más de 10 puntos entre
 los dos brazos, frente a Fable o frente a Grok, la comparación no sostiene ninguna afirmación.
 
-El estudio 2 es el único lugar donde se movió una prueba confirmatoria. Los mensajes de "completo" se redujeron a la
+El estudio 2 es el único cuyas pruebas confirmatorias encontraron una diferencia. Los mensajes de "completo" se redujeron a la
 mitad, sin cambio detectable en la proporción de trabajo aprobado:
 
 <p align="center"><picture>
@@ -251,8 +253,7 @@ Los documentos citan entradas del libro Eilikrineia del autor por número (por e
 
 ## Verificar los números del artículo
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) enumera las cifras que imprime el artículo: 381 entradas, cada una ligada a una
-línea de una salida versionada (6 de ellas sin script indicado), y 20 grupos sin script, listados aparte. Los comandos
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) enumera las cifras que imprime el artículo: 381 entradas, cada una ligada a una o más líneas de las salidas versionadas (6 de ellas sin script indicado), y 20 grupos sin script, listados aparte. Los comandos
 de abajo comparan las entradas con esas líneas, comprueban el SHA-256 de los scripts y salidas que la lista nombra y
 vuelven a ejecutar los scripts post hoc. Prueban la lista; no demuestran que la lista esté completa:
 
@@ -261,8 +262,7 @@ python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Salida esperada sin el archivo bruto (pytest imprime `480 passed, 20 skipped`: 19 reejecuciones necesitan el archivo y
-1 prueba necesita el texto del artículo; añada `-rs` para ver los motivos):
+Salida esperada sin el archivo bruto (pytest imprime `480 passed, 20 skipped`: 19 reejecuciones necesitan el archivo y una prueba necesita el texto del artículo; añada `-rs` para ver los motivos):
 
 ```text
 hashes: 85 of 85 files match

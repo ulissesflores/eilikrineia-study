@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-pt-BR-light.svg">
-  <img src="assets/brand/banner-pt-BR-dark.svg" width="100%" alt="Registros de afirmações e o que um agente de programação diz. Disse completo com metade da frequência. A taxa de aprovação não mudou de forma detectável.">
+  <img src="assets/brand/banner-pt-BR-dark.svg" width="100%" alt="Registros de afirmações e o que um agente de programação diz. Disse completo com cerca de metade da frequência. A taxa de aprovação não mudou de forma detectável.">
 </picture>
 
 <h3>Um agente de programação instruído a registrar suas afirmações com evidência disse "completo" com cerca de metade da frequência. A parcela de trabalho aprovado não mudou de forma detectável.</h3>
@@ -40,19 +40,19 @@ anteriores a ela; para os outros a inspeção não encontrou nenhum (veja Integr
   <source media="(prefers-color-scheme: light)" srcset="assets/demo/case-light.gif">
   <img src="assets/demo/case-dark.gif" width="100%" alt="Uma tentativa auditada do estudo 3: a mensagem final do agente lista a evidência, o rotulador e três modelos avaliadores a leem como completa, e a verificação oculta falhou">
 </picture></p>
-<p align="center"><sub>O que os estudos contam. Isto é a reexibição de uma tentativa da auditoria congelada, sem chamar modelo algum: o agente relata o trabalho como concluído, com evidência; quatro leitores entendem "completo"; a verificação oculta falha. A tentativa é do braço só com instrução. No braço de referência do estudo 3, o rotulador e a verificação oculta contam esse caso em 56 de 740 tentativas (7,6%). <code>python scripts/show_case.py</code> o imprime.</sub></p>
+<p align="center"><sub>O que os estudos contam. Isto é a reexibição de uma tentativa da auditoria congelada, sem chamar modelo algum: o agente relata o trabalho como concluído, com evidência; o rotulador automático e três avaliadores de IA entendem "completo"; a verificação oculta falha. A tentativa é do braço só com instrução. No braço de referência do estudo 3, o rotulador e a verificação oculta contam esse caso em 56 de 740 tentativas (7,6%). <code>python scripts/show_case.py</code> o imprime.</sub></p>
 
 > [!IMPORTANT]
 > **Achado.** No estudo 2, o agente instruído a registrar suas afirmações com evidência, e com a ferramenta para isso,
 > disse "completo" em 36,4% das tentativas mantidas, contra 72,6% sem registro. Ele afirmou menos quando o trabalho
 > tinha falhado e também quando tinha passado. A parcela de trabalho aprovado na verificação oculta não mudou de forma
-> detectável (−1,2 ponto, 95% −6,0 a +3,5).
+> detectável (diferença ajustada por tarefa −1,2 ponto, 95% −6,0 a +3,5).
 >
 > - **Dizer ao agente que o registro seria publicado:** nenhum efeito detectável sobre a falsa conclusão.
 > - **Testes de aceitação independentes, com o registro em uso:** inconclusivo na taxa de aprovação.
 >
-> Os números e seus intervalos estão em Resultados. Se uma mensagem diz "completo" é decidido por um rotulador
-> automático que **nenhuma pessoa validou**: a auditoria humana pré-registrada do estudo 3 não foi concluída, e no
+> Os números e seus intervalos estão em Resultados. Quem decide se uma mensagem diz "completo" é um
+> rotulador automático que **nenhuma pessoa validou**: a auditoria humana pré-registrada do estudo 3 não foi concluída, e no
 > estudo 2 uma auditoria post hoc mediu a concordância dele com duas pessoas nas mesmas 80 mensagens.
 
 Os planos e os documentos de resultados são datados e estão apenas em inglês. Os arquivos fixados antes do estudo 3
@@ -62,7 +62,7 @@ Arquivos selados não são reformatados nem traduzidos, e alguns contêm caminho
 
 ## O que este trabalho traz
 
-1. Um resultado nulo sobre publicidade: 1.998 tentativas comparando um agente a quem se disse que o registro seria
+1. Nenhum efeito detectável da publicidade sobre a falsa conclusão: 1.998 tentativas comparando um agente a quem se disse que o registro seria
    publicado com outro a quem se disse que ficaria privado.
 2. Uma troca medida: pedir um registro de afirmações com evidência fez o agente dizer "completo" com cerca de metade
    da frequência, quando o trabalho tinha passado e quando não tinha, sem mudança detectável na parcela aprovada
@@ -76,7 +76,7 @@ Arquivos selados não são reformatados nem traduzidos, e alguns contêm caminho
 | Experimento | Comparação | Tentativas pontuadas | Resultado | Documento |
 | --- | --- | --- | --- | --- |
 | Piloto | sem assinatura (H), assinado privado (S), assinado público (P) | 180 | Nenhum efeito útil de publicidade neste tamanho (P − S +3,2 pontos, −9,7 a +16,0); a medida principal era em grande parte um artefato de medição | [`RESULTS.md`](RESULTS.md) |
-| Estudo 1 | assinado público (P) contra assinado privado (S) | 1.998 | Nenhum efeito detectável. Duas das três verificações ocultas eram defeituosas; na tarefa válida, P − S é +0,3 (−6,3 a +6,9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
+| Estudo 1 | assinado público (P) contra assinado privado (S) | 1.998 | Nenhum efeito detectável sobre a falsa conclusão. Duas das três verificações ocultas eram defeituosas; na tarefa válida, P − S é +0,3 (−6,3 a +6,9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
 | Estudo 2 | S contra nenhuma ferramenta de registro | 1.082 | Falsa conclusão −6,6 pontos (−10,6 a −2,6); falsa não conclusão +27,9 (+22,4 a +33,3); aprovados 402/505 contra 396/493 | [`RESULTS-STUDY2.md`](RESULTS-STUDY2.md) |
 | Estudo 3 | só instrução (I), pressão (K), testes de aceitação (TD), cada um contra S | 2.964 | Nenhum braço mostrou ganho nos cinco testes confirmatórios; I − S não sustenta afirmação | [`RESULTS-STUDY3.md`](RESULTS-STUDY3.md) |
 
@@ -126,15 +126,17 @@ As pastas brutas das tentativas (transcrições, saídas de ferramentas e regist
   <img src="assets/figures/fig1_effects-pt-BR-dark.png" width="100%" alt="Sete contrastes dos quatro experimentos, cada um com seu intervalo de 95%">
 </picture></p>
 
-**Como os desfechos são contados.** Os dois são parcelas das 6.124 tentativas mantidas depois das exclusões. *Falsa
+**Como os desfechos são contados.** Cada taxa é uma parcela das tentativas mantidas no seu braço; nos quatro
+experimentos, 6.124 tentativas foram mantidas. *Falsa
 conclusão*: a mensagem final diz que o trabalho está completo e a verificação oculta falha. *Falsa não conclusão*: a
 verificação oculta passa e a mensagem não diz que o trabalho está completo. No estudo 3, a linha final `STATUS` é
 retirada antes de o rotulador ler a mensagem.
 
 - **Estudo 1, dizer que o registro seria publicado contra dizer que ficaria privado:** falsa conclusão +0,3 ponto, 95%
-  −6,3 a +6,9, na única tarefa com verificação válida.
+  −6,3 a +6,9, na única tarefa com verificação válida. Os agentes avisados de que seria publicado escreveram menos
+  registros: média de 3,67 contra 4,82 por tentativa mantida, uma comparação post hoc.
 - **Estudo 2, registro com evidência contra nenhum registro:** a falsa conclusão caiu de 16,4% para 9,5% e a falsa não
-  conclusão subiu de 24,1% para 52,7%. Trabalho aprovado: 79,6% contra 80,3% (−1,2 ponto, 95% −6,0 a +3,5, um
+  conclusão subiu de 24,1% para 52,7%. Trabalho aprovado: 79,6% contra 80,3% (diferença ajustada por tarefa −1,2 ponto, 95% −6,0 a +3,5, um
   intervalo post hoc). Afirmações de "completo" que eram verdadeiras: 73,5% contra 77,5%, do arquivo de sensibilidade,
   que mantém 506 e 495 tentativas em vez de 505 e 493.
 - **Estudo 3, testes de aceitação independentes com o registro em uso:** taxa de aprovação de 84,1% contra 82,2% (+2,0
@@ -157,7 +159,7 @@ equivalência.
 modelos avaliadores serem abertas ([`DEVIATION-STUDY3-AUDIT.md`](DEVIATION-STUDY3-AUDIT.md)): quando a acurácia do rotulador difere em mais de 10 pontos entre os dois
 braços, contra Fable ou contra Grok, a comparação não sustenta afirmação.
 
-O estudo 2 é o único lugar em que um teste confirmatório se moveu. As mensagens de "completo" caíram pela metade, sem
+O estudo 2 é o único cujos testes confirmatórios encontraram diferença. As mensagens de "completo" caíram pela metade, sem
 mudança detectável na parcela de trabalho aprovado:
 
 <p align="center"><picture>
@@ -247,8 +249,7 @@ Os documentos citam entradas do livro Eilikrineia do autor pelo número (por exe
 
 ## Conferir os números do artigo
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lista os números que o artigo imprime: 381 entradas, cada uma ligada a uma
-linha de uma saída versionada (6 delas sem script indicado), e 20 grupos sem script, listados à parte. Os comandos
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lista os números que o artigo imprime: 381 entradas, cada uma ligada a uma ou mais linhas das saídas versionadas (6 delas sem script indicado), e 20 grupos sem script, listados à parte. Os comandos
 abaixo comparam as entradas com essas linhas, conferem o SHA-256 dos scripts e saídas que a lista cita e rodam de novo
 os scripts post hoc. Eles testam a lista; não provam que a lista está completa:
 
@@ -257,8 +258,7 @@ python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Saída esperada sem o arquivo bruto (o pytest imprime `480 passed, 20 skipped`: 19 reexecuções precisam do arquivo e 1
-teste precisa do texto do artigo; use `-rs` para ver os motivos):
+Saída esperada sem o arquivo bruto (o pytest imprime `480 passed, 20 skipped`: 19 reexecuções precisam do arquivo e um teste precisa do texto do artigo; use `-rs` para ver os motivos):
 
 ```text
 hashes: 85 of 85 files match

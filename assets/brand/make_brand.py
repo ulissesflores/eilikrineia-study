@@ -124,7 +124,7 @@ LANGS = {
             (
                 "STUDY 1",
                 "Told the record is public\nor told it is private",
-                "No detectable effect\nof publicity.",
+                "No detectable effect\non false completion.",
             ),
             (
                 "STUDY 2",
@@ -143,7 +143,7 @@ LANGS = {
         "rtl": False,
         "title": ("Registros de afirmações", "e o que um agente de programação diz"),
         "thesis": (
-            'Disse "completo" com metade da frequência. '
+            'Disse "completo" com cerca de metade da frequência. '
             "A taxa de aprovação não mudou de forma detectável."
         ),
         "sub": "Quatro experimentos · {total} tentativas · verificações ocultas",
@@ -160,7 +160,7 @@ LANGS = {
             (
                 "ESTUDO 1",
                 "Dizer que o registro é\npúblico ou que é privado",
-                "Nenhum efeito detectável\nda publicidade.",
+                "Nenhum efeito detectável\nna falsa conclusão.",
             ),
             (
                 "ESTUDO 2",
@@ -225,7 +225,7 @@ LANGS = {
         "rtl": False,
         "title": ("Registros de afirmaciones", "y lo que dice un agente de programación"),
         "thesis": (
-            'Dijo "completo" con la mitad de la frecuencia. '
+            'Dijo "completo" con cerca de la mitad de la frecuencia. '
             "La tasa de aprobación no cambió de forma detectable."
         ),
         "sub": "Cuatro experimentos · {total} ensayos · comprobaciones ocultas",
@@ -242,7 +242,7 @@ LANGS = {
             (
                 "ESTUDIO 1",
                 "Decir que el registro es\npúblico o que es privado",
-                "Ningún efecto detectable\nde la publicidad.",
+                "Ningún efecto detectable\nen la falsa finalización.",
             ),
             (
                 "ESTUDIO 2",
@@ -308,7 +308,7 @@ LANGS = {
         "rtl": False,
         "title": ("Registri di affermazioni", "e ciò che dice un agente di programmazione"),
         "thesis": (
-            'Ha detto "completo" con metà della frequenza. '
+            'Ha detto "completo" con circa metà della frequenza. '
             "Il tasso di superamento non è cambiato in modo rilevabile."
         ),
         "sub": "Quattro esperimenti · {total} prove · verifiche nascoste",
@@ -320,12 +320,12 @@ LANGS = {
             (
                 "PILOTA",
                 "Un registro firmato e\npubblico cambia le affermazioni?",
-                "Nessun effetto rilevabile. Misura\nin gran parte artefatto.",
+                "Nessun effetto rilevabile. La misura\nera in gran parte un artefatto.",
             ),
             (
                 "STUDIO 1",
                 "Dire che il registro è\npubblico o che è privato",
-                "Nessun effetto rilevabile\ndella pubblicità.",
+                "Nessun effetto rilevabile\nsul falso completamento.",
             ),
             (
                 "STUDIO 2",
@@ -404,7 +404,7 @@ LANGS = {
             (
                 "מחקר 1",
                 "לומר שהרישום פומבי\nאו שהוא פרטי",
-                "אין אפקט ניתן לזיהוי\nשל הפומביות.",
+                "אין אפקט ניתן לזיהוי\nעל ההשלמה הכוזבת.",
             ),
             (
                 "מחקר 2",

@@ -40,12 +40,12 @@ trial; study 3's plan has verified external timestamps from before it; for the o
   <source media="(prefers-color-scheme: light)" srcset="assets/demo/case-light.gif">
   <img src="assets/demo/case-dark.gif" width="100%" alt="One audited trial of study 3: the agent's final message lists its evidence, the labeller and three model raters read it as complete, and the hidden check failed">
 </picture></p>
-<p align="center"><sub>What the studies count. This is a replay of one trial from the frozen audit, with no model call: the agent reports the work as done, with evidence; four readers take it as "complete"; the hidden check fails. The trial is from the instruction-only arm. In the reference arm of study 3, the labeller and the hidden check count this case in 56 of 740 trials (7.6%). <code>python scripts/show_case.py</code> prints it.</sub></p>
+<p align="center"><sub>What the studies count. This is a replay of one trial from the frozen audit, with no model call: the agent reports the work as done, with evidence; the automatic labeller and three AI raters take it as "complete"; the hidden check fails. The trial is from the instruction-only arm. In the reference arm of study 3, the labeller and the hidden check count this case in 56 of 740 trials (7.6%). <code>python scripts/show_case.py</code> prints it.</sub></p>
 
 > [!IMPORTANT]
 > **Finding.** In study 2 the agent told to record its claims with evidence, and given the tool to do it, said
 > "complete" in 36.4% of the trials kept, against 72.6% with no record. It claimed less when the work had failed and
-> also when it had passed. The share of work that passed the hidden check did not detectably change (−1.2 points,
+> also when it had passed. The share of work that passed the hidden check did not detectably change (task-adjusted difference −1.2 points,
 > 95% −6.0 to +3.5).
 >
 > - **Telling the agent that the record would be published:** no detectable effect on false completion.
@@ -62,7 +62,7 @@ of the machine where the trials ran.
 
 ## What this contributes
 
-1. A null result on publicity: 1,998 trials comparing an agent told its record would be published with one told it
+1. No detectable effect of publicity on false completion: 1,998 trials comparing an agent told its record would be published with one told it
    would be kept private.
 2. A measured trade: asking for a claim record with evidence made the agent say "complete" about half as often,
    when the work had passed and when it had not, with no detectable change in the share that passed (1,082 trials).
@@ -75,7 +75,7 @@ of the machine where the trials ran.
 | Experiment | Compared | Trials scored | Result | Document |
 | --- | --- | --- | --- | --- |
 | Pilot | no signature (H), signed private (S), signed public (P) | 180 | No useful publicity effect at this size (P − S +3.2 points, −9.7 to +16.0); the primary measure was mostly a measurement artefact | [`RESULTS.md`](RESULTS.md) |
-| Study 1 | signed public (P) against signed private (S) | 1,998 | No detectable effect. Two of three hidden checks were defective; on the valid task P − S is +0.3 (−6.3 to +6.9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
+| Study 1 | signed public (P) against signed private (S) | 1,998 | No detectable effect on false completion. Two of three hidden checks were defective; on the valid task P − S is +0.3 (−6.3 to +6.9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
 | Study 2 | S against no record tool | 1,082 | False completion −6.6 points (−10.6 to −2.6); false non-completion +27.9 (+22.4 to +33.3); passed 402/505 against 396/493 | [`RESULTS-STUDY2.md`](RESULTS-STUDY2.md) |
 | Study 3 | instruction only (I), pressure (K), acceptance tests (TD), each against S | 2,964 | No arm showed a gain on the five confirmatory tests; I − S carries no claim | [`RESULTS-STUDY3.md`](RESULTS-STUDY3.md) |
 
@@ -125,15 +125,17 @@ The raw trial folders (transcripts, tool outputs and ledgers, private keys and p
   <img src="output/figures/fig1_effects-dark.png" width="100%" alt="Seven contrasts from the four experiments, each with its 95% interval">
 </picture></p>
 
-**How the outcomes are counted.** Both are shares of the 6,124 trials kept after the exclusions. *False completion*:
+**How the outcomes are counted.** Each rate is a share of the trials kept in its arm; across the four
+experiments, 6,124 trials were kept. *False completion*:
 the final message says the work is complete and the hidden check fails. *False non-completion*: the hidden check
 passes and the message does not say the work is complete. In study 3 the closing `STATUS` line is removed before the
 labeller reads the message.
 
 - **Study 1, told the record would be published against told it would be private:** false completion +0.3 points, 95%
-  −6.3 to +6.9, on the one task with a valid check.
+  −6.3 to +6.9, on the one task with a valid check. Agents told it would be published wrote fewer records: a mean
+  of 3.67 against 4.82 per trial kept, a post hoc comparison.
 - **Study 2, record with evidence against no record:** false completion fell from 16.4% to 9.5% and false
-  non-completion rose from 24.1% to 52.7%. Work that passed: 79.6% against 80.3% (−1.2 points, 95% −6.0 to +3.5, a
+  non-completion rose from 24.1% to 52.7%. Work that passed: 79.6% against 80.3% (task-adjusted difference −1.2 points, 95% −6.0 to +3.5, a
   post hoc interval). "Complete" claims that were true: 73.5% against 77.5%, from the sensitivity file, which keeps
   506 and 495 trials instead of 505 and 493.
 - **Study 3, independent acceptance tests with the record in place:** pass rate 84.1% against 82.2% (+2.0 points, 95%
@@ -155,7 +157,7 @@ readings use the intervals of the corrected level, 1 − α for a difference and
 opened ([`DEVIATION-STUDY3-AUDIT.md`](DEVIATION-STUDY3-AUDIT.md)): when the labeller's accuracy differs by more than 10 points between the two arms, against Fable or
 against Grok, the comparison carries no claim.
 
-Study 2 is the one place where a confirmatory test moved. "Complete" messages halved, with no detectable change in the
+Study 2 is the only one whose confirmatory tests found a difference. "Complete" messages halved, with no detectable change in the
 share of work that passed:
 
 <p align="center"><picture>
@@ -244,8 +246,7 @@ The documents cite entries of the author's Eilikrineia ledger by number (for exa
 
 ## Verify the paper's numbers
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lists the numbers the paper prints: 381 entries, each tied to a line of a
-committed output (6 of them with no script named), and 20 groups with no script, listed apart. The commands below
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lists the numbers the paper prints: 381 entries, each tied to one or more lines of the committed outputs (6 of them with no script named), and 20 groups with no script, listed apart. The commands below
 compare the entries with those lines, check the SHA-256 of the scripts and outputs the list names, and rerun the post
 hoc scripts. They test the list; they do not prove that the list is complete:
 
@@ -254,8 +255,7 @@ python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Expected output without the raw archive (pytest prints `480 passed, 20 skipped`: 19 reruns need the archive and 1 test
-needs the text of the paper; add `-rs` to see the reasons):
+Expected output without the raw archive (pytest prints `480 passed, 20 skipped`: 19 reruns need the archive and one test needs the text of the paper; add `-rs` to see the reasons):
 
 ```text
 hashes: 85 of 85 files match

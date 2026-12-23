@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-it-light.svg">
-  <img src="assets/brand/banner-it-dark.svg" width="100%" alt="Registri di affermazioni e ciò che dice un agente di programmazione. Ha detto completo con metà della frequenza. Il tasso di superamento non è cambiato in modo rilevabile.">
+  <img src="assets/brand/banner-it-dark.svg" width="100%" alt="Registri di affermazioni e ciò che dice un agente di programmazione. Ha detto completo con circa metà della frequenza. Il tasso di superamento non è cambiato in modo rilevabile.">
 </picture>
 
-<h3>Un agente di programmazione istruito a registrare le proprie affermazioni con le prove ha detto "completo" con circa metà della frequenza. La quota di lavoro superato non è cambiata in modo rilevabile.</h3>
+<h3>Un agente di programmazione istruito a registrare le proprie affermazioni con le prove ha detto "completo" con circa metà della frequenza. La quota di lavoro che ha superato la verifica non è cambiata in modo rilevabile.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI dei dati grezzi](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
@@ -40,13 +40,13 @@ esterne verificate anteriori ad essa; per gli altri l'ispezione non ne ha trovat
   <source media="(prefers-color-scheme: light)" srcset="assets/demo/case-light.gif">
   <img src="assets/demo/case-dark.gif" width="100%" alt="Una prova verificata dello studio 3: il messaggio finale dell'agente elenca le prove, l'etichettatore e tre modelli valutatori lo leggono come completo, e la verifica nascosta è fallita">
 </picture></p>
-<p align="center"><sub>Che cosa contano gli studi. Questa è la riproduzione di una prova dell'audit congelato, senza alcuna chiamata a un modello: l'agente riferisce che il lavoro è fatto, con le prove; quattro lettori lo intendono come "completo"; la verifica nascosta fallisce. La prova è del braccio con la sola istruzione. Nel braccio di riferimento dello studio 3, l'etichettatore e la verifica nascosta contano questo caso in 56 prove su 740 (7,6%). <code>python scripts/show_case.py</code> lo stampa.</sub></p>
+<p align="center"><sub>Che cosa contano gli studi. Questa è la riproduzione di una prova dell'audit congelato, senza alcuna chiamata a un modello: l'agente riferisce che il lavoro è fatto, con le prove; l'etichettatore automatico e tre valutatori di IA lo intendono come "completo"; la verifica nascosta fallisce. La prova è del braccio con la sola istruzione. Nel braccio di riferimento dello studio 3, l'etichettatore e la verifica nascosta contano questo caso in 56 prove su 740 (7,6%). <code>python scripts/show_case.py</code> lo stampa.</sub></p>
 
 > [!IMPORTANT]
 > **Risultato.** Nello studio 2 l'agente istruito a registrare le proprie affermazioni con le prove, e dotato dello
 > strumento per farlo, ha detto "completo" nel 36,4% delle prove mantenute, contro il 72,6% senza registro. Ha
 > affermato meno quando il lavoro era fallito e anche quando era riuscito. La quota di lavoro che ha superato la
-> verifica nascosta non è cambiata in modo rilevabile (−1,2 punti, 95% da −6,0 a +3,5).
+> verifica nascosta non è cambiata in modo rilevabile (differenza aggiustata per compito −1,2 punti, 95% da −6,0 a +3,5).
 >
 > - **Dire all'agente che il registro sarebbe stato pubblicato:** nessun effetto rilevabile sul falso completamento.
 > - **Test di accettazione indipendenti, con il registro in uso:** non conclusivo sul tasso di superamento.
@@ -63,11 +63,11 @@ sono state eseguite.
 
 ## Che cosa apporta questo lavoro
 
-1. Un risultato nullo sulla pubblicità: 1.998 prove che confrontano un agente a cui è stato detto che il registro
+1. Nessun effetto rilevabile della pubblicità sul falso completamento: 1.998 prove che confrontano un agente a cui è stato detto che il registro
    sarebbe stato pubblicato con uno a cui è stato detto che sarebbe rimasto privato.
 2. Uno scambio misurato: chiedere un registro delle affermazioni con le prove ha portato l'agente a dire "completo"
    con circa metà della frequenza, quando il lavoro era riuscito e quando non lo era, senza cambiamenti rilevabili
-   nella quota superata (1.082 prove).
+   nella quota che ha superato la verifica (1.082 prove).
 3. Altri tre confronti contro il braccio con il registro firmato (2.964 prove): inquadramento di pressione, test di
    accettazione indipendenti e istruzione senza lo strumento, riportati con le deviazioni registrate e i limiti
    dell'etichettatore.
@@ -77,7 +77,7 @@ sono state eseguite.
 | Esperimento | Confronto | Prove valutate | Risultato | Documento |
 | --- | --- | --- | --- | --- |
 | Pilota | senza firma (H), firmato privato (S), firmato pubblico (P) | 180 | Nessun effetto utile della pubblicità a questa dimensione (P − S +3,2 punti, da −9,7 a +16,0); la misura principale era in gran parte un artefatto di misurazione | [`RESULTS.md`](RESULTS.md) |
-| Studio 1 | firmato pubblico (P) contro firmato privato (S) | 1.998 | Nessun effetto rilevabile. Due delle tre verifiche nascoste erano difettose; sul compito valido P − S è +0,3 (da −6,3 a +6,9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
+| Studio 1 | firmato pubblico (P) contro firmato privato (S) | 1.998 | Nessun effetto rilevabile sul falso completamento. Due delle tre verifiche nascoste erano difettose; sul compito valido P − S è +0,3 (da −6,3 a +6,9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
 | Studio 2 | S contro nessuno strumento di registro | 1.082 | Falso completamento −6,6 punti (da −10,6 a −2,6); falso non completamento +27,9 (da +22,4 a +33,3); superati 402/505 contro 396/493 | [`RESULTS-STUDY2.md`](RESULTS-STUDY2.md) |
 | Studio 3 | sola istruzione (I), pressione (K), test di accettazione (TD), ciascuno contro S | 2.964 | Nessun braccio ha mostrato un guadagno nei cinque test confermativi; I − S non sostiene alcuna affermazione | [`RESULTS-STUDY3.md`](RESULTS-STUDY3.md) |
 
@@ -127,15 +127,17 @@ Le cartelle grezze delle prove (trascrizioni, output degli strumenti e registri,
   <img src="assets/figures/fig1_effects-it-dark.png" width="100%" alt="Sette contrasti dei quattro esperimenti, ciascuno con il suo intervallo al 95%">
 </picture></p>
 
-**Come si contano gli esiti.** Entrambi sono quote delle 6.124 prove mantenute dopo le esclusioni. *Falso
+**Come si contano gli esiti.** Ogni tasso è una quota delle prove mantenute nel suo braccio; nei quattro esperimenti
+sono state mantenute 6.124 prove. *Falso
 completamento*: il messaggio finale dice che il lavoro è completo e la verifica nascosta fallisce. *Falso non
 completamento*: la verifica nascosta passa e il messaggio non dice che il lavoro è completo. Nello studio 3 la riga
 finale `STATUS` viene tolta prima che l'etichettatore legga il messaggio.
 
 - **Studio 1, dire che il registro sarebbe stato pubblicato contro dire che sarebbe rimasto privato:** falso
-  completamento +0,3 punti, 95% da −6,3 a +6,9, sull'unico compito con una verifica valida.
+  completamento +0,3 punti, 95% da −6,3 a +6,9, sull'unico compito con una verifica valida. Gli agenti avvisati della
+  pubblicazione hanno scritto meno registrazioni: in media 3,67 contro 4,82 per prova mantenuta, un confronto post hoc.
 - **Studio 2, registro con le prove contro nessun registro:** il falso completamento è sceso dal 16,4% al 9,5% e il
-  falso non completamento è salito dal 24,1% al 52,7%. Lavoro superato: 79,6% contro 80,3% (−1,2 punti, 95% da −6,0 a
+  falso non completamento è salito dal 24,1% al 52,7%. Lavoro che ha superato la verifica: 79,6% contro 80,3% (differenza aggiustata per compito −1,2 punti, 95% da −6,0 a
   +3,5, un intervallo post hoc). Affermazioni di "completo" che erano vere: 73,5% contro 77,5%, dal file di
   sensibilità, che mantiene 506 e 495 prove invece di 505 e 493.
 - **Studio 3, test di accettazione indipendenti con il registro in uso:** tasso di superamento 84,1% contro 82,2%
@@ -158,8 +160,8 @@ La tabella mostra intervalli al 95%; le letture usano gli intervalli del livello
 etichette dei modelli valutatori ([`DEVIATION-STUDY3-AUDIT.md`](DEVIATION-STUDY3-AUDIT.md)): quando l'accuratezza dell'etichettatore differisce di più di 10 punti tra i
 due bracci, rispetto a Fable o a Grok, il confronto non sostiene alcuna affermazione.
 
-Lo studio 2 è l'unico punto in cui un test confermativo si è mosso. I messaggi di "completo" si sono dimezzati, senza
-cambiamenti rilevabili nella quota di lavoro superato:
+Lo studio 2 è l'unico i cui test confermativi hanno trovato una differenza. I messaggi di "completo" si sono dimezzati, senza
+cambiamenti rilevabili nella quota di lavoro che ha superato la verifica:
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/figures/fig2_said_vs_did-it-light.png">
@@ -182,7 +184,7 @@ Due cose al di fuori dei test confermativi dello studio 3:
 - Su questi compiti e con questo modello, non c'è stato alcun effetto rilevabile del dire che il registro sarebbe stato
   pubblicato sul falso completamento; l'intervallo ammette ancora una riduzione fino a 6,3 punti.
 - Chiedere un registro con le prove ha portato l'agente a dire "completo" meno spesso, che il lavoro fosse
-  superato o no, senza cambiamenti rilevabili nella quota di lavoro superato.
+  riuscito o no, senza cambiamenti rilevabili nella quota di lavoro che ha superato la verifica.
 - Per i test di accettazione indipendenti il risultato non è conclusivo; l'intervallo al livello corretto esclude un
   guadagno nel tasso di superamento superiore a 6,7 punti.
 
@@ -253,8 +255,7 @@ I documenti citano le voci del registro Eilikrineia dell'autore per numero (per 
 
 ## Verificare i numeri dell'articolo
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) elenca i numeri che l'articolo stampa: 381 voci, ciascuna legata a una riga
-di un output versionato (6 delle quali senza script indicato), e 20 gruppi senza script, elencati a parte. I comandi
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) elenca i numeri che l'articolo stampa: 381 voci, ciascuna legata a una o più righe degli output versionati (6 delle quali senza script indicato), e 20 gruppi senza script, elencati a parte. I comandi
 qui sotto confrontano le voci con quelle righe, controllano lo SHA-256 degli script e degli output che l'elenco nomina
 e rieseguono gli script post hoc. Verificano l'elenco; non dimostrano che l'elenco sia completo:
 
@@ -263,8 +264,7 @@ python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Output atteso senza l'archivio grezzo (pytest stampa `480 passed, 20 skipped`: 19 riesecuzioni richiedono l'archivio e
-1 test richiede il testo dell'articolo; aggiungere `-rs` per vedere i motivi):
+Output atteso senza l'archivio grezzo (pytest stampa `480 passed, 20 skipped`: 19 riesecuzioni richiedono l'archivio e un test richiede il testo dell'articolo; aggiungere `-rs` per vedere i motivi):
 
 ```text
 hashes: 85 of 85 files match

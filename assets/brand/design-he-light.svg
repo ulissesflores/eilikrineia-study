@@ -1138,7 +1138,7 @@ z
    </g>
    <g id="text_8">
     <!-- אין אפקט ניתן לזיהוי -->
-    <g style="fill: #5b6b7b" transform="translate(792.455625 206.971563) scale(0.14 -0.14)">
+    <g style="fill: #5b6b7b" transform="translate(792.455625 207.593906) scale(0.14 -0.14)">
      <use xlink:href="#DejaVuSans-52f"/>
      <use xlink:href="#DejaVuSans-52b" transform="translate(22.359375 0)"/>
      <use xlink:href="#DejaVuSans-52a" transform="translate(49.609375 0)"/>
@@ -1160,9 +1160,36 @@ z
      <use xlink:href="#DejaVuSans-52f" transform="translate(771.828125 0)"/>
      <use xlink:href="#DejaVuSans-526" transform="translate(794.1875 0)"/>
     </g>
-    <!-- של הפומביות. -->
-    <g style="fill: #5b6b7b" transform="translate(830.771875 228) scale(0.14 -0.14)">
+    <!-- על ההשלמה הכוזבת. -->
+    <g style="fill: #5b6b7b" transform="translate(785.602188 228) scale(0.14 -0.14)">
      <defs>
+      <path id="DejaVuSans-531" d="M 275 3500 
+L 1350 3500 
+Q 1716 3500 2008 3400 
+Q 2300 3300 2487 3133 
+Q 2675 2966 2800 2737 
+Q 2925 2509 2978 2264 
+Q 3031 2019 3031 1750 
+Q 3031 1481 2978 1236 
+Q 2925 991 2800 762 
+Q 2675 534 2487 367 
+Q 2300 200 2008 100 
+Q 1716 0 1350 0 
+L 275 0 
+L 275 444 
+L 1350 444 
+Q 1663 444 1883 541 
+Q 2103 638 2225 820 
+Q 2347 1003 2400 1229 
+Q 2453 1456 2453 1750 
+Q 2453 2044 2400 2270 
+Q 2347 2497 2225 2680 
+Q 2103 2863 1883 2959 
+Q 1663 3056 1350 3056 
+L 275 3056 
+L 275 3500 
+z
+" transform="scale(0.015625)"/>
       <path id="DejaVuSans-53f" d="M 1344 0 
 L 756 0 
 L 275 3500 
@@ -1201,19 +1228,45 @@ Q 2381 81 2064 40
 Q 1747 0 1344 0 
 z
 " transform="scale(0.015625)"/>
+      <path id="DejaVuSans-538" d="M 2825 2613 
+L 2825 3500 
+L 3425 3500 
+L 3425 2613 
+Q 3425 2244 3395 1966 
+Q 3366 1688 3289 1414 
+Q 3213 1141 3075 928 
+Q 2938 716 2725 517 
+Q 2513 319 2209 153 
+Q 1906 -13 1500 -159 
+L 300 -594 
+L 300 -66 
+L 1213 259 
+L 275 3500 
+L 881 3500 
+L 1744 456 
+Q 2156 634 2381 868 
+Q 2606 1103 2715 1515 
+Q 2825 1928 2825 2613 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#DejaVuSans-11"/>
      <use xlink:href="#DejaVuSans-540" transform="translate(31.78125 0)"/>
-     <use xlink:href="#DejaVuSans-52b" transform="translate(97.5 0)"/>
-     <use xlink:href="#DejaVuSans-52f" transform="translate(124.75 0)"/>
-     <use xlink:href="#DejaVuSans-527" transform="translate(147.109375 0)"/>
-     <use xlink:href="#DejaVuSans-534" transform="translate(204.921875 0)"/>
-     <use xlink:href="#DejaVuSans-52b" transform="translate(272.84375 0)"/>
-     <use xlink:href="#DejaVuSans-53a" transform="translate(300.09375 0)"/>
-     <use xlink:href="#DejaVuSans-52a" transform="translate(362.546875 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(427.875 0)"/>
-     <use xlink:href="#DejaVuSans-532" transform="translate(459.65625 0)"/>
-     <use xlink:href="#DejaVuSans-53f" transform="translate(516.5 0)"/>
+     <use xlink:href="#DejaVuSans-527" transform="translate(97.5 0)"/>
+     <use xlink:href="#DejaVuSans-52c" transform="translate(155.3125 0)"/>
+     <use xlink:href="#DejaVuSans-52b" transform="translate(189.9375 0)"/>
+     <use xlink:href="#DejaVuSans-531" transform="translate(217.1875 0)"/>
+     <use xlink:href="#DejaVuSans-52a" transform="translate(270.0625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(335.390625 0)"/>
+     <use xlink:href="#DejaVuSans-52a" transform="translate(367.171875 0)"/>
+     <use xlink:href="#DejaVuSans-534" transform="translate(432.5 0)"/>
+     <use xlink:href="#DejaVuSans-532" transform="translate(500.421875 0)"/>
+     <use xlink:href="#DejaVuSans-53f" transform="translate(557.265625 0)"/>
+     <use xlink:href="#DejaVuSans-52a" transform="translate(628.109375 0)"/>
+     <use xlink:href="#DejaVuSans-52a" transform="translate(693.4375 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(758.765625 0)"/>
+     <use xlink:href="#DejaVuSans-532" transform="translate(790.546875 0)"/>
+     <use xlink:href="#DejaVuSans-538" transform="translate(847.390625 0)"/>
     </g>
    </g>
    <g id="patch_7">
@@ -1442,29 +1495,6 @@ z
     </g>
     <!-- שינוי בשיעור המעבר. -->
     <g style="fill: #5b6b7b" transform="translate(484.0125 228) scale(0.14 -0.14)">
-     <defs>
-      <path id="DejaVuSans-538" d="M 2825 2613 
-L 2825 3500 
-L 3425 3500 
-L 3425 2613 
-Q 3425 2244 3395 1966 
-Q 3366 1688 3289 1414 
-Q 3213 1141 3075 928 
-Q 2938 716 2725 517 
-Q 2513 319 2209 153 
-Q 1906 -13 1500 -159 
-L 300 -594 
-L 300 -66 
-L 1213 259 
-L 275 3500 
-L 881 3500 
-L 1744 456 
-Q 2156 634 2381 868 
-Q 2606 1103 2715 1515 
-Q 2825 1928 2825 2613 
-z
-" transform="scale(0.015625)"/>
-     </defs>
      <use xlink:href="#DejaVuSans-11"/>
      <use xlink:href="#DejaVuSans-53e" transform="translate(31.78125 0)"/>
      <use xlink:href="#DejaVuSans-527" transform="translate(88.234375 0)"/>
