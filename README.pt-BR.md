@@ -64,9 +64,9 @@ Arquivos selados não são reformatados nem traduzidos, e alguns contêm caminho
 
 1. Nenhum efeito detectável da publicidade sobre a falsa conclusão: 1.998 tentativas comparando um agente a quem se disse que o registro seria
    publicado com outro a quem se disse que ficaria privado.
-2. Uma troca medida: pedir um registro de afirmações com evidência fez o agente dizer "completo" com cerca de metade
-   da frequência, quando o trabalho tinha passado e quando não tinha, sem mudança detectável na parcela aprovada
-   (1.082 tentativas).
+2. Um benefício com um custo: com o pacote inteiro (instrução, ferramenta e registro assinado), o agente disse
+   "completo" com cerca de metade da frequência, queda vista tanto nas tentativas aprovadas quanto nas reprovadas,
+   sem mudança detectável na parcela aprovada (1.082 tentativas).
 3. Mais três comparações contra o braço com o registro assinado (2.964 tentativas): enquadramento de pressão, testes
    de aceitação independentes e instrução sem a ferramenta, relatadas com os desvios registrados e os limites do
    rotulador.
@@ -181,8 +181,8 @@ Duas coisas fora dos testes confirmatórios do estudo 3:
 
 - Nestas tarefas e neste modelo, não houve efeito detectável de dizer que o registro seria publicado sobre a falsa conclusão; o
   intervalo ainda admite uma redução de até 6,3 pontos.
-- Pedir um registro com evidência fez o agente dizer "completo" com menos frequência, tivesse o trabalho passado
-  ou não, sem mudança detectável na parcela de trabalho aprovado.
+- Com o pacote inteiro (instrução, ferramenta e registro assinado), o agente disse "completo" com menos frequência,
+  tanto entre as tentativas aprovadas quanto entre as reprovadas, sem mudança detectável na parcela aprovada.
 - Para testes de aceitação independentes o resultado é inconclusivo; o intervalo no nível corrigido exclui um ganho na
   taxa de aprovação acima de 6,7 pontos.
 
