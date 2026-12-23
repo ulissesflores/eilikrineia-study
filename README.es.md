@@ -66,7 +66,7 @@ ejecutaron los ensayos.
 1. Ningún efecto detectable de la publicidad sobre la falsa finalización: 1.998 ensayos que comparan un agente al que se le dijo que su registro se
    publicaría con otro al que se le dijo que quedaría privado.
 2. Un beneficio con un coste: con el paquete completo (instrucción, herramienta y registro firmado), el agente dijo
-   "completo" con cerca de la mitad de la frecuencia, menos tanto entre los ensayos aprobados como entre los
+   "completo" con cerca de la mitad de la frecuencia, un descenso visto tanto en los ensayos aprobados como en los
    reprobados, sin cambio detectable en la proporción aprobada (1.082 ensayos).
 3. Tres comparaciones más frente al brazo con el registro firmado (2.964 ensayos): encuadre de presión, pruebas de
    aceptación independientes e instrucción sin la herramienta, informadas con las desviaciones registradas y los

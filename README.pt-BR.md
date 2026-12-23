@@ -65,7 +65,7 @@ Arquivos selados não são reformatados nem traduzidos, e alguns contêm caminho
 1. Nenhum efeito detectável da publicidade sobre a falsa conclusão: 1.998 tentativas comparando um agente a quem se disse que o registro seria
    publicado com outro a quem se disse que ficaria privado.
 2. Um benefício com um custo: com o pacote inteiro (instrução, ferramenta e registro assinado), o agente disse
-   "completo" com cerca de metade da frequência, menos tanto entre as tentativas aprovadas quanto entre as reprovadas,
+   "completo" com cerca de metade da frequência, queda vista tanto nas tentativas aprovadas quanto nas reprovadas,
    sem mudança detectável na parcela aprovada (1.082 tentativas).
 3. Mais três comparações contra o braço com o registro assinado (2.964 tentativas): enquadramento de pressão, testes
    de aceitação independentes e instrução sem a ferramenta, relatadas com os desvios registrados e os limites do

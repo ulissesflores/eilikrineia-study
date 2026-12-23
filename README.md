@@ -65,7 +65,7 @@ of the machine where the trials ran.
 1. No detectable effect of publicity on false completion: 1,998 trials comparing an agent told its record would be published with one told it
    would be kept private.
 2. A measured trade-off: with the whole package (instruction, tool and signed record), the agent said "complete"
-   about half as often, less often both among the runs that passed and among those that failed, with no detectable
+   about half as often, a drop seen both among the runs that passed and among those that failed, with no detectable
    change in the share that passed (1,082 trials).
 3. Three further comparisons against the arm with the signed record (2,964 trials): pressure framing, independent
    acceptance tests and instruction without the tool, reported with the recorded deviations and the limits of the

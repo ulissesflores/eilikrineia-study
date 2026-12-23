@@ -66,7 +66,7 @@ sono state eseguite.
 1. Nessun effetto rilevabile della pubblicità sul falso completamento: 1.998 prove che confrontano un agente a cui è stato detto che il registro
    sarebbe stato pubblicato con uno a cui è stato detto che sarebbe rimasto privato.
 2. Un beneficio con un costo: con l'intero pacchetto (istruzione, strumento e registro firmato), l'agente ha detto
-   "completo" con circa metà della frequenza, meno sia tra le prove che hanno superato la verifica sia tra le altre,
+   "completo" con circa metà della frequenza, un calo visto sia nelle prove che hanno superato la verifica sia nelle altre,
    senza cambiamenti rilevabili nella quota che l'ha superata (1.082 prove).
 3. Altri tre confronti contro il braccio con il registro firmato (2.964 prove): inquadramento di pressione, test di
    accettazione indipendenti e istruzione senza lo strumento, riportati con le deviazioni registrate e i limiti
