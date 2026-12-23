@@ -65,10 +65,9 @@ ejecutaron los ensayos.
 
 1. Ningún efecto detectable de la publicidad sobre la falsa finalización: 1.998 ensayos que comparan un agente al que se le dijo que su registro se
    publicaría con otro al que se le dijo que quedaría privado.
-2. Un intercambio medido: el paquete completo (la instrucción de registrar con evidencia, la herramienta y el
-   registro firmado) hizo que el agente dijera "completo" con
-   cerca de la mitad de la frecuencia, cuando el trabajo había pasado y cuando no, sin cambio detectable en la
-   proporción aprobada (1.082 ensayos).
+2. Un beneficio con un coste: con el paquete completo (instrucción, herramienta y registro firmado), el agente dijo
+   "completo" con cerca de la mitad de la frecuencia, menos tanto entre los ensayos aprobados como entre los
+   reprobados, sin cambio detectable en la proporción aprobada (1.082 ensayos).
 3. Tres comparaciones más frente al brazo con el registro firmado (2.964 ensayos): encuadre de presión, pruebas de
    aceptación independientes e instrucción sin la herramienta, informadas con las desviaciones registradas y los
    límites del etiquetador.
@@ -184,8 +183,9 @@ Dos cosas fuera de las pruebas confirmatorias del estudio 3:
 
 - En estas tareas y con este modelo, no hubo efecto detectable de decir que el registro se publicaría sobre la falsa
   finalización; el intervalo todavía admite una reducción de hasta 6,3 puntos.
-- El paquete completo (instrucción, herramienta y registro firmado) hizo que el agente dijera "completo" con menos frecuencia, hubiera pasado el
-  trabajo o no, sin cambio detectable en la proporción de trabajo aprobado.
+- Con el paquete completo (instrucción, herramienta y registro firmado), el agente dijo "completo" con menos
+  frecuencia, tanto entre los ensayos aprobados como entre los reprobados, sin cambio detectable en la proporción
+  aprobada.
 - Para las pruebas de aceptación independientes el resultado no es concluyente; el intervalo en el nivel corregido
   excluye una ganancia en la tasa de aprobación superior a 6,7 puntos.
 
