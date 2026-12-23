@@ -107,27 +107,29 @@ LANGS = {
         "dec": ".",
         "rtl": False,
         "title": ("Claim records", "and what a coding agent says"),
-        "thesis": "It changed what the agent said. It did not change the work.",
+        "thesis": (
+            'It said "complete" about half as often. The pass rate did not detectably change.'
+        ),
         "sub": "Four experiments · {total} trials · hidden checks",
-        "did": "did the work",
+        "did": "passed the hidden check",
         "said": 'said "complete"',
-        "bars": "study 2, agents with the record",
+        "bars": "study 2, trials with the record",
         "trials": "{n} trials",
         "cards": (
             (
                 "PILOT",
                 "Does a signed, public\nrecord change claims?",
-                "No effect at this size. The\nmeasure was mostly artefact.",
+                "No detectable effect. The\nmeasure was mostly artefact.",
             ),
             (
                 "STUDY 1",
-                "Published record against\na privately kept one",
-                "No detectable effect\nof publicity.",
+                "Told the record is public\nor told it is private",
+                "No detectable effect\non false completion.",
             ),
             (
                 "STUDY 2",
                 "Claim record with evidence\nagainst no record",
-                'Says "complete" half as\noften. Same work.',
+                'Says "complete" half as often.\nNo detected change in passing.',
             ),
             (
                 "STUDY 3",
@@ -140,27 +142,30 @@ LANGS = {
         "dec": ",",
         "rtl": False,
         "title": ("Registros de afirmações", "e o que um agente de programação diz"),
-        "thesis": "Mudou o que o agente disse. Não mudou o trabalho.",
+        "thesis": (
+            'Disse "completo" com cerca de metade da frequência. '
+            "A taxa de aprovação não mudou de forma detectável."
+        ),
         "sub": "Quatro experimentos · {total} tentativas · verificações ocultas",
-        "did": "fez o trabalho",
+        "did": "passou na verificação",
         "said": 'disse "completo"',
-        "bars": "estudo 2, agentes com o registro",
+        "bars": "estudo 2, tentativas com o registro",
         "trials": "{n} tentativas",
         "cards": (
             (
                 "PILOTO",
                 "Um registro assinado e\npúblico muda as afirmações?",
-                "Nenhum efeito neste tamanho.\nA medida era quase artefato.",
+                "Nenhum efeito detectável. A\nmedida era quase só artefato.",
             ),
             (
                 "ESTUDO 1",
-                "Registro publicado contra\num mantido em privado",
-                "Nenhum efeito detectável\nda publicidade.",
+                "Dizer que o registro é\npúblico ou que é privado",
+                "Nenhum efeito detectável\nna falsa conclusão.",
             ),
             (
                 "ESTUDO 2",
                 "Registro de afirmações com\nevidência contra nenhum",
-                'Diz "completo" metade das\nvezes. Mesmo trabalho.',
+                'Metade dos "completo". Sem\nmudança detectada na aprovação.',
             ),
             (
                 "ESTUDO 3",
@@ -219,27 +224,30 @@ LANGS = {
         "dec": ",",
         "rtl": False,
         "title": ("Registros de afirmaciones", "y lo que dice un agente de programación"),
-        "thesis": "Cambió lo que dijo el agente. No cambió el trabajo.",
+        "thesis": (
+            'Dijo "completo" con cerca de la mitad de la frecuencia. '
+            "La tasa de aprobación no cambió de forma detectable."
+        ),
         "sub": "Cuatro experimentos · {total} ensayos · comprobaciones ocultas",
-        "did": "hizo el trabajo",
+        "did": "pasó la comprobación",
         "said": 'dijo "completo"',
-        "bars": "estudio 2, agentes con el registro",
+        "bars": "estudio 2, ensayos con el registro",
         "trials": "{n} ensayos",
         "cards": (
             (
                 "PILOTO",
                 "¿Un registro firmado y\npúblico cambia las afirmaciones?",
-                "Ningún efecto con este tamaño.\nLa medida era casi artefacto.",
+                "Ningún efecto detectable. La\nmedida era casi solo artefacto.",
             ),
             (
                 "ESTUDIO 1",
-                "Registro publicado frente\na uno guardado en privado",
-                "Ningún efecto detectable\nde la publicidad.",
+                "Decir que el registro es\npúblico o que es privado",
+                "Ningún efecto detectable\nen la falsa finalización.",
             ),
             (
                 "ESTUDIO 2",
                 "Registro de afirmaciones con\nevidencia frente a ninguno",
-                'Dice "completo" la mitad\nde veces. Mismo trabajo.',
+                'La mitad de "completo". Sin\ncambio detectado en aprobación.',
             ),
             (
                 "ESTUDIO 3",
@@ -299,27 +307,30 @@ LANGS = {
         "dec": ",",
         "rtl": False,
         "title": ("Registri di affermazioni", "e ciò che dice un agente di programmazione"),
-        "thesis": "Ha cambiato ciò che l'agente ha detto. Non ha cambiato il lavoro.",
+        "thesis": (
+            'Ha detto "completo" con circa metà della frequenza. '
+            "Il tasso di superamento non è cambiato in modo rilevabile."
+        ),
         "sub": "Quattro esperimenti · {total} prove · verifiche nascoste",
-        "did": "ha fatto il lavoro",
+        "did": "ha superato la verifica",
         "said": 'ha detto "completo"',
-        "bars": "studio 2, agenti con il registro",
+        "bars": "studio 2, prove con il registro",
         "trials": "{n} prove",
         "cards": (
             (
                 "PILOTA",
                 "Un registro firmato e\npubblico cambia le affermazioni?",
-                "Nessun effetto a questa\ndimensione. Misura quasi artefatto.",
+                "Nessun effetto rilevabile. La misura\nera in gran parte un artefatto.",
             ),
             (
                 "STUDIO 1",
-                "Registro pubblicato contro\nuno tenuto privato",
-                "Nessun effetto rilevabile\ndella pubblicità.",
+                "Dire che il registro è\npubblico o che è privato",
+                "Nessun effetto rilevabile\nsul falso completamento.",
             ),
             (
                 "STUDIO 2",
                 "Registro delle affermazioni\ncon prove contro nessuno",
-                'Dice "completo" la metà\ndelle volte. Stesso lavoro.',
+                'Metà dei "completo". Nessun\ncambio rilevato nel superamento.',
             ),
             (
                 "STUDIO 3",
@@ -378,27 +389,27 @@ LANGS = {
         "dec": ".",
         "rtl": True,
         "title": ("רישומי טענות", "ומה שסוכן תכנות אומר"),
-        "thesis": "זה שינה את מה שהסוכן אמר. זה לא שינה את העבודה.",
+        "thesis": 'הסוכן אמר "הושלם" בתדירות של כמחצית. שיעור המעבר לא השתנה באופן ניתן לזיהוי.',
         "sub": "ארבעה ניסויים · {total} הרצות · בדיקות נסתרות",
-        "did": "ביצע את העבודה",
+        "did": "עבר את הבדיקה",
         "said": 'אמר "הושלם"',
-        "bars": "מחקר 2, סוכנים עם הרישום",
+        "bars": "מחקר 2, הרצות עם הרישום",
         "trials": "{n} הרצות",
         "cards": (
             (
                 "פיילוט",
                 "האם רישום חתום ופומבי\nמשנה את הטענות?",
-                "אין אפקט בגודל זה. המדד\nהיה ברובו תוצר מדידה.",
+                "אין אפקט ניתן לזיהוי. המדד\nהיה ברובו תוצר מדידה.",
             ),
             (
                 "מחקר 1",
-                "רישום פומבי מול\nרישום שנשמר בפרטיות",
-                "אין אפקט ניתן לזיהוי\nשל הפומביות.",
+                "לומר שהרישום פומבי\nאו שהוא פרטי",
+                "אין אפקט ניתן לזיהוי\nעל ההשלמה הכוזבת.",
             ),
             (
                 "מחקר 2",
                 "רישום טענות עם ראיות\nמול היעדר רישום",
-                'אומר "הושלם" בחצי\nמהפעמים. אותה עבודה.',
+                'חצי מאמירות "הושלם". לא זוהה\nשינוי בשיעור המעבר.',
             ),
             (
                 "מחקר 3",

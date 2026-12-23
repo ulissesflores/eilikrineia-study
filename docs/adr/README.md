@@ -29,6 +29,7 @@ engineering of the package around them.
 | [0017](0017-leave-one-task-out-and-paper-figures.md) | Leave-one-task-out reading of study 2, and the paper's figures as public code | 12-20 | accepted |
 | [0018](0018-community-health-files-and-a-private-conduct-channel.md) | Community-health files and a private conduct channel | 12-22 | accepted |
 | [0019](0019-best-practices-answers-in-a-file-outside-the-seal.md) | The Best Practices answers live in a file, outside the seal | 12-22 | accepted |
+| [0020](0020-public-page-says-what-the-checks-show.md) | The public page says what each check shows, and no more | 12-23 | accepted |
 
 A new decision gets the next number. A record is never rewritten: a later decision that replaces it says so, and
 the earlier record's status becomes "superseded by NNNN".
