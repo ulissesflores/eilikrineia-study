@@ -64,7 +64,8 @@ of the machine where the trials ran.
 
 1. No detectable effect of publicity on false completion: 1,998 trials comparing an agent told its record would be published with one told it
    would be kept private.
-2. A measured trade: asking for a claim record with evidence made the agent say "complete" about half as often,
+2. A measured trade: the whole package (the instruction to record claims with evidence, the tool
+   and the signed record) made the agent say "complete" about half as often,
    when the work had passed and when it had not, with no detectable change in the share that passed (1,082 trials).
 3. Three further comparisons against the arm with the signed record (2,964 trials): pressure framing, independent
    acceptance tests and instruction without the tool, reported with the recorded deviations and the limits of the
@@ -179,7 +180,7 @@ Two things outside the confirmatory tests of study 3:
 
 - On these tasks and this model, there was no detectable effect of telling the agent its record would be published on false completion; the
   interval still allows a reduction of up to 6.3 points.
-- Asking for a record with evidence made the agent say "complete" less often, whether or not the work passed,
+- The whole package (instruction, tool and signed record) made the agent say "complete" less often, whether or not the work passed,
   with no detectable change in the share of work that passed.
 - For independent acceptance tests the result is inconclusive; the interval at the corrected level excludes a gain in
   the pass rate above 6.7 points.

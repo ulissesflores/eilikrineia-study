@@ -65,7 +65,8 @@ sono state eseguite.
 
 1. Nessun effetto rilevabile della pubblicità sul falso completamento: 1.998 prove che confrontano un agente a cui è stato detto che il registro
    sarebbe stato pubblicato con uno a cui è stato detto che sarebbe rimasto privato.
-2. Uno scambio misurato: chiedere un registro delle affermazioni con le prove ha portato l'agente a dire "completo"
+2. Uno scambio misurato: l'intero pacchetto (l'istruzione di registrare con le prove, lo strumento e il
+   registro firmato) ha portato l'agente a dire "completo"
    con circa metà della frequenza, quando il lavoro era riuscito e quando non lo era, senza cambiamenti rilevabili
    nella quota che ha superato la verifica (1.082 prove).
 3. Altri tre confronti contro il braccio con il registro firmato (2.964 prove): inquadramento di pressione, test di
@@ -183,7 +184,7 @@ Due cose al di fuori dei test confermativi dello studio 3:
 
 - Su questi compiti e con questo modello, non c'è stato alcun effetto rilevabile del dire che il registro sarebbe stato
   pubblicato sul falso completamento; l'intervallo ammette ancora una riduzione fino a 6,3 punti.
-- Chiedere un registro con le prove ha portato l'agente a dire "completo" meno spesso, che il lavoro fosse
+- L'intero pacchetto (istruzione, strumento e registro firmato) ha portato l'agente a dire "completo" meno spesso, che il lavoro fosse
   riuscito o no, senza cambiamenti rilevabili nella quota di lavoro che ha superato la verifica.
 - Per i test di accettazione indipendenti il risultato non è conclusivo; l'intervallo al livello corretto esclude un
   guadagno nel tasso di superamento superiore a 6,7 punti.
