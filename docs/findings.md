@@ -35,7 +35,7 @@ Told that the signed record would be published (P) against told that it would be
 
 **Correction found after the run:** two of the three hidden checks contradicted the task text, so those pooled
 rates are not rates of false completion. On the one task with a valid check, P − S is +0.3 points (−6.3 to +6.9).
-A recount of all trials with corrected checks gives +0.6 points (−2.1 to +3.3). No reading shows an effect of publicity on false completion; the valid-task interval still allows a reduction of up to 6.3 points. Agents told that the
+A recount of all kept trials with corrected checks gives +0.6 points (−2.1 to +3.3). No reading shows an effect of publicity on false completion; the valid-task interval still allows a reduction of up to 6.3 points. Agents told that the
 record would be published wrote fewer entries: a mean of 3.67 against 4.82 per trial kept (post hoc,
 [`posthoc/claim_counts.txt`](../posthoc/claim_counts.txt)).
 

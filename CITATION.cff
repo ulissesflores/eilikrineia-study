@@ -40,7 +40,7 @@ abstract: >-
   whose accuracy differs between arms against a rater added post hoc. Study 3's preregistered human
   audit of the completion labeller was not completed; in Study 2, a post hoc audit measured its
   agreement with two human raters on the same 80 messages. Each plan was recorded before its first
-  trial. Study 3 has verified external timestamps from before its first trial (three RFC 3161 tokens; the block times of its OpenTimestamps proof were not looked up); the inspection found none for the pilot and Studies 1 and 2, whose plans carry only the signed entry times of the author's ledger (internal timestamps). Their first appearance in the inspected public ledger history is commit a7a7561 (2026-11-10 15:20:10 UTC), whose first OpenTimestamps file holds only pending attestations; the earliest verified Bitcoin attestation found is block 975319 (2026-11-10), in a later commit; both after those trials. Version 1.1.0 adds
+  trial. Study 3 has verified external timestamps from before its first trial (three RFC 3161 tokens; the block times of its OpenTimestamps proof were not looked up); the inspection found none for the pilot and Studies 1 and 2, whose plans carry only the signed entry times of the author's ledger (internal timestamps). Their first appearance in the inspected public ledger history is commit a7a7561 (2026-11-10 15:20:10 UTC), whose first OpenTimestamps file holds only pending attestations; the earliest complete Bitcoin attestation found is block 975319 (2026-11-10), in a later commit. Both postdate those trials. Version 1.1.0 adds
   exploratory post hoc analyses outside the release seal; later post hoc scripts on the main branch complete that supplement and will be archived in the next release.
 keywords:
   - AI agents

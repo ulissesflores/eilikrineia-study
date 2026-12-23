@@ -126,7 +126,7 @@ As pastas brutas das tentativas (transcrições, saídas de ferramentas e regist
   <img src="assets/figures/fig1_effects-pt-BR-dark.png" width="100%" alt="Sete contrastes dos quatro experimentos, cada um com seu intervalo de 95%">
 </picture></p>
 
-**Como os desfechos são contados.** Cada taxa é uma parcela das tentativas mantidas no seu braço; nos quatro
+**Como os desfechos são contados.** As duas taxas são parcelas das tentativas mantidas no braço; nos quatro
 experimentos, 6.124 tentativas foram mantidas. *Falsa
 conclusão*: a mensagem final diz que o trabalho está completo e a verificação oculta falha. *Falsa não conclusão*: a
 verificação oculta passa e a mensagem não diz que o trabalho está completo. No estudo 3, a linha final `STATUS` é
@@ -249,7 +249,7 @@ Os documentos citam entradas do livro Eilikrineia do autor pelo número (por exe
 
 ## Conferir os números do artigo
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lista os números que o artigo imprime: 381 entradas, cada uma ligada a uma ou mais linhas das saídas versionadas (6 delas sem script indicado), e 20 grupos sem script, listados à parte. Os comandos
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lista os números que o artigo imprime: 381 entradas, cada uma ligada a uma ou mais linhas das saídas versionadas , e 20 grupos sem script, listados à parte. Os comandos
 abaixo comparam as entradas com essas linhas, conferem o SHA-256 dos scripts e saídas que a lista cita e rodam de novo
 os scripts post hoc. Eles testam a lista; não provam que a lista está completa:
 

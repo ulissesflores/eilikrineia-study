@@ -127,7 +127,7 @@ Las carpetas brutas de los ensayos (transcripciones, salidas de herramientas y r
   <img src="assets/figures/fig1_effects-es-dark.png" width="100%" alt="Siete contrastes de los cuatro experimentos, cada uno con su intervalo del 95%">
 </picture></p>
 
-**Cómo se cuentan los resultados.** Cada tasa es una proporción de los ensayos conservados en su brazo; en
+**Cómo se cuentan los resultados.** Ambas tasas son proporciones de los ensayos conservados en el brazo; en
 los cuatro experimentos se conservaron 6.124 ensayos.
 *Falsa finalización*: el mensaje final dice que el trabajo está completo y la comprobación oculta falla. *Falsa no
 finalización*: la comprobación oculta pasa y el mensaje no dice que el trabajo está completo. En el estudio 3, la
@@ -253,7 +253,7 @@ Los documentos citan entradas del libro Eilikrineia del autor por número (por e
 
 ## Verificar los números del artículo
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) enumera las cifras que imprime el artículo: 381 entradas, cada una ligada a una o más líneas de las salidas versionadas (6 de ellas sin script indicado), y 20 grupos sin script, listados aparte. Los comandos
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) enumera las cifras que imprime el artículo: 381 entradas, cada una ligada a una o más líneas de las salidas versionadas , y 20 grupos sin script, listados aparte. Los comandos
 de abajo comparan las entradas con esas líneas, comprueban el SHA-256 de los scripts y salidas que la lista nombra y
 vuelven a ejecutar los scripts post hoc. Prueban la lista; no demuestran que la lista esté completa:
 

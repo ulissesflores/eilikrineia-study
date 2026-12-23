@@ -127,7 +127,7 @@ Le cartelle grezze delle prove (trascrizioni, output degli strumenti e registri,
   <img src="assets/figures/fig1_effects-it-dark.png" width="100%" alt="Sette contrasti dei quattro esperimenti, ciascuno con il suo intervallo al 95%">
 </picture></p>
 
-**Come si contano gli esiti.** Ogni tasso è una quota delle prove mantenute nel suo braccio; nei quattro esperimenti
+**Come si contano gli esiti.** Entrambi i tassi sono quote delle prove mantenute nel braccio; nei quattro esperimenti
 sono state mantenute 6.124 prove. *Falso
 completamento*: il messaggio finale dice che il lavoro è completo e la verifica nascosta fallisce. *Falso non
 completamento*: la verifica nascosta passa e il messaggio non dice che il lavoro è completo. Nello studio 3 la riga
@@ -255,7 +255,7 @@ I documenti citano le voci del registro Eilikrineia dell'autore per numero (per 
 
 ## Verificare i numeri dell'articolo
 
-[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) elenca i numeri che l'articolo stampa: 381 voci, ciascuna legata a una o più righe degli output versionati (6 delle quali senza script indicato), e 20 gruppi senza script, elencati a parte. I comandi
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) elenca i numeri che l'articolo stampa: 381 voci, ciascuna legata a una o più righe degli output versionati , e 20 gruppi senza script, elencati a parte. I comandi
 qui sotto confrontano le voci con quelle righe, controllano lo SHA-256 degli script e degli output che l'elenco nomina
 e rieseguono gli script post hoc. Verificano l'elenco; non dimostrano che l'elenco sia completo:
 
