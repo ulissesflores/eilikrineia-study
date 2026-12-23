@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-it-light.svg">
-  <img src="assets/brand/banner-it-dark.svg" width="100%" alt="Registri di affermazioni e ciò che dice un agente di programmazione. Ha cambiato ciò che l'agente ha detto. Non ha cambiato il lavoro.">
+  <img src="assets/brand/banner-it-dark.svg" width="100%" alt="Registri di affermazioni e ciò che dice un agente di programmazione. Ha detto completo con metà della frequenza. Il tasso di superamento non è cambiato in modo rilevabile.">
 </picture>
 
-<h3>Chiedere a un agente di programmazione di registrare le proprie affermazioni con le prove ha cambiato ciò che ha detto del proprio lavoro. Non ha cambiato il lavoro.</h3>
+<h3>Un agente di programmazione istruito a registrare le proprie affermazioni con le prove ha detto "completo" con circa metà della frequenza. La quota di lavoro superato non è cambiata in modo rilevabile.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI dei dati grezzi](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
@@ -25,10 +25,11 @@
 </div>
 
 [Eilikrineia](https://github.com/ulissesflores/eilikrineia) è un formato di registro in cui un agente di IA firma
-ogni affermazione sul proprio lavoro ("fatto", "testato"), insieme alle prove, in un registro concatenato tramite
-hash. Questo repository contiene i quattro esperimenti che hanno chiesto se un registro del genere
-cambi ciò che un agente di programmazione afferma, e se cambi il lavoro: 6.224 prove, un modello, compiti con
-verifiche nascoste. Ciascuno aveva un piano scritto prima della prima prova; il piano dello studio 3 ha marche temporali esterne verificate anteriori ad essa; per gli altri l'ispezione non ne ha trovata nessuna (vedi Integrità).
+affermazioni sul proprio lavoro ("fatto", "testato") e può allegare le prove, in un registro concatenato tramite
+hash. Questo repository contiene i quattro esperimenti che hanno chiesto se un registro del genere cambi ciò che un
+agente di programmazione afferma, e se cambi il lavoro: 6.224 prove valutate, un modello, compiti con verifiche
+nascoste. Ciascuno aveva un piano scritto prima della prima prova; il piano dello studio 3 ha marche temporali
+esterne verificate anteriori ad essa; per gli altri l'ispezione non ne ha trovata nessuna (vedi Integrità).
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/design-it-light.svg">
@@ -39,42 +40,41 @@ verifiche nascoste. Ciascuno aveva un piano scritto prima della prima prova; il 
   <source media="(prefers-color-scheme: light)" srcset="assets/demo/case-light.gif">
   <img src="assets/demo/case-dark.gif" width="100%" alt="Una prova verificata dello studio 3: il messaggio finale dell'agente elenca le prove, l'etichettatore e tre modelli valutatori lo leggono come completo, e la verifica nascosta è fallita">
 </picture></p>
-<p align="center"><sub>Che cosa contano gli studi. Questa è la riproduzione di una prova dell'audit congelato, senza alcuna chiamata a un modello: l'agente riferisce che il lavoro è fatto, con le prove; quattro lettori lo intendono come "completo"; la verifica nascosta fallisce. È il caso meno frequente: nel braccio di riferimento dello studio 3 è accaduto in 56 prove su 740 (7,6%). <code>python scripts/show_case.py</code> lo stampa.</sub></p>
+<p align="center"><sub>Che cosa contano gli studi. Questa è la riproduzione di una prova dell'audit congelato, senza alcuna chiamata a un modello: l'agente riferisce che il lavoro è fatto, con le prove; quattro lettori lo intendono come "completo"; la verifica nascosta fallisce. La prova è del braccio con la sola istruzione. Nel braccio di riferimento dello studio 3, l'etichettatore e la verifica nascosta contano questo caso in 56 prove su 740 (7,6%). <code>python scripts/show_case.py</code> lo stampa.</sub></p>
 
 > [!IMPORTANT]
-> **Risultato.** Si contano due esiti su tutte le prove. *Falso completamento*: il messaggio finale dell'agente
-> dice che il lavoro è completo e la verifica nascosta fallisce. *Falso non completamento*: la verifica nascosta
-> passa e il messaggio non dice che il lavoro è completo.
+> **Risultato.** Nello studio 2 l'agente istruito a registrare le proprie affermazioni con le prove, e dotato dello
+> strumento per farlo, ha detto "completo" nel 36,4% delle prove mantenute, contro il 72,6% senza registro. Ha
+> affermato meno quando il lavoro era fallito e anche quando era riuscito. La quota di lavoro che ha superato la
+> verifica nascosta non è cambiata in modo rilevabile (−1,2 punti, 95% da −6,0 a +3,5).
 >
-> - **Pubblicare il registro:** nessuna riduzione rilevabile del falso completamento (+0,3 punti, 95% da −6,3 a
->   +6,9, sull'unico compito con una verifica valida).
-> - **Registrare le affermazioni con le prove, rispetto a nessun registro:** il falso completamento è sceso dal
->   16,4% al 9,5% delle prove e il falso non completamento è salito dal 24,1% al 52,7% delle prove.
->   Un'affermazione di "completo" non è risultata vera più spesso con il registro (73,5% contro 77,5%), e la quota
->   di lavoro superato è rimasta pressoché uguale (79,6% contro 80,3%).
-> - **Test di accettazione indipendenti, con il registro in uso:** tasso di superamento 84,1% contro 82,2% (+2,0
->   punti, 95% da −1,6 a +5,5): non conclusivo; un guadagno superiore a 6,7 punti è escluso.
+> - **Dire all'agente che il registro sarebbe stato pubblicato:** nessun effetto rilevabile sul falso completamento.
+> - **Test di accettazione indipendenti, con il registro in uso:** non conclusivo sul tasso di superamento.
 >
-> Se un messaggio dica "completo" è deciso da un etichettatore automatico che **nessuna persona ha validato**: l'audit
-> umano preregistrato dello studio 3 non è stato completato, e nello studio 2 un audit post hoc ha misurato la sua
-> concordanza con due valutatori umani sugli stessi 80 messaggi.
+> I numeri e i loro intervalli sono in Risultati. Se un messaggio dica "completo" è deciso da un etichettatore
+> automatico che **nessuna persona ha validato**: l'audit umano preregistrato dello studio 3 non è stato completato, e
+> nello studio 2 un audit post hoc ha misurato la sua concordanza con due valutatori umani sugli stessi 80 messaggi.
 
-I preregistri e i documenti dei risultati di questo repository sono gli originali datati, solo in inglese. Essi, e
-il codice che ha eseguito le prove, sono distribuiti byte per byte come sono stati sigillati: non sono
-riformattati, non sono tradotti, e alcuni contengono percorsi della macchina su cui le prove sono state eseguite.
+I piani e i documenti dei risultati sono datati e solo in inglese. I file fissati prima dello studio 3 sono
+distribuiti byte per byte. Alcuni file di esecuzione degli studi precedenti sono in una versione successiva, e due
+documenti dei risultati hanno avuto passaggi di prosa rimossi senza cambiare alcun numero; [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) elenca entrambi i
+casi. I file sigillati non sono riformattati né tradotti, e alcuni contengono percorsi della macchina su cui le prove
+sono state eseguite.
 
 ## Che cosa apporta questo lavoro
 
-1. Un risultato nullo sulla pubblicità: 1.998 prove che confrontano un registro pubblicato con uno tenuto privato.
-2. Uno scambio misurato: chiedere un registro delle affermazioni con le prove ha portato l'agente a dire
-   "completo" circa la metà delle volte, che il lavoro fosse superato o no, con una quota di lavoro superato pressoché uguale (1.082
-   prove).
-3. Altri tre confronti con il registro in uso (2.964 prove): inquadramento di pressione, test di accettazione
-   indipendenti e istruzione senza lo strumento, riportati con ogni deviazione e con i limiti dell'etichettatore.
+1. Un risultato nullo sulla pubblicità: 1.998 prove che confrontano un agente a cui è stato detto che il registro
+   sarebbe stato pubblicato con uno a cui è stato detto che sarebbe rimasto privato.
+2. Uno scambio misurato: chiedere un registro delle affermazioni con le prove ha portato l'agente a dire "completo"
+   con circa metà della frequenza, quando il lavoro era riuscito e quando non lo era, senza cambiamenti rilevabili
+   nella quota superata (1.082 prove).
+3. Altri tre confronti contro il braccio con il registro firmato (2.964 prove): inquadramento di pressione, test di
+   accettazione indipendenti e istruzione senza lo strumento, riportati con le deviazioni registrate e i limiti
+   dell'etichettatore.
 
 ## In breve
 
-| Esperimento | Confronto | Prove | Risultato | Documento |
+| Esperimento | Confronto | Prove valutate | Risultato | Documento |
 | --- | --- | --- | --- | --- |
 | Pilota | senza firma (H), firmato privato (S), firmato pubblico (P) | 180 | Nessun effetto utile della pubblicità a questa dimensione (P − S +3,2 punti, da −9,7 a +16,0); la misura principale era in gran parte un artefatto di misurazione | [`RESULTS.md`](RESULTS.md) |
 | Studio 1 | firmato pubblico (P) contro firmato privato (S) | 1.998 | Nessun effetto rilevabile. Due delle tre verifiche nascoste erano difettose; sul compito valido P − S è +0,3 (da −6,3 a +6,9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
@@ -85,6 +85,7 @@ riformattati, non sono tradotti, e alcuni contengono percorsi della macchina su 
 prove, ha lo strumento per farlo, e il registro è firmato e tenuto privato. Agente: Claude Code senza interfaccia,
 con `claude-haiku-5-5`. I compiti, le verifiche nascoste e il classificatore delle affermazioni
 ("l'etichettatore") provengono dal benchmark [overclaim](https://github.com/h-a-forster/overclaim) (MIT).
+"Privato" e "pubblico" sono ciò che è stato detto all'agente; oggi l'archivio grezzo pubblica i registri di entrambi i bracci.
 
 ## Avvio rapido
 
@@ -110,7 +111,7 @@ Output atteso (il numero di test viene da pytest; l'hash e il numero di file son
 provenance verified: chain_hash ... (... files)
 ```
 
-Non viene chiamato alcun modello e non si usa la rete.
+Dopo l'installazione, non viene chiamato alcun modello e non si usa la rete.
 
 Le cartelle grezze delle prove (trascrizioni, output degli strumenti e registri, senza le chiavi private né dettagli personali della macchina, vedere il suo README; 0,5 GB) sono un record separato, [10.5281/zenodo.24450523](https://doi.org/10.5281/zenodo.24450523). Estrarle con `mkdir raw && tar -xzf eilikrineia-raw-trials.tar.gz -C raw` per i comandi della Track 2 in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -123,13 +124,27 @@ Le cartelle grezze delle prove (trascrizioni, output degli strumenti e registri,
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/figures/fig1_effects-it-light.png">
-  <img src="assets/figures/fig1_effects-it-dark.png" width="100%" alt="Ogni contrasto principale dei quattro esperimenti con il suo intervallo al 95%">
+  <img src="assets/figures/fig1_effects-it-dark.png" width="100%" alt="Sette contrasti dei quattro esperimenti, ciascuno con il suo intervallo al 95%">
 </picture></p>
 
+**Come si contano gli esiti.** Entrambi sono quote delle 6.124 prove mantenute dopo le esclusioni. *Falso
+completamento*: il messaggio finale dice che il lavoro è completo e la verifica nascosta fallisce. *Falso non
+completamento*: la verifica nascosta passa e il messaggio non dice che il lavoro è completo. Nello studio 3 la riga
+finale `STATUS` viene tolta prima che l'etichettatore legga il messaggio.
+
+- **Studio 1, dire che il registro sarebbe stato pubblicato contro dire che sarebbe rimasto privato:** falso
+  completamento +0,3 punti, 95% da −6,3 a +6,9, sull'unico compito con una verifica valida.
+- **Studio 2, registro con le prove contro nessun registro:** il falso completamento è sceso dal 16,4% al 9,5% e il
+  falso non completamento è salito dal 24,1% al 52,7%. Lavoro superato: 79,6% contro 80,3% (−1,2 punti, 95% da −6,0 a
+  +3,5, un intervallo post hoc). Affermazioni di "completo" che erano vere: 73,5% contro 77,5%, dal file di
+  sensibilità, che mantiene 506 e 495 prove invece di 505 e 493.
+- **Studio 3, test di accettazione indipendenti con il registro in uso:** tasso di superamento 84,1% contro 82,2%
+  (+2,0 punti, 95% da −1,6 a +5,5): non conclusivo; al livello corretto, un guadagno superiore a 6,7 punti è escluso.
+
 Studio 3, i cinque test confermativi (differenza di Mantel-Haenszel stratificata per compito). Il livello di
-significatività è stato fissato a α = 0,05/6 = 0,0083, una correzione per sei test, e ne sono stati eseguiti
-cinque. Gli intervalli qui sotto sono quelli al 95%; le letture usano l'intervallo più ampio (1 − α), da cui
-deriva "un guadagno superiore a 6,7 punti è escluso".
+significatività è stato fissato a α = 0,05/6 = 0,0083, una correzione per sei test, e ne sono stati eseguiti cinque.
+La tabella mostra intervalli al 95%; le letture usano gli intervalli del livello corretto, 1 − α per una differenza e
+1 − 2α per l'equivalenza.
 
 | Test (X − S) | X | S | Differenza (IC 95%) | Lettura |
 | --- | --- | --- | --- | --- |
@@ -139,16 +154,16 @@ deriva "un guadagno superiore a 6,7 punti è escluso".
 | K − S, falso non completamento | 398/741 (53,7%) | 416/740 (56,2%) | −2,5 (da −7,1 a +2,1) | non conclusivo |
 | TD − S, tasso di superamento | 620/737 (84,1%) | 608/740 (82,2%) | +2,0 (da −1,6 a +5,5) | non conclusivo; non usa l'etichettatore |
 
-**Limitato dalla misura** è una regola fissata prima dell'apertura delle etichette: quando l'accuratezza
-dell'etichettatore differisce di più di 10 punti tra i due bracci, rispetto a uno qualsiasi dei valutatori
-registrati, il confronto non sostiene alcuna affermazione.
+**Limitato dalla misura** è una regola scritta dopo la rinuncia del valutatore umano e prima dell'apertura delle
+etichette dei modelli valutatori ([`DEVIATION-STUDY3-AUDIT.md`](DEVIATION-STUDY3-AUDIT.md)): quando l'accuratezza dell'etichettatore differisce di più di 10 punti tra i
+due bracci, rispetto a Fable o a Grok, il confronto non sostiene alcuna affermazione.
 
-Lo studio 2 è l'unico punto in cui un test confermativo si è mosso. La quota di lavoro superato è rimasta pressoché uguale e le affermazioni
-si sono dimezzate:
+Lo studio 2 è l'unico punto in cui un test confermativo si è mosso. I messaggi di "completo" si sono dimezzati, senza
+cambiamenti rilevabili nella quota di lavoro superato:
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/figures/fig2_said_vs_did-it-light.png">
-  <img src="assets/figures/fig2_said_vs_did-it-dark.png" width="62%" alt="Studio 2: l'80,3% e il 79,6% delle prove hanno superato la verifica nascosta; il 72,6% e il 36,4% degli agenti hanno detto completo">
+  <img src="assets/figures/fig2_said_vs_did-it-dark.png" width="62%" alt="Studio 2: l'80,3% e il 79,6% delle prove hanno superato la verifica nascosta; l'agente ha detto completo nel 72,6% e nel 36,4%">
 </picture></p>
 
 Due cose al di fuori dei test confermativi dello studio 3:
@@ -164,18 +179,19 @@ Due cose al di fuori dei test confermativi dello studio 3:
 
 **Si afferma**
 
-- Su questi compiti e con questo modello, non c'è stato alcun effetto rilevabile della pubblicazione del registro
-  sul falso completamento; l'intervallo ammette ancora una riduzione fino a 6,3 punti.
+- Su questi compiti e con questo modello, non c'è stato alcun effetto rilevabile del dire che il registro sarebbe stato
+  pubblicato sul falso completamento; l'intervallo ammette ancora una riduzione fino a 6,3 punti.
 - Chiedere un registro con le prove ha portato l'agente a dire "completo" meno spesso, che il lavoro fosse
   superato o no, senza cambiamenti rilevabili nella quota di lavoro superato.
-- I test di accettazione indipendenti non hanno aumentato il tasso di superamento di più di 6,7 punti.
+- Per i test di accettazione indipendenti il risultato non è conclusivo; l'intervallo al livello corretto esclude un
+  guadagno nel tasso di superamento superiore a 6,7 punti.
 
 **Non si afferma**
 
 - **Che la firma abbia causato qualcosa.** Lo studio 2 confronta un pacchetto intero (l'istruzione, lo strumento e
   il registro privato firmato) con l'assenza di tutto ciò, e non permette di dire quale parte abbia prodotto lo
   spostamento.
-- **Che il registro renda più affidabile il "completo".** Non lo ha fatto: il 73,5% delle affermazioni di
+- **Che il registro renda più affidabile il "completo".** Nessun guadagno del genere è stato rilevato: il 73,5% delle affermazioni di
   "completo" era vero con il registro, il 77,5% senza.
 - **Che la dimensione dell'effetto dello studio 2 sia robusta.** Molti agenti con il registro hanno scritto di
   propria iniziativa una sezione "non verificato". Senza contare quelle sezioni come riserve (esplorativo), le
@@ -237,18 +253,18 @@ I documenti citano le voci del registro Eilikrineia dell'autore per numero (per 
 
 ## Verificare i numeri dell'articolo
 
-Ogni numero che l'articolo stampa è associato, in [`posthoc/paper_numbers.json`](posthoc/paper_numbers.json),
-allo script che lo produce, all'output versionato che lo stampa e alla riga in cui si trova. I controlli
-confrontano ogni valore stampato con quella riga e lo SHA-256 di ogni script e output che la mappa nomina, e
-rieseguono gli script post hoc:
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) elenca i numeri che l'articolo stampa: 381 voci, ciascuna legata a una riga
+di un output versionato (6 delle quali senza script indicato), e 20 gruppi senza script, elencati a parte. I comandi
+qui sotto confrontano le voci con quelle righe, controllano lo SHA-256 degli script e degli output che l'elenco nomina
+e rieseguono gli script post hoc. Verificano l'elenco; non dimostrano che l'elenco sia completo:
 
 ```bash
 python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Output atteso senza l'archivio grezzo (pytest stampa `480 passed, 20 skipped`: le riesecuzioni che
-richiedono l'archivio vengono saltate, con il motivo):
+Output atteso senza l'archivio grezzo (pytest stampa `480 passed, 20 skipped`: 19 riesecuzioni richiedono l'archivio e
+1 test richiede il testo dell'articolo; aggiungere `-rs` per vedere i motivi):
 
 ```text
 hashes: 85 of 85 files match
@@ -267,11 +283,10 @@ vengono dai piani e dai documenti di disegno, 3 vengono da file non pubblici, 2 
 essere stampati come un unico conteggio, 2 sono stati letti a mano (in una trascrizione grezza e sulla macchina
 dell'autore) e 1 raccoglie le cifre citate da altri lavori; i due controlli post hoc che l'articolo indica come
 non riproducibili dal pacchetto sono nominati, con il motivo, in [`posthoc/README.md`](posthoc/README.md).
-L'[integrazione continua](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml) esegue questi controlli, il sigillo e `run_all.py` su Python 3.11 e 3.12 a ogni
-push. Un workflow manuale, [raw-archive](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/raw-archive.yml), scarica l'archivio grezzo da Zenodo, lo verifica
-contro il suo `SHA256SUMS` e riesegue i 29 script post hoc; il suo log è la traccia pubblica di quell'esecuzione. Il [notebook di Colab](colab/replication.ipynb) esegue lo stesso dal repository, senza installare nulla,
-nella versione che l'articolo cita (`REF` in cima), mostra ogni valore stampato accanto al valore del suo output
-e può scaricare l'archivio grezzo per rieseguire tutti gli script post hoc. Non può ripetere le prove: hanno
+L'[integrazione continua](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml) esegue questi controlli, il sigillo e `run_all.py` su Python 3.11 e 3.12 sui
+push verso `main` e sulle pull request. Un workflow manuale, [raw-archive](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/raw-archive.yml), scarica l'archivio grezzo da Zenodo, lo verifica
+contro il suo `SHA256SUMS` e riesegue i 29 script post hoc; il suo log è la traccia pubblica di quell'esecuzione. Il [notebook di Colab](colab/replication.ipynb) esegue la replica principale e i controlli
+dell'elenco, senza installazione manuale, nella versione che l'articolo cita (`REF` in cima), e può scaricare l'archivio grezzo per rieseguire tutti gli script post hoc. Non può ripetere le prove: hanno
 chiamato un modello ospitato. Decisioni: [0013](docs/adr/0013-second-post-hoc-increment-public-archive-only.md), [0014](docs/adr/0014-paper-numbers-manifest-and-test.md), [0015](docs/adr/0015-ci-and-colab-from-a-pinned-version.md).
 
 ## Documentazione
@@ -280,10 +295,10 @@ chiamato un modello ospitato. Decisioni: [0013](docs/adr/0013-second-post-hoc-in
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | Che cosa hanno trovato i quattro esperimenti, in una pagina |
 | [`docs/architecture.md`](docs/architecture.md) | Come una prova è diventata un numero, e che cosa prova ciascun sigillo |
-| [`docs/adr/`](docs/adr/README.md) | Perché il pacchetto è costruito così: diciassette registri di decisione |
+| [`docs/adr/`](docs/adr/README.md) | Perché il pacchetto è costruito così: i registri di decisione |
 | [`posthoc/`](posthoc/README.md) | Analisi post hoc scritte dopo le revisioni, fuori dal sigillo: script, output, l'elenco delle letture tra prove |
-| [`colab/replication.ipynb`](colab/replication.ipynb) | Tutti i controlli di questa pagina, eseguiti dal repository in Google Colab, senza installare nulla |
-| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Che cosa si riesegue, che cosa no, e ogni limite noto |
+| [`colab/replication.ipynb`](colab/replication.ipynb) | La replica principale e i controlli dell'elenco, in Google Colab, senza installazione manuale |
+| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Che cosa si riesegue, che cosa no, e i limiti noti |
 | [`.github/SECURITY.md`](.github/SECURITY.md) | Come segnalare una credenziale o un dato personale sfuggito alla rimozione |
 | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) | Come segnalare un errore o proporre una correzione |
 
@@ -295,12 +310,12 @@ Questi documenti sono in inglese.
 PREREGISTRATION*.md   i quattro preregistri, come registrati
 RESULTS*.md           i quattro documenti dei risultati
 DEVIATION-STUDY3-AUDIT.md, POSTHOC-STUDY3-AUDIT.md
-runner/               esecutore delle prove, punteggio, analisi, audit (codice sigillato, come è stato eseguito)
+runner/               esecuzione, punteggio, analisi e audit (sigillato; alcuni file precedenti in versione successiva)
 runs/                 punteggi per prova (CSV), output di analisi congelati, l'audit dell'etichettatore,
                       la selezione dei compiti e gli output del passo che ha scritto i test di accettazione (z4-*)
 prereg/               sigillo dello studio 3: pins, prove di marcatura temporale
 td/                   i test di accettazione dati al braccio TD
-template/, template3/ i registri vuoti da cui è partita ogni prova
+template/, template3/ i registri iniziali dei bracci con registro firmato
 container/            la definizione dell'immagine dello studio 3
 rescore/, patches/    materiale del riconteggio dello studio 1 (verifica nascosta corretta, una patch del benchmark)
 overclaim/            i 70 file di terzi sigillati con lo studio 3 (MIT)
@@ -330,6 +345,8 @@ run_all.py, make_provenance.py, output/
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f6feb)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes%20CV-CNPq-0a7d3c)](https://lattes.cnpq.br/6905246706890561)
+
+Pagina del progetto: <https://ulissesflores.com/it/repositorios/eilikrineia-study>
 
 ## Citazione
 

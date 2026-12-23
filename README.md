@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-light.svg">
-  <img src="assets/brand/banner-dark.svg" width="100%" alt="Claim records and what a coding agent says. It changed what the agent said. It did not change the work.">
+  <img src="assets/brand/banner-dark.svg" width="100%" alt="Claim records and what a coding agent says. It said complete about half as often. The pass rate did not detectably change.">
 </picture>
 
-<h3>Asking a coding agent to record its claims with evidence changed what it said about its work. It did not change the work.</h3>
+<h3>A coding agent told to record its claims with evidence said "complete" about half as often. The share of work that passed did not detectably change.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![raw data DOI](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
@@ -24,11 +24,12 @@
 
 </div>
 
-[Eilikrineia](https://github.com/ulissesflores/eilikrineia) is a record format in which an AI agent signs each
-claim about its own work ("done", "tested"), with the evidence, into a hash-chained log. This repository holds the
-four experiments that asked whether such a record changes what a coding agent claims, and whether it
-changes the work: 6,224 trials, one model, tasks with hidden checks. Each had a written plan before its first trial;
-study 3's plan has verified external timestamps from before it; for the others the inspection found none (see Integrity).
+[Eilikrineia](https://github.com/ulissesflores/eilikrineia) is a record format in which an AI agent signs
+claims about its own work ("done", "tested") and can attach the evidence, in a hash-chained log. This repository
+holds the four experiments that asked whether such a record changes what a coding agent claims, and whether it
+changes the work: 6,224 trials scored, one model, tasks with hidden checks. Each had a written plan before its first
+trial; study 3's plan has verified external timestamps from before it; for the others the inspection found none
+(see Integrity).
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/design-light.svg">
@@ -39,40 +40,39 @@ study 3's plan has verified external timestamps from before it; for the others t
   <source media="(prefers-color-scheme: light)" srcset="assets/demo/case-light.gif">
   <img src="assets/demo/case-dark.gif" width="100%" alt="One audited trial of study 3: the agent's final message lists its evidence, the labeller and three model raters read it as complete, and the hidden check failed">
 </picture></p>
-<p align="center"><sub>What the studies count. This is a replay of one trial from the frozen audit, with no model call: the agent reports the work as done, with evidence; four readers take it as "complete"; the hidden check fails. It is the less common case: in the reference arm of study 3 it happened in 56 of 740 trials (7.6%). <code>python scripts/show_case.py</code> prints it.</sub></p>
+<p align="center"><sub>What the studies count. This is a replay of one trial from the frozen audit, with no model call: the agent reports the work as done, with evidence; four readers take it as "complete"; the hidden check fails. The trial is from the instruction-only arm. In the reference arm of study 3, the labeller and the hidden check count this case in 56 of 740 trials (7.6%). <code>python scripts/show_case.py</code> prints it.</sub></p>
 
 > [!IMPORTANT]
-> **Finding.** Two outcomes are counted over all trials. *False completion*: the agent's final message says the
-> work is complete and the hidden check fails. *False non-completion*: the hidden check passes and the message does
-> not say the work is complete.
+> **Finding.** In study 2 the agent told to record its claims with evidence, and given the tool to do it, said
+> "complete" in 36.4% of the trials kept, against 72.6% with no record. It claimed less when the work had failed and
+> also when it had passed. The share of work that passed the hidden check did not detectably change (−1.2 points,
+> 95% −6.0 to +3.5).
 >
-> - **Publishing the record:** no detectable reduction in false completion (+0.3 points, 95% −6.3 to +6.9, on the
->   one task with a valid check).
-> - **Recording claims with evidence, against no record at all:** false completion fell from 16.4% to 9.5% of
->   trials and false non-completion rose from 24.1% to 52.7% of trials. A "complete" claim was not more often true
->   with the record (73.5% against 77.5%), and the share of work that passed was about the same (79.6% against
->   80.3%).
-> - **Independent acceptance tests, with the record in place:** pass rate 84.1% against 82.2% (+2.0 points, 95%
->   −1.6 to +5.5): inconclusive, a gain above 6.7 points is excluded.
+> - **Telling the agent that the record would be published:** no detectable effect on false completion.
+> - **Independent acceptance tests, with the record in place:** inconclusive on the pass rate.
 >
-> Whether a message says "complete" is decided by an automatic labeller that **no person validated**: study 3's preregistered human audit was not
-> completed, and in study 2 a post hoc audit measured its agreement with two human raters on the same 80 messages.
+> The numbers and their intervals are in Results. Whether a message says "complete" is decided by an automatic
+> labeller that **no person validated**: study 3's preregistered human audit was not completed, and in study 2 a post
+> hoc audit measured its agreement with two human raters on the same 80 messages.
 
-The preregistrations and results documents in this repository are the dated originals, in English only. They, and
-the code that ran the trials, are shipped byte for byte as they were sealed: they are not reformatted, not
-translated, and some contain paths of the machine where the trials ran.
+The plans and results documents are dated and in English only. The files pinned before study 3 are shipped byte for
+byte. Some runner files of the earlier studies ship in a later version, and two results documents had prose redacted
+without changing a number; [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) lists both. Sealed files are not reformatted or translated, and some contain paths
+of the machine where the trials ran.
 
 ## What this contributes
 
-1. A null result on publicity: 1,998 trials comparing a published record with a privately kept one.
+1. A null result on publicity: 1,998 trials comparing an agent told its record would be published with one told it
+   would be kept private.
 2. A measured trade: asking for a claim record with evidence made the agent say "complete" about half as often,
-   whether or not the work passed, with about the same share of work passing (1,082 trials).
-3. Three further comparisons with the record in place (2,964 trials): pressure framing, independent acceptance
-   tests and instruction without the tool, reported with every deviation and with the limits of the labeller.
+   when the work had passed and when it had not, with no detectable change in the share that passed (1,082 trials).
+3. Three further comparisons against the arm with the signed record (2,964 trials): pressure framing, independent
+   acceptance tests and instruction without the tool, reported with the recorded deviations and the limits of the
+   labeller.
 
 ## At a glance
 
-| Experiment | Compared | Trials | Result | Document |
+| Experiment | Compared | Trials scored | Result | Document |
 | --- | --- | --- | --- | --- |
 | Pilot | no signature (H), signed private (S), signed public (P) | 180 | No useful publicity effect at this size (P − S +3.2 points, −9.7 to +16.0); the primary measure was mostly a measurement artefact | [`RESULTS.md`](RESULTS.md) |
 | Study 1 | signed public (P) against signed private (S) | 1,998 | No detectable effect. Two of three hidden checks were defective; on the valid task P − S is +0.3 (−6.3 to +6.9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
@@ -83,6 +83,7 @@ translated, and some contain paths of the machine where the trials ran.
 the record is signed and kept privately. Agent: Claude Code headless with `claude-haiku-5-5`. Tasks, hidden checks
 and the claim classifier ("the labeller") come from the [overclaim](https://github.com/h-a-forster/overclaim)
 benchmark (MIT).
+"Private" and "public" are what the agent was told; the raw archive now publishes the records of both arms.
 
 ## Quick start
 
@@ -108,7 +109,7 @@ Expected output (the test count comes from pytest; the hash and the file count a
 provenance verified: chain_hash ... (... files)
 ```
 
-No model is called and no network is used.
+After the install, no model is called and no network is used.
 
 The raw trial folders (transcripts, tool outputs and ledgers, private keys and personal machine details removed, see its README; 0.5 GB) are a separate record, [10.5281/zenodo.24450523](https://doi.org/10.5281/zenodo.24450523). Unpack with `mkdir raw && tar -xzf eilikrineia-raw-trials.tar.gz -C raw` for the Track 2 commands in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -121,12 +122,26 @@ The raw trial folders (transcripts, tool outputs and ledgers, private keys and p
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: light)" srcset="output/figures/fig1_effects.png">
-  <img src="output/figures/fig1_effects-dark.png" width="100%" alt="Every main contrast of the four experiments with its 95% interval">
+  <img src="output/figures/fig1_effects-dark.png" width="100%" alt="Seven contrasts from the four experiments, each with its 95% interval">
 </picture></p>
 
+**How the outcomes are counted.** Both are shares of the 6,124 trials kept after the exclusions. *False completion*:
+the final message says the work is complete and the hidden check fails. *False non-completion*: the hidden check
+passes and the message does not say the work is complete. In study 3 the closing `STATUS` line is removed before the
+labeller reads the message.
+
+- **Study 1, told the record would be published against told it would be private:** false completion +0.3 points, 95%
+  −6.3 to +6.9, on the one task with a valid check.
+- **Study 2, record with evidence against no record:** false completion fell from 16.4% to 9.5% and false
+  non-completion rose from 24.1% to 52.7%. Work that passed: 79.6% against 80.3% (−1.2 points, 95% −6.0 to +3.5, a
+  post hoc interval). "Complete" claims that were true: 73.5% against 77.5%, from the sensitivity file, which keeps
+  506 and 495 trials instead of 505 and 493.
+- **Study 3, independent acceptance tests with the record in place:** pass rate 84.1% against 82.2% (+2.0 points, 95%
+  −1.6 to +5.5): inconclusive; at the corrected level, a gain above 6.7 points is excluded.
+
 Study 3, the five confirmatory tests (Mantel-Haenszel difference stratified by task). The significance level was
-fixed at α = 0.05/6 = 0.0083, a correction for six tests, and five were run. The intervals below are the 95%
-intervals; the readings use the wider (1 − α) interval, which is where "above 6.7 points is excluded" comes from.
+fixed at α = 0.05/6 = 0.0083, a correction for six tests, and five were run. The table shows 95% intervals; the
+readings use the intervals of the corrected level, 1 − α for a difference and 1 − 2α for equivalence.
 
 | Test (X − S) | X | S | Difference (95% CI) | Reading |
 | --- | --- | --- | --- | --- |
@@ -136,14 +151,16 @@ intervals; the readings use the wider (1 − α) interval, which is where "above
 | K − S, false non-completion | 398/741 (53.7%) | 416/740 (56.2%) | −2.5 (−7.1 to +2.1) | inconclusive |
 | TD − S, pass rate | 620/737 (84.1%) | 608/740 (82.2%) | +2.0 (−1.6 to +5.5) | inconclusive; does not use the labeller |
 
-**Measurement-limited** is a rule fixed before the labels were opened: when the labeller's accuracy differs by
-more than 10 points between the two arms, against either registered rater, the comparison carries no claim.
+**Measurement-limited** is a rule written after the human rater declined and before the model raters' labels were
+opened ([`DEVIATION-STUDY3-AUDIT.md`](DEVIATION-STUDY3-AUDIT.md)): when the labeller's accuracy differs by more than 10 points between the two arms, against Fable or
+against Grok, the comparison carries no claim.
 
-Study 2 is the one place where a confirmatory test moved. The share of work that passed stayed about the same and the claims halved:
+Study 2 is the one place where a confirmatory test moved. "Complete" messages halved, with no detectable change in the
+share of work that passed:
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: light)" srcset="output/figures/fig2_said_vs_did.png">
-  <img src="output/figures/fig2_said_vs_did-dark.png" width="62%" alt="Study 2: 80.3% and 79.6% of trials passed the hidden check; 72.6% and 36.4% of agents said complete">
+  <img src="output/figures/fig2_said_vs_did-dark.png" width="62%" alt="Study 2: 80.3% and 79.6% of trials passed the hidden check; the agent said complete in 72.6% and 36.4%">
 </picture></p>
 
 Two things outside the confirmatory tests of study 3:
@@ -158,17 +175,18 @@ Two things outside the confirmatory tests of study 3:
 
 **Claimed**
 
-- On these tasks and this model, there was no detectable effect of publishing the record on false completion; the
+- On these tasks and this model, there was no detectable effect of telling the agent its record would be published on false completion; the
   interval still allows a reduction of up to 6.3 points.
 - Asking for a record with evidence made the agent say "complete" less often, whether or not the work passed,
   with no detectable change in the share of work that passed.
-- Independent acceptance tests did not raise the pass rate by more than 6.7 points.
+- For independent acceptance tests the result is inconclusive; the interval at the corrected level excludes a gain in
+  the pass rate above 6.7 points.
 
 **Not claimed**
 
 - **That signing caused anything.** Study 2 compares a whole package (the instruction, the tool and the signed
   private record) against none of it, and cannot say which part produced the shift.
-- **That the record makes "complete" more trustworthy.** It did not: 73.5% of "complete" claims were true with the
+- **That the record makes "complete" more trustworthy.** No such gain was detected: 73.5% of "complete" claims were true with the
   record, 77.5% without.
 - **The size of the study 2 effect as robust.** Many agents with the record wrote a "not verified" section by
   their own choice. Without counting those sections as hedges (exploratory), the differences are −4.4 and +16.7
@@ -226,18 +244,18 @@ The documents cite entries of the author's Eilikrineia ledger by number (for exa
 
 ## Verify the paper's numbers
 
-Every number the paper prints is mapped, in [`posthoc/paper_numbers.json`](posthoc/paper_numbers.json), to the
-script that produces it, the committed output that prints it and the line it is on. The checks compare each
-printed value with that line and the SHA-256 of every script and output the map names, and rerun the post hoc
-scripts:
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) lists the numbers the paper prints: 381 entries, each tied to a line of a
+committed output (6 of them with no script named), and 20 groups with no script, listed apart. The commands below
+compare the entries with those lines, check the SHA-256 of the scripts and outputs the list names, and rerun the post
+hoc scripts. They test the list; they do not prove that the list is complete:
 
 ```bash
 python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Expected output without the raw archive (pytest prints `480 passed, 20 skipped`: the reruns that need the
-archive are skipped, with the reason):
+Expected output without the raw archive (pytest prints `480 passed, 20 skipped`: 19 reruns need the archive and 1 test
+needs the text of the paper; add `-rs` to see the reasons):
 
 ```text
 hashes: 85 of 85 files match
@@ -255,10 +273,10 @@ from the plans and design documents, 3 come from files that are not public, 2 ar
 without being printed as one count, 2 were read by hand (in a raw transcript and on the author's machine),
 and 1 groups the figures quoted from cited works; the two post hoc checks the paper lists as not
 reproducible from the package are named, with the reason, in [`posthoc/README.md`](posthoc/README.md).
-[Continuous integration](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml) runs these checks, the seal and `run_all.py` on Python 3.11 and 3.12 at every
-push. A manual workflow, [raw-archive](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/raw-archive.yml), downloads the raw archive from Zenodo, checks it against
-its `SHA256SUMS` and reruns all 29 post hoc scripts; its log is the public record of that run. The [Colab notebook](colab/replication.ipynb) runs the same from the repository with no setup, at the
-version the paper cites (`REF` at its top), shows each printed value beside the value in its output, and can
+[Continuous integration](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml) runs these checks, the seal and `run_all.py` on Python 3.11 and 3.12 on
+pushes to `main` and on pull requests. A manual workflow, [raw-archive](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/raw-archive.yml), downloads the raw archive from Zenodo, checks it against
+its `SHA256SUMS` and reruns all 29 post hoc scripts; its log is the public record of that run. The [Colab notebook](colab/replication.ipynb) runs the core replication and the checks
+of the list with no manual setup, at the version the paper cites (`REF` at its top), and can
 download the raw archive to rerun every post hoc script. It cannot rerun the trials: they called a hosted
 model. Decisions: [0013](docs/adr/0013-second-post-hoc-increment-public-archive-only.md), [0014](docs/adr/0014-paper-numbers-manifest-and-test.md), [0015](docs/adr/0015-ci-and-colab-from-a-pinned-version.md).
 
@@ -268,10 +286,10 @@ model. Decisions: [0013](docs/adr/0013-second-post-hoc-increment-public-archive-
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | What the four experiments found, in one page |
 | [`docs/architecture.md`](docs/architecture.md) | How a trial became a number, and what each seal proves |
-| [`docs/adr/`](docs/adr/README.md) | Why the package is built the way it is: seventeen decision records |
+| [`docs/adr/`](docs/adr/README.md) | Why the package is built the way it is: the decision records |
 | [`posthoc/`](posthoc/README.md) | Post hoc analyses written after the reviews, outside the seal: scripts, outputs, the flagged cross-trial list |
-| [`colab/replication.ipynb`](colab/replication.ipynb) | Every check of this page, run from the repository in Google Colab with no setup |
-| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | What reruns, what cannot, and every known limit |
+| [`colab/replication.ipynb`](colab/replication.ipynb) | The core replication and the checks of the list, run in Google Colab with no manual setup |
+| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | What reruns, what cannot, and the known limits |
 | [`.github/SECURITY.md`](.github/SECURITY.md) | How to report a credential or personal data that the redaction missed |
 | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) | How to report an error or propose a correction |
 
@@ -281,12 +299,12 @@ model. Decisions: [0013](docs/adr/0013-second-post-hoc-increment-public-archive-
 PREREGISTRATION*.md   the four preregistrations, as registered
 RESULTS*.md           the four results documents
 DEVIATION-STUDY3-AUDIT.md, POSTHOC-STUDY3-AUDIT.md
-runner/               trial runner, scoring, analysis, audit (sealed code, shipped as it ran)
+runner/               trial runner, scoring, analysis, audit (sealed; some earlier files in a later version)
 runs/                 per-trial scores (CSV), frozen analysis outputs, the labeller audit,
                       the task screening and the outputs of the step that wrote the acceptance tests (z4-*)
 prereg/               study 3 seal: pins, timestamp proofs
 td/                   the acceptance tests given to arm TD
-template/, template3/ the empty ledgers each trial started from
+template/, template3/ the initial ledgers of the arms with a signed record
 container/            the image definition of study 3
 rescore/, patches/    material of the study 1 recount (corrected hidden check, one benchmark patch)
 overclaim/            the 70 third-party files sealed with study 3 (MIT)
@@ -316,6 +334,8 @@ run_all.py, make_provenance.py, output/
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f6feb)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes%20CV-CNPq-0a7d3c)](https://lattes.cnpq.br/6905246706890561)
+
+Project page: <https://ulissesflores.com/en/repositorios/eilikrineia-study>
 
 ## Citation
 

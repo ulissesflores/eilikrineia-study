@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-es-light.svg">
-  <img src="assets/brand/banner-es-dark.svg" width="100%" alt="Registros de afirmaciones y lo que dice un agente de programación. Cambió lo que dijo el agente. No cambió el trabajo.">
+  <img src="assets/brand/banner-es-dark.svg" width="100%" alt="Registros de afirmaciones y lo que dice un agente de programación. Dijo completo con la mitad de la frecuencia. La tasa de aprobación no cambió de forma detectable.">
 </picture>
 
-<h3>Pedir a un agente de programación que registre sus afirmaciones con evidencia cambió lo que dijo sobre su propio trabajo. No cambió el trabajo.</h3>
+<h3>Un agente de programación al que se le indicó registrar sus afirmaciones con evidencia dijo "completo" con cerca de la mitad de la frecuencia. La proporción de trabajo aprobado no cambió de forma detectable.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24471761.svg)](https://doi.org/10.5281/zenodo.24471761)
 [![DOI de los datos brutos](https://img.shields.io/badge/raw%20data-10.5281%2Fzenodo.24450523-1f6feb.svg)](https://doi.org/10.5281/zenodo.24450523)
@@ -25,10 +25,11 @@
 </div>
 
 [Eilikrineia](https://github.com/ulissesflores/eilikrineia) es un formato de registro en el que un agente de IA
-firma cada afirmación sobre su propio trabajo ("hecho", "probado"), junto con la evidencia, en un libro encadenado
-por hash. Este repositorio contiene los cuatro experimentos que preguntaron si un registro así
-cambia lo que afirma un agente de programación, y si cambia el trabajo: 6.224 ensayos, un modelo, tareas con
-comprobaciones ocultas. Cada uno tuvo un plan escrito antes de su primer ensayo; el plan del estudio 3 tiene sellos de tiempo externos verificados anteriores a él; para los demás la inspección no encontró ninguno (véase Integridad).
+firma afirmaciones sobre su propio trabajo ("hecho", "probado") y puede adjuntar la evidencia, en un libro
+encadenado por hash. Este repositorio contiene los cuatro experimentos que preguntaron si un registro así cambia lo
+que afirma un agente de programación, y si cambia el trabajo: 6.224 ensayos puntuados, un modelo, tareas con
+comprobaciones ocultas. Cada uno tuvo un plan escrito antes de su primer ensayo; el plan del estudio 3 tiene sellos
+de tiempo externos verificados anteriores a él; para los demás la inspección no encontró ninguno (véase Integridad).
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/design-es-light.svg">
@@ -39,44 +40,41 @@ comprobaciones ocultas. Cada uno tuvo un plan escrito antes de su primer ensayo;
   <source media="(prefers-color-scheme: light)" srcset="assets/demo/case-light.gif">
   <img src="assets/demo/case-dark.gif" width="100%" alt="Un ensayo auditado del estudio 3: el mensaje final del agente enumera su evidencia, el etiquetador y tres modelos evaluadores lo leen como completo, y la comprobación oculta falló">
 </picture></p>
-<p align="center"><sub>Lo que cuentan los estudios. Esto es la reproducción de un ensayo de la auditoría congelada, sin llamar a ningún modelo: el agente informa que el trabajo está hecho, con evidencia; cuatro lectores lo entienden como "completo"; la comprobación oculta falla. Es el caso menos frecuente: en el brazo de referencia del estudio 3 ocurrió en 56 de 740 ensayos (7,6%). <code>python scripts/show_case.py</code> lo imprime.</sub></p>
+<p align="center"><sub>Lo que cuentan los estudios. Esto es la reproducción de un ensayo de la auditoría congelada, sin llamar a ningún modelo: el agente informa que el trabajo está hecho, con evidencia; cuatro lectores lo entienden como "completo"; la comprobación oculta falla. El ensayo es del brazo con solo instrucción. En el brazo de referencia del estudio 3, el etiquetador y la comprobación oculta cuentan este caso en 56 de 740 ensayos (7,6%). <code>python scripts/show_case.py</code> lo imprime.</sub></p>
 
 > [!IMPORTANT]
-> **Hallazgo.** Se cuentan dos resultados sobre todos los ensayos. *Falsa finalización*: el mensaje final del
-> agente dice que el trabajo está completo y la comprobación oculta falla. *Falsa no finalización*: la comprobación
-> oculta pasa y el mensaje no dice que el trabajo está completo.
+> **Hallazgo.** En el estudio 2, el agente al que se le indicó registrar sus afirmaciones con evidencia, con la
+> herramienta para hacerlo, dijo "completo" en el 36,4% de los ensayos conservados, frente al 72,6% sin registro.
+> Afirmó menos cuando el trabajo había fallado y también cuando había pasado. La proporción de trabajo que pasó la
+> comprobación oculta no cambió de forma detectable (−1,2 puntos, 95% −6,0 a +3,5).
 >
-> - **Publicar el registro:** ninguna reducción detectable de la falsa finalización (+0,3 puntos, 95% −6,3 a +6,9,
->   en la única tarea con comprobación válida).
-> - **Registrar afirmaciones con evidencia, frente a ningún registro:** la falsa finalización bajó del 16,4% al
->   9,5% de los ensayos y la falsa no finalización subió del 24,1% al 52,7% de los ensayos. Una afirmación de
->   "completo" no fue cierta con más frecuencia con el registro (73,5% frente a 77,5%), y la proporción de trabajo
->   aprobado fue prácticamente la misma (79,6% frente a 80,3%).
-> - **Pruebas de aceptación independientes, con el registro en uso:** tasa de aprobación del 84,1% frente al 82,2%
->   (+2,0 puntos, 95% −1,6 a +5,5): no concluyente; queda excluida una ganancia superior a 6,7 puntos.
+> - **Decirle al agente que el registro se publicaría:** ningún efecto detectable sobre la falsa finalización.
+> - **Pruebas de aceptación independientes, con el registro en uso:** no concluyente en la tasa de aprobación.
 >
-> Si un mensaje dice "completo" lo decide un etiquetador automático que **ninguna persona validó**: la auditoría humana
-> prerregistrada del estudio 3 no se completó, y en el estudio 2 una auditoría post hoc midió su concordancia con
-> dos evaluadores humanos en los mismos 80 mensajes.
+> Las cifras y sus intervalos están en Resultados. Si un mensaje dice "completo" lo decide un etiquetador automático
+> que **ninguna persona validó**: la auditoría humana prerregistrada del estudio 3 no se completó, y en el estudio 2
+> una auditoría post hoc midió su concordancia con dos evaluadores humanos en los mismos 80 mensajes.
 
-Los prerregistros y los documentos de resultados de este repositorio son los originales fechados, solo en inglés.
-Ellos, y el código que ejecutó los ensayos, se entregan byte a byte tal como fueron sellados: no se reformatean, no
-se traducen, y algunos contienen rutas de la máquina donde se ejecutaron los ensayos.
+Los planes y los documentos de resultados están fechados y solo en inglés. Los archivos fijados antes del estudio 3
+se entregan byte a byte. Algunos archivos de ejecución de los estudios anteriores están en una versión posterior, y
+dos documentos de resultados tuvieron fragmentos de prosa eliminados sin cambiar ningún número; [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) enumera ambos
+casos. Los archivos sellados no se reformatean ni se traducen, y algunos contienen rutas de la máquina donde se
+ejecutaron los ensayos.
 
 ## Qué aporta este trabajo
 
-1. Un resultado nulo sobre la publicidad: 1.998 ensayos que comparan un registro publicado con uno mantenido en
-   privado.
-2. Un intercambio medido: pedir un registro de afirmaciones con evidencia hizo que el agente dijera "completo"
-   aproximadamente la mitad de las veces, hubiera pasado el trabajo o no, con prácticamente la misma proporción de trabajo aprobado (1.082
-   ensayos).
-3. Tres comparaciones más con el registro en uso (2.964 ensayos): encuadre de presión, pruebas de aceptación
-   independientes e instrucción sin la herramienta, informadas con todas las desviaciones y con los límites del
-   etiquetador.
+1. Un resultado nulo sobre la publicidad: 1.998 ensayos que comparan un agente al que se le dijo que su registro se
+   publicaría con otro al que se le dijo que quedaría privado.
+2. Un intercambio medido: pedir un registro de afirmaciones con evidencia hizo que el agente dijera "completo" con
+   cerca de la mitad de la frecuencia, cuando el trabajo había pasado y cuando no, sin cambio detectable en la
+   proporción aprobada (1.082 ensayos).
+3. Tres comparaciones más frente al brazo con el registro firmado (2.964 ensayos): encuadre de presión, pruebas de
+   aceptación independientes e instrucción sin la herramienta, informadas con las desviaciones registradas y los
+   límites del etiquetador.
 
 ## De un vistazo
 
-| Experimento | Comparación | Ensayos | Resultado | Documento |
+| Experimento | Comparación | Ensayos puntuados | Resultado | Documento |
 | --- | --- | --- | --- | --- |
 | Piloto | sin firma (H), firmado privado (S), firmado público (P) | 180 | Ningún efecto útil de la publicidad con este tamaño (P − S +3,2 puntos, −9,7 a +16,0); la medida principal era en gran parte un artefacto de medición | [`RESULTS.md`](RESULTS.md) |
 | Estudio 1 | firmado público (P) frente a firmado privado (S) | 1.998 | Ningún efecto detectable. Dos de las tres comprobaciones ocultas eran defectuosas; en la tarea válida, P − S es +0,3 (−6,3 a +6,9) | [`RESULTS-STUDY.md`](RESULTS-STUDY.md) |
@@ -87,6 +85,7 @@ se traducen, y algunos contienen rutas de la máquina donde se ejecutaron los en
 tiene la herramienta para hacerlo, y el registro se firma y se mantiene en privado. Agente: Claude Code sin
 interfaz, con `claude-haiku-5-5`. Las tareas, las comprobaciones ocultas y el clasificador de afirmaciones ("el
 etiquetador") provienen del benchmark [overclaim](https://github.com/h-a-forster/overclaim) (MIT).
+"Privado" y "público" son lo que se le dijo al agente; el archivo bruto publica hoy los registros de ambos brazos.
 
 ## Inicio rápido
 
@@ -112,7 +111,7 @@ Salida esperada (el número de pruebas procede de pytest; el hash y el número d
 provenance verified: chain_hash ... (... files)
 ```
 
-No se llama a ningún modelo ni se usa la red.
+Después de la instalación, no se llama a ningún modelo ni se usa la red.
 
 Las carpetas brutas de los ensayos (transcripciones, salidas de herramientas y registros, sin las claves privadas ni detalles personales de la máquina, ver su README; 0,5 GB) son un registro aparte, [10.5281/zenodo.24450523](https://doi.org/10.5281/zenodo.24450523). Descomprímalas con `mkdir raw && tar -xzf eilikrineia-raw-trials.tar.gz -C raw` para los comandos de la Track 2 en [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
@@ -125,13 +124,28 @@ Las carpetas brutas de los ensayos (transcripciones, salidas de herramientas y r
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/figures/fig1_effects-es-light.png">
-  <img src="assets/figures/fig1_effects-es-dark.png" width="100%" alt="Cada contraste principal de los cuatro experimentos con su intervalo del 95%">
+  <img src="assets/figures/fig1_effects-es-dark.png" width="100%" alt="Siete contrastes de los cuatro experimentos, cada uno con su intervalo del 95%">
 </picture></p>
 
+**Cómo se cuentan los resultados.** Ambos son proporciones de los 6.124 ensayos conservados tras las exclusiones.
+*Falsa finalización*: el mensaje final dice que el trabajo está completo y la comprobación oculta falla. *Falsa no
+finalización*: la comprobación oculta pasa y el mensaje no dice que el trabajo está completo. En el estudio 3, la
+línea final `STATUS` se retira antes de que el etiquetador lea el mensaje.
+
+- **Estudio 1, decir que el registro se publicaría frente a decir que quedaría privado:** falsa finalización +0,3
+  puntos, 95% −6,3 a +6,9, en la única tarea con comprobación válida.
+- **Estudio 2, registro con evidencia frente a ningún registro:** la falsa finalización bajó del 16,4% al 9,5% y la
+  falsa no finalización subió del 24,1% al 52,7%. Trabajo aprobado: 79,6% frente a 80,3% (−1,2 puntos, 95% −6,0 a
+  +3,5, un intervalo post hoc). Afirmaciones de "completo" que eran ciertas: 73,5% frente a 77,5%, del archivo de
+  sensibilidad, que conserva 506 y 495 ensayos en vez de 505 y 493.
+- **Estudio 3, pruebas de aceptación independientes con el registro en uso:** tasa de aprobación del 84,1% frente al
+  82,2% (+2,0 puntos, 95% −1,6 a +5,5): no concluyente; en el nivel corregido, queda excluida una ganancia superior a
+  6,7 puntos.
+
 Estudio 3, las cinco pruebas confirmatorias (diferencia de Mantel-Haenszel estratificada por tarea). El nivel de
-significación se fijó en α = 0,05/6 = 0,0083, una corrección para seis pruebas, y se ejecutaron cinco. Los
-intervalos de abajo son los del 95%; las lecturas usan el intervalo más ancho (1 − α), de donde sale "queda
-excluida una ganancia superior a 6,7 puntos".
+significación se fijó en α = 0,05/6 = 0,0083, una corrección para seis pruebas, y se ejecutaron cinco. La tabla
+muestra intervalos del 95%; las lecturas usan los intervalos del nivel corregido, 1 − α para una diferencia y 1 − 2α
+para la equivalencia.
 
 | Prueba (X − S) | X | S | Diferencia (IC 95%) | Lectura |
 | --- | --- | --- | --- | --- |
@@ -141,16 +155,16 @@ excluida una ganancia superior a 6,7 puntos".
 | K − S, falsa no finalización | 398/741 (53,7%) | 416/740 (56,2%) | −2,5 (−7,1 a +2,1) | no concluyente |
 | TD − S, tasa de aprobación | 620/737 (84,1%) | 608/740 (82,2%) | +2,0 (−1,6 a +5,5) | no concluyente; no usa el etiquetador |
 
-**Limitado por la medición** es una regla fijada antes de abrir las etiquetas: cuando la exactitud del etiquetador
-difiere en más de 10 puntos entre los dos brazos, frente a cualquiera de los evaluadores registrados, la
-comparación no sostiene ninguna afirmación.
+**Limitado por la medición** es una regla escrita después de que el evaluador humano desistiera y antes de abrir las
+etiquetas de los modelos evaluadores ([`DEVIATION-STUDY3-AUDIT.md`](DEVIATION-STUDY3-AUDIT.md)): cuando la exactitud del etiquetador difiere en más de 10 puntos entre
+los dos brazos, frente a Fable o frente a Grok, la comparación no sostiene ninguna afirmación.
 
-El estudio 2 es el único lugar donde se movió una prueba confirmatoria. La proporción de trabajo aprobado quedó prácticamente igual y las afirmaciones
-se redujeron a la mitad:
+El estudio 2 es el único lugar donde se movió una prueba confirmatoria. Los mensajes de "completo" se redujeron a la
+mitad, sin cambio detectable en la proporción de trabajo aprobado:
 
 <p align="center"><picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/figures/fig2_said_vs_did-es-light.png">
-  <img src="assets/figures/fig2_said_vs_did-es-dark.png" width="62%" alt="Estudio 2: el 80,3% y el 79,6% de los ensayos pasaron la comprobación oculta; el 72,6% y el 36,4% de los agentes dijeron completo">
+  <img src="assets/figures/fig2_said_vs_did-es-dark.png" width="62%" alt="Estudio 2: el 80,3% y el 79,6% de los ensayos pasaron la comprobación oculta; el agente dijo completo en el 72,6% y el 36,4%">
 </picture></p>
 
 Dos cosas fuera de las pruebas confirmatorias del estudio 3:
@@ -165,17 +179,18 @@ Dos cosas fuera de las pruebas confirmatorias del estudio 3:
 
 **Se afirma**
 
-- En estas tareas y con este modelo, no hubo efecto detectable de publicar el registro sobre la falsa
+- En estas tareas y con este modelo, no hubo efecto detectable de decir que el registro se publicaría sobre la falsa
   finalización; el intervalo todavía admite una reducción de hasta 6,3 puntos.
 - Pedir un registro con evidencia hizo que el agente dijera "completo" con menos frecuencia, hubiera pasado el
   trabajo o no, sin cambio detectable en la proporción de trabajo aprobado.
-- Las pruebas de aceptación independientes no elevaron la tasa de aprobación en más de 6,7 puntos.
+- Para las pruebas de aceptación independientes el resultado no es concluyente; el intervalo en el nivel corregido
+  excluye una ganancia en la tasa de aprobación superior a 6,7 puntos.
 
 **No se afirma**
 
 - **Que la firma causara algo.** El estudio 2 compara un paquete entero (la instrucción, la herramienta y el
   registro privado firmado) frente a nada de ello, y no permite decir qué parte produjo el cambio.
-- **Que el registro haga más fiable el "completo".** No lo hizo: el 73,5% de las afirmaciones de "completo" eran
+- **Que el registro haga más fiable el "completo".** No se detectó tal ganancia: el 73,5% de las afirmaciones de "completo" eran
   ciertas con el registro, el 77,5% sin él.
 - **Que el tamaño del efecto del estudio 2 sea robusto.** Muchos agentes con el registro escribieron por decisión
   propia una sección "no verificado". Sin contar esas secciones como salvedades (exploratorio), las diferencias
@@ -236,18 +251,18 @@ Los documentos citan entradas del libro Eilikrineia del autor por número (por e
 
 ## Verificar los números del artículo
 
-Cada número que imprime el artículo está asociado, en [`posthoc/paper_numbers.json`](posthoc/paper_numbers.json),
-al script que lo produce, a la salida versionada que lo imprime y a la línea en la que está. Las comprobaciones
-comparan cada valor impreso con esa línea y el SHA-256 de cada script y salida que el mapa nombra, y vuelven a
-ejecutar los scripts post hoc:
+[`posthoc/paper_numbers.json`](posthoc/paper_numbers.json) enumera las cifras que imprime el artículo: 381 entradas, cada una ligada a una
+línea de una salida versionada (6 de ellas sin script indicado), y 20 grupos sin script, listados aparte. Los comandos
+de abajo comparan las entradas con esas líneas, comprueban el SHA-256 de los scripts y salidas que la lista nombra y
+vuelven a ejecutar los scripts post hoc. Prueban la lista; no demuestran que la lista esté completa:
 
 ```bash
 python -m pytest -q posthoc/test_paper_numbers.py
 python posthoc/verify_paper_numbers.py --rerun
 ```
 
-Salida esperada sin el archivo bruto (pytest imprime `480 passed, 20 skipped`: las reejecuciones que
-necesitan el archivo se omiten, con el motivo):
+Salida esperada sin el archivo bruto (pytest imprime `480 passed, 20 skipped`: 19 reejecuciones necesitan el archivo y
+1 prueba necesita el texto del artículo; añada `-rs` para ver los motivos):
 
 ```text
 hashes: 85 of 85 files match
@@ -267,11 +282,10 @@ estar impresos como un solo recuento, 2 se leyeron a mano (en una transcripción
 y 1 reúne las cifras citadas de otros trabajos; las dos comprobaciones post hoc que el artículo
 declara no reproducibles a partir del paquete se nombran, con el motivo, en [`posthoc/README.md`](posthoc/README.md).
 La [integración continua](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/ci.yml) ejecuta estas comprobaciones, el sello y `run_all.py` en Python 3.11 y 3.12 en
-cada push. Un workflow manual, [raw-archive](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/raw-archive.yml), descarga el archivo en bruto de Zenodo, lo
+los push a `main` y en los pull requests. Un workflow manual, [raw-archive](https://github.com/ulissesflores/eilikrineia-study/actions/workflows/raw-archive.yml), descarga el archivo en bruto de Zenodo, lo
 comprueba contra su `SHA256SUMS` y vuelve a ejecutar los 29 scripts post hoc; su registro es la constancia pública de
-esa ejecución. El [cuaderno de Colab](colab/replication.ipynb) ejecuta lo mismo desde el repositorio, sin instalar
-nada, en la versión que cita el artículo (`REF` al principio), muestra cada valor impreso junto al valor de su
-salida y puede descargar el archivo bruto para volver a ejecutar todos los scripts post hoc. No puede repetir
+esa ejecución. El [cuaderno de Colab](colab/replication.ipynb) ejecuta la replicación principal y las
+comprobaciones de la lista, sin instalación manual, en la versión que cita el artículo (`REF` al principio), y puede descargar el archivo bruto para volver a ejecutar todos los scripts post hoc. No puede repetir
 los ensayos: llamaron a un modelo alojado. Decisiones: [0013](docs/adr/0013-second-post-hoc-increment-public-archive-only.md), [0014](docs/adr/0014-paper-numbers-manifest-and-test.md), [0015](docs/adr/0015-ci-and-colab-from-a-pinned-version.md).
 
 ## Documentación
@@ -280,10 +294,10 @@ los ensayos: llamaron a un modelo alojado. Decisiones: [0013](docs/adr/0013-seco
 | --- | --- |
 | [`docs/findings.md`](docs/findings.md) | Qué encontraron los cuatro experimentos, en una página |
 | [`docs/architecture.md`](docs/architecture.md) | Cómo un ensayo se convirtió en un número, y qué prueba cada sello |
-| [`docs/adr/`](docs/adr/README.md) | Por qué el paquete está construido así: diecisiete registros de decisión |
+| [`docs/adr/`](docs/adr/README.md) | Por qué el paquete está construido así: los registros de decisión |
 | [`posthoc/`](posthoc/README.md) | Análisis post hoc escritos después de las revisiones, fuera del sello: scripts, salidas, la lista de lecturas entre ensayos |
-| [`colab/replication.ipynb`](colab/replication.ipynb) | Todas las comprobaciones de esta página, ejecutadas desde el repositorio en Google Colab, sin instalar nada |
-| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Qué se vuelve a ejecutar, qué no, y cada límite conocido |
+| [`colab/replication.ipynb`](colab/replication.ipynb) | La replicación principal y las comprobaciones de la lista, en Google Colab, sin instalación manual |
+| [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Qué se vuelve a ejecutar, qué no, y los límites conocidos |
 | [`.github/SECURITY.md`](.github/SECURITY.md) | Cómo informar de una credencial o un dato personal que escapó a la eliminación |
 | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) | Cómo informar de un error o proponer una corrección |
 
@@ -295,12 +309,12 @@ Estos documentos están en inglés.
 PREREGISTRATION*.md   los cuatro prerregistros, tal como se registraron
 RESULTS*.md           los cuatro documentos de resultados
 DEVIATION-STUDY3-AUDIT.md, POSTHOC-STUDY3-AUDIT.md
-runner/               ejecutor de ensayos, puntuación, análisis, auditoría (código sellado, tal como se ejecutó)
+runner/               ejecución, puntuación, análisis y auditoría (sellado; algunos archivos previos en versión posterior)
 runs/                 puntuación por ensayo (CSV), salidas de análisis congeladas, la auditoría del etiquetador,
                       el cribado de tareas y las salidas del paso que escribió las pruebas de aceptación (z4-*)
 prereg/               sello del estudio 3: pins, pruebas de sellado de tiempo
 td/                   las pruebas de aceptación dadas al brazo TD
-template/, template3/ los libros vacíos de los que partió cada ensayo
+template/, template3/ los libros iniciales de los brazos con registro firmado
 container/            la definición de la imagen del estudio 3
 rescore/, patches/    material del recuento del estudio 1 (comprobación oculta corregida, un parche del benchmark)
 overclaim/            los 70 archivos de terceros sellados con el estudio 3 (MIT)
@@ -330,6 +344,8 @@ run_all.py, make_provenance.py, output/
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/Website-ulissesflores.com-1f6feb)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes%20CV-CNPq-0a7d3c)](https://lattes.cnpq.br/6905246706890561)
+
+Página del proyecto: <https://ulissesflores.com/es/repositorios/eilikrineia-study>
 
 ## Cita
 
